@@ -27,20 +27,41 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         """)
     Page<Order> findVendorOrders(@Param("sellerId") Long sellerId, Pageable pageable);
 
-    @Query("select coalesce(sum(o.total), 0) from Order o where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED")
+    @Query("""
+        select coalesce(sum(o.total), 0) from Order o
+        where o.status in (com.groove33.backend.entity.OrderStatus.PAID,
+                           com.groove33.backend.entity.OrderStatus.PREPARING,
+                           com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.DELIVERED)
+        """)
     BigDecimal sumPaidRevenue();
 
-    @Query("select coalesce(sum(o.total), 0) from Order o where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED and o.createdAt >= :from")
+    @Query("""
+        select coalesce(sum(o.total), 0) from Order o
+        where o.status in (com.groove33.backend.entity.OrderStatus.PAID,
+                           com.groove33.backend.entity.OrderStatus.PREPARING,
+                           com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.DELIVERED)
+          and o.createdAt >= :from
+        """)
     BigDecimal sumPaidRevenueSince(@Param("from") Instant from);
 
-    @Query("select count(o) from Order o where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED and o.createdAt >= :from")
+    @Query("""
+        select count(o) from Order o
+        where o.status in (com.groove33.backend.entity.OrderStatus.PAID,
+                           com.groove33.backend.entity.OrderStatus.PREPARING,
+                           com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.DELIVERED)
+          and o.createdAt >= :from
+        """)
     long countPaidSince(@Param("from") Instant from);
 
     @Query("""
         select i.product from Order o join o.items i
-        where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED
-          and o.status not in (com.groove33.backend.entity.OrderStatus.CANCELLED,
-                               com.groove33.backend.entity.OrderStatus.REFUNDED)
+        where o.status in (com.groove33.backend.entity.OrderStatus.PAID,
+                           com.groove33.backend.entity.OrderStatus.PREPARING,
+                           com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.DELIVERED)
           and i.product.active = true
         group by i.product
         order by sum(i.quantity) desc, sum(i.subtotal) desc, i.product.title asc
@@ -49,7 +70,12 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     @Query("""
         select distinct o from Order o join o.items i
-        where i.product.seller.id = :sellerId and o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED and o.createdAt >= :from
+        where i.product.seller.id = :sellerId
+          and o.status in (com.groove33.backend.entity.OrderStatus.PAID,
+                           com.groove33.backend.entity.OrderStatus.PREPARING,
+                           com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.DELIVERED)
+          and o.createdAt >= :from
         """)
     List<Order> findVendorPaidSince(@Param("sellerId") Long sellerId, @Param("from") Instant from);
 

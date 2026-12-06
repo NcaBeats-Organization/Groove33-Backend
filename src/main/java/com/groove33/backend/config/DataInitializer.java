@@ -258,24 +258,22 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     private void seedOrders(User client, Map<String, Product> products) {
-        createOrder("G33-1042", client, products.get("G33-001"), OrderStatus.SHIPPED,
-                PaymentStatus.SUCCEEDED, "28 nov 2026");
-        createOrder("G33-0987", client, products.get("G33-004"), OrderStatus.DELIVERED,
-                PaymentStatus.SUCCEEDED, "12 oct 2026");
-        createOrder("G33-0954", client, products.get("G33-006"), OrderStatus.PENDING_PAYMENT,
-                PaymentStatus.PENDING, "03 sep 2026");
+        createOrder("G33-1042", client, products.get("G33-001"), OrderStatus.SHIPPED, "28 nov 2026");
+        createOrder("G33-0987", client, products.get("G33-004"), OrderStatus.DELIVERED, "12 oct 2026");
+        createOrder("G33-0954", client, products.get("G33-006"), OrderStatus.PENDING_PAYMENT, "03 sep 2026");
     }
 
     private void createOrder(String number, User user, Product product, OrderStatus status,
-                             PaymentStatus paymentStatus, String ignoredDate) {
+                             String ignoredDate) {
         if (product == null) return;
         BigDecimal unit = product.getPrice();
         BigDecimal subtotal = unit.multiply(BigDecimal.valueOf(1));
+        boolean paid = status == OrderStatus.PAID || status == OrderStatus.PREPARING
+                || status == OrderStatus.SHIPPED || status == OrderStatus.DELIVERED;
         Order order = Order.builder()
                 .orderNumber(number)
                 .user(user)
                 .status(status)
-                .paymentStatus(paymentStatus)
                 .subtotal(subtotal)
                 .shippingCost(BigDecimal.ZERO)
                 .total(subtotal)
@@ -296,7 +294,7 @@ public class DataInitializer implements ApplicationRunner {
                 .subtotal(subtotal)
                 .build());
         Order saved = orderRepository.save(order);
-        if (paymentStatus == PaymentStatus.SUCCEEDED) {
+        if (paid) {
             paymentRepository.save(Payment.builder()
                     .order(saved)
                     .provider("FINTOC")

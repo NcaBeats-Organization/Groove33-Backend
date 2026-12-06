@@ -4,7 +4,7 @@ import com.groove33.backend.dto.response.DashboardResponse;
 import com.groove33.backend.dto.response.OrderResponse;
 import com.groove33.backend.entity.Order;
 import com.groove33.backend.entity.OrderItem;
-import com.groove33.backend.entity.PaymentStatus;
+import com.groove33.backend.entity.OrderStatus;
 import com.groove33.backend.entity.Product;
 import com.groove33.backend.entity.Role;
 import com.groove33.backend.mapper.OrderMapper;
@@ -38,7 +38,7 @@ public class DashboardService {
     @Transactional(readOnly = true)
     public DashboardResponse admin(int days) {
         List<Order> all = orderRepository.findAll();
-        List<Order> paid = all.stream().filter(o -> o.getPaymentStatus() == PaymentStatus.SUCCEEDED).toList();
+        List<Order> paid = all.stream().filter(o -> isPaid(o.getStatus())).toList();
         long customers = userRepository.countByRole(Role.CLIENTE);
         List<Product> products = productRepository.findAll().stream().filter(Product::isActive).toList();
         long lowStock = products.stream().filter(p -> p.getStock() <= p.getCriticalStock()).count();
@@ -100,6 +100,13 @@ public class DashboardService {
                 .toList();
 
         return new DashboardResponse(revenue, orderCount, average, customers, lowStock, series, topProducts, recent);
+    }
+
+    private boolean isPaid(OrderStatus status) {
+        return status == OrderStatus.PAID
+                || status == OrderStatus.PREPARING
+                || status == OrderStatus.SHIPPED
+                || status == OrderStatus.DELIVERED;
     }
 
     private static class TopAccumulator {

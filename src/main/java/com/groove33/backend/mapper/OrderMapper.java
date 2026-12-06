@@ -15,6 +15,7 @@ public interface OrderMapper {
 
     @Mapping(target = "shippingRegion", source = "order.shippingComuna.region.name")
     @Mapping(target = "shippingComuna", source = "order.shippingComuna.name")
+    @Mapping(target = "paymentStatus", expression = "java(com.groove33.backend.entity.PaymentStatus.fromOrderStatus(order.getStatus()))")
     @Mapping(target = "items", source = "order.items")
     @Mapping(target = "paymentRedirectUrl", source = "paymentRedirectUrl")
     OrderResponse toResponse(Order order, String paymentRedirectUrl);

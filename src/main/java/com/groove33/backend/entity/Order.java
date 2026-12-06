@@ -42,11 +42,6 @@ public class Order extends AuditableEntity {
     @Builder.Default
     private OrderStatus status = OrderStatus.PENDING_PAYMENT;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "payment_status", nullable = false, length = 20)
-    @Builder.Default
-    private PaymentStatus paymentStatus = PaymentStatus.PENDING;
-
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal subtotal;
 

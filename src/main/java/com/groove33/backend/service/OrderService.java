@@ -104,7 +104,6 @@ public class OrderService {
                 .orderNumber(nextOrderNumber())
                 .user(user)
                 .status(OrderStatus.PENDING_PAYMENT)
-                .paymentStatus(PaymentStatus.PENDING)
                 .subtotal(subtotal)
                 .shippingCost(shipping)
                 .total(total)
@@ -154,7 +153,6 @@ public class OrderService {
             payment.setFailureReason(ex.getMessage());
             paymentRepository.save(payment);
             order.setStatus(OrderStatus.PAYMENT_FAILED);
-            order.setPaymentStatus(PaymentStatus.FAILED);
             orderRepository.save(order);
             restoreStock(order);
             throw ex;
@@ -247,16 +245,14 @@ public class OrderService {
                 payment.setStatus(PaymentStatus.SUCCEEDED);
                 payment.setPaidAt(Instant.now());
                 order.setStatus(OrderStatus.PAID);
-                order.setPaymentStatus(PaymentStatus.SUCCEEDED);
                 cartService.clear(order.getUser().getId());
             } else if (type.contains("failed") || type.contains("cancel")) {
-                if (order.getPaymentStatus() != PaymentStatus.FAILED
-                        && order.getPaymentStatus() != PaymentStatus.CANCELLED) {
+                if (order.getStatus() != OrderStatus.PAYMENT_FAILED
+                        && order.getStatus() != OrderStatus.CANCELLED) {
                     restoreStock(order);
                 }
                 payment.setStatus(type.contains("cancel") ? PaymentStatus.CANCELLED : PaymentStatus.FAILED);
                 payment.setFailureReason(type);
-                order.setPaymentStatus(payment.getStatus());
                 order.setStatus(type.contains("cancel") ? OrderStatus.CANCELLED : OrderStatus.PAYMENT_FAILED);
             }
             paymentRepository.save(payment);
