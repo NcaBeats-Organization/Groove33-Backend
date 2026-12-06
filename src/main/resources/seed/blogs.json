@@ -86,10 +86,11 @@
     "coverTextColor": "#111111",
     "quote": "Un grado no es una opinión: es una descripción que debería poder verificarse.",
     "paragraphs": [
-      "M significa mint: sellado, sin abrir. Si un vendedor dice M y la funda está abierta, no es M. Así de simple.",
-      "NM, o near mint, describe una copia casi nueva: puede tener una marca mínima, pero no debería sonar mal. Es el grado que más se usa y el que más se malinterpreta.",
-      "VG+ es una copia con uso visible. Puede tener marcas ligeras, algo de ruido de superficie o una carátula con desgaste. Debería seguir siendo perfectamente disfrutable.",
-      "VG ya habla de marcas visibles y ruido audible. No es basura, pero sí requiere que el comprador sepa a qué se enfrenta. Siempre pide fotos y, si es posible, un audio."
+      "M significa mint, o precintado: sellado, sin abrir. Si un vendedor dice M y la funda está abierta, no es M. Así de simple.",
+      "NM, o near mint, significa casi nuevo: puede tener una marca mínima, pero no debería sonar mal. Es el grado que más se usa y el que más se malinterpreta.",
+      "VG+ significa very good plus, o muy bueno: es una copia con uso ligero. Puede tener marcas mínimas, algo de ruido de superficie o una carátula con desgaste, pero debería seguir siendo perfectamente disfrutable.",
+      "VG significa very good, o bueno con desgaste: ya habla de marcas visibles y ruido audible. No es basura, pero sí requiere que el comprador sepa a qué se enfrenta. Siempre pide fotos y, si es posible, un audio.",
+      "En resumen: M = precintado; NM = casi nuevo; VG+ = muy bueno; VG = bueno con desgaste. Si tienes dudas, revisa siempre fotos y pide audio antes de comprar."
     ],
     "daysAgo": 4,
     "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/blogs/covers/como-leer-grados-vinilo.webp"
