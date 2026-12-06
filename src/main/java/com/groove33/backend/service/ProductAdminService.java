@@ -76,7 +76,6 @@ public class ProductAdminService {
                 .description(request.description())
                 .price(price)
                 .salePrice(salePrice)
-                .discountPercent(PriceCalculator.discountPercent(price, salePrice))
                 .stock(request.stock())
                 .criticalStock(request.criticalStock())
                 .category(category)
@@ -114,7 +113,6 @@ public class ProductAdminService {
         BigDecimal salePrice = validatedSalePrice(price, request.salePrice());
         product.setPrice(price);
         product.setSalePrice(salePrice);
-        product.setDiscountPercent(PriceCalculator.discountPercent(price, salePrice));
         if (!admin || product.getSeller() == null) {
             product.setStock(request.stock());
             product.setCriticalStock(request.criticalStock());

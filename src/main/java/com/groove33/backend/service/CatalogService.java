@@ -90,7 +90,6 @@ public class CatalogService {
             case "precio-asc" -> Sort.by(Sort.Direction.ASC, "price");
             case "precio-desc" -> Sort.by(Sort.Direction.DESC, "price");
             case "artista" -> Sort.by(Sort.Direction.ASC, "artist");
-            case "descuento" -> Sort.by(Sort.Direction.DESC, "discountPercent");
             default -> Sort.by(Sort.Direction.DESC, "createdAt");
         };
     }

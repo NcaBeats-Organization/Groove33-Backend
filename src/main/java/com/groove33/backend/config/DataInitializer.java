@@ -2,7 +2,6 @@ package com.groove33.backend.config;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
-import com.groove33.backend.common.PriceCalculator;
 import com.groove33.backend.entity.Address;
 import com.groove33.backend.entity.BlogParagraph;
 import com.groove33.backend.entity.BlogPost;
@@ -20,8 +19,6 @@ import com.groove33.backend.entity.PaymentStatus;
 import com.groove33.backend.entity.Product;
 import com.groove33.backend.entity.ProductTrack;
 import com.groove33.backend.entity.Region;
-import com.groove33.backend.entity.Reservation;
-import com.groove33.backend.entity.ReservationStatus;
 import com.groove33.backend.entity.Role;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.entity.UserProfile;
@@ -36,7 +33,6 @@ import com.groove33.backend.repository.OrderRepository;
 import com.groove33.backend.repository.PaymentRepository;
 import com.groove33.backend.repository.ProductRepository;
 import com.groove33.backend.repository.RegionRepository;
-import com.groove33.backend.repository.ReservationRepository;
 import com.groove33.backend.repository.UserProfileRepository;
 import com.groove33.backend.repository.UserRepository;
 import com.groove33.backend.repository.WishlistItemRepository;
@@ -77,7 +73,6 @@ public class DataInitializer implements ApplicationRunner {
     private final OrderRepository orderRepository;
     private final PaymentRepository paymentRepository;
     private final WishlistItemRepository wishlistRepository;
-    private final ReservationRepository reservationRepository;
     private final NewsletterSubscriberRepository newsletterRepository;
     private final ContactMessageRepository contactRepository;
     private final PasswordEncoder passwordEncoder;
@@ -112,7 +107,6 @@ public class DataInitializer implements ApplicationRunner {
         seedBlogs(admin, products);
         seedOrders(client, products);
         seedWishlist(client, products);
-        seedReservation(client, products);
         contactRepository.save(ContactMessage.builder()
                 .name("Camila Rojas")
                 .email("camila@gmail.com")
@@ -205,7 +199,6 @@ public class DataInitializer implements ApplicationRunner {
                     .description(seed.description())
                     .price(seed.price())
                     .salePrice(seed.salePrice())
-                    .discountPercent(PriceCalculator.discountPercent(seed.price(), seed.salePrice()))
                     .stock(seed.stock())
                     .criticalStock(seed.criticalStock())
                     .category(category)
@@ -327,18 +320,6 @@ public class DataInitializer implements ApplicationRunner {
         }
     }
 
-    private void seedReservation(User client, Map<String, Product> products) {
-        Product product = products.get("G33-006");
-        if (product == null) return;
-        reservationRepository.save(Reservation.builder()
-                .user(client)
-                .product(product)
-                .quantity(1)
-                .status(ReservationStatus.PENDING)
-                .expiresAt(Instant.now().plus(30, ChronoUnit.MINUTES))
-                .build());
-    }
-
     private <T> T read(String path, TypeReference<T> type) throws Exception {
         try (InputStream stream = new ClassPathResource(path).getInputStream()) {
             return objectMapper.readValue(stream, type);
@@ -347,7 +328,7 @@ public class DataInitializer implements ApplicationRunner {
 
     public record ProductSeed(
             String sku, String slug, String title, String artist, String description,
-            BigDecimal price, int discountPercent, BigDecimal salePrice, int stock, int criticalStock,
+            BigDecimal price, BigDecimal salePrice, int stock, int criticalStock,
             String categorySlug, String condition, String format, String weight, String rpm,
             Integer releaseYear, String label, String country, String coverColor, String coverTextColor,
             String imageUrl, boolean used, boolean featured, String sellerKey, List<TrackSeed> tracks

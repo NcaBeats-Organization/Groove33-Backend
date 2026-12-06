@@ -29,7 +29,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
           and (:q is null or lower(p.title) like lower(concat('%', cast(:q as string), '%'))
                or lower(p.artist) like lower(concat('%', cast(:q as string), '%')))
           and (:used is null or p.used = :used)
-          and (:onSale = false or p.discountPercent > 0)
+          and (:onSale = false or (p.salePrice is not null and p.salePrice > 0 and p.salePrice < p.price))
           and (:maxPrice is null or p.price <= :maxPrice)
         """)
     Page<Product> search(

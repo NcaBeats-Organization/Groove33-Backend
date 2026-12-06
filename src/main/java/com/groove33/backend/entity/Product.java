@@ -51,10 +51,6 @@ public class Product extends AuditableEntity {
     @Column(name = "sale_price", precision = 12, scale = 2)
     private BigDecimal salePrice;
 
-    @Column(name = "discount_percent", nullable = false)
-    @Builder.Default
-    private int discountPercent = 0;
-
     @Column(nullable = false)
     @Builder.Default
     private int stock = 0;
