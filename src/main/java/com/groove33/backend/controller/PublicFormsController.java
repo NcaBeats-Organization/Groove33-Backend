@@ -2,6 +2,7 @@ package com.groove33.backend.controller;
 
 import com.groove33.backend.dto.request.ContactRequest;
 import com.groove33.backend.dto.request.NewsletterRequest;
+import com.groove33.backend.dto.response.NewsletterResponse;
 import com.groove33.backend.service.ContactService;
 import com.groove33.backend.service.NewsletterService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -29,8 +30,7 @@ public class PublicFormsController {
     }
 
     @PostMapping("/newsletter")
-    public ResponseEntity<Void> newsletter(@Valid @RequestBody NewsletterRequest request) {
-        newsletterService.subscribe(request.email());
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<NewsletterResponse> newsletter(@Valid @RequestBody NewsletterRequest request) {
+        return ResponseEntity.ok(new NewsletterResponse(newsletterService.subscribe(request.email())));
     }
 }

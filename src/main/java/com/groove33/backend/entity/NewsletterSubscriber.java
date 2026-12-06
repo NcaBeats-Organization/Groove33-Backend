@@ -33,6 +33,9 @@ public class NewsletterSubscriber extends AuditableEntity {
     @Column(name = "unsubscribed_at")
     private Instant unsubscribedAt;
 
+    @Column(name = "welcome_sent_at")
+    private Instant welcomeSentAt;
+
     public boolean isActive() {
         return unsubscribedAt == null;
     }

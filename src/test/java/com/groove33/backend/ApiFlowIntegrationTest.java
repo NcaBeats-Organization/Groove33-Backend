@@ -78,6 +78,12 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.cost").value(0))
                 .andExpect(jsonPath("$.missingForFree").value(0));
 
+        mockMvc.perform(post("/api/v1/newsletter")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"newsletter-test@example.com\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.emailSent").value(false));
+
         mockMvc.perform(get("/api/v1/products?size=48"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content.length()").value(48))

@@ -48,6 +48,21 @@ El backend maneja el callback, crea/vincula el usuario y redirige al frontend.
 Google no está sujeto a la restricción de dominios; el login normal con
 email/contraseña sí acepta solo `@duoc.cl`, `@profesor.duoc.cl` y `@gmail.com`.
 
+### Resend
+
+El newsletter se guarda en PostgreSQL y se sincroniza con Resend.
+
+```env
+RESEND_API_KEY=re_...
+RESEND_FROM=Groove33 <newsletter@tudominio.cl>
+```
+
+- Verifica el dominio en Resend antes de usarlo con suscriptores reales.
+- Con `onboarding@resend.dev` solo se puede enviar al correo de la cuenta Resend.
+- Al suscribirse se crea/actualiza el contacto y se envía un correo de bienvenida.
+- Si Resend falla o no está configurado, la suscripción igual queda guardada.
+- `POST /api/v1/newsletter` devuelve `{ "emailSent": true|false }`.
+
 ### Fintoc
 
 - `FINTOC_API_KEY=sk_test_...` para sandbox.
