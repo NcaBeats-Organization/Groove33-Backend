@@ -97,6 +97,10 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.discountPercent").value(15))
                 .andExpect(jsonPath("$.active").value(true));
 
+        mockMvc.perform(get("/api/v1/products/discovery-daft-punk"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.country").value("Francia"));
+
         mockMvc.perform(post("/api/v1/cart/by-slug")
                         .cookie(clientCookies)
                         .contentType(MediaType.APPLICATION_JSON)
