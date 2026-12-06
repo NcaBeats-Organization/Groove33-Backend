@@ -131,19 +131,20 @@ public class DataInitializer implements ApplicationRunner {
         }
         Map<String, Category> existing = new HashMap<>();
         categoryRepository.findAll().forEach(c -> existing.put(c.getSlug(), c));
+        String imageBase = "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/categories/";
         String[][] categories = {
-                {"jazz", "Jazz", "#FF4A1C"}, {"rock", "Rock", "#111111"},
-                {"soul-funk", "Soul & Funk", "#D9D2C0"}, {"electronica", "Electrónica", "#2B3FBF"},
-                {"hip-hop", "Hip-hop", "#E4DDCC"}, {"latinoamerica", "Latinoamérica", "#FF4A1C"},
-                {"metal", "Metal", "#3B3B3B"}, {"pop", "Pop", "#F2C4D8"},
-                {"punk", "Punk", "#FF4A1C"}, {"reggae", "Reggae", "#2E7D32"},
-                {"blues", "Blues", "#2B3FBF"}, {"indie", "Indie & Alternativo", "#E4DDCC"}
+                {"jazz", "Jazz", "#FF4A1C", "jazz.webp"}, {"rock", "Rock", "#111111", "rock.webp"},
+                {"soul-funk", "Soul & Funk", "#D9D2C0", "soul-funk.webp"}, {"electronica", "Electrónica", "#2B3FBF", "electronica.webp"},
+                {"hip-hop", "Hip-hop", "#E4DDCC", "hip-hop.webp"}, {"latinoamerica", "Latinoamérica", "#FF4A1C", "latinoamerica.webp"},
+                {"metal", "Metal", "#3B3B3B", "metal.webp"}, {"pop", "Pop", "#F2C4D8", "pop.webp"},
+                {"punk", "Punk", "#FF4A1C", "punk.webp"}, {"reggae", "Reggae", "#2E7D32", "reggae.webp"},
+                {"blues", "Blues", "#2B3FBF", "blues.webp"}, {"indie", "Indie & Alternativo", "#E4DDCC", "indie.webp"}
         };
         int position = 1;
         for (String[] item : categories) {
             if (!existing.containsKey(item[0])) {
                 categoryRepository.save(Category.builder().slug(item[0]).name(item[1])
-                        .color(item[2]).position(position).active(true).build());
+                        .color(item[2]).imageUrl(imageBase + item[3]).position(position).active(true).build());
             }
             position++;
         }

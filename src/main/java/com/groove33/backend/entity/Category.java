@@ -28,6 +28,9 @@ public class Category extends AuditableEntity {
     @Builder.Default
     private String color = "#D9D2C0";
 
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
+
     @Column(nullable = false)
     @Builder.Default
     private int position = 0;

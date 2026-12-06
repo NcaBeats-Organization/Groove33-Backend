@@ -5,6 +5,7 @@ public record CategoryResponse(
         String slug,
         String name,
         String color,
+        String imageUrl,
         int position,
         long productCount
 ) {
