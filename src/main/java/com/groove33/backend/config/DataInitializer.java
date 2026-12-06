@@ -108,7 +108,7 @@ public class DataInitializer implements ApplicationRunner {
 
         Map<String, User> sellers = Map.of("vendor1", vendor1, "vendor2", vendor2);
         Map<String, Product> products = seedProducts(sellers);
-        seedBlogs(admin, products);
+        seedBlogs(admin);
         seedOrders(client, products);
         seedWishlist(client, products);
         contactRepository.save(ContactMessage.builder()
@@ -271,7 +271,7 @@ public class DataInitializer implements ApplicationRunner {
         return productRepository.save(product);
     }
 
-    private void seedBlogs(User admin, Map<String, Product> products) throws Exception {
+    private void seedBlogs(User admin) throws Exception {
         List<BlogSeed> seeds = read("seed/blogs.json", new TypeReference<>() {
         });
         for (BlogSeed seed : seeds) {
@@ -279,16 +279,15 @@ public class DataInitializer implements ApplicationRunner {
                     .slug(seed.slug())
                     .title(seed.title())
                     .excerpt(seed.excerpt())
-                    .category(seed.category())
                     .status(BlogStatus.PUBLISHED)
                     .authorName(seed.authorName())
                     .readTime(seed.readTime())
                     .coverColor(seed.coverColor())
                     .coverTextColor(seed.coverTextColor())
+                    .imageUrl(seed.imageUrl())
                     .quote(seed.quote())
                     .createdBy(admin)
                     .publishedAt(Instant.now().minus(seed.daysAgo(), ChronoUnit.DAYS))
-                    .relatedProduct(seed.relatedProductSku() == null ? null : products.get(seed.relatedProductSku()))
                     .build();
             int position = 1;
             for (String paragraph : seed.paragraphs()) {
@@ -421,9 +420,9 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     public record BlogSeed(
-            String slug, String title, String excerpt, String category, String status,
+            String slug, String title, String excerpt, String status,
             String authorName, int readTime, String coverColor, String coverTextColor,
-            String quote, String relatedProductSku, List<String> paragraphs, int daysAgo
+            String imageUrl, String quote, List<String> paragraphs, int daysAgo
     ) {
     }
 }

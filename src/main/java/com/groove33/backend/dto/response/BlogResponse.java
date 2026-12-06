@@ -10,16 +10,14 @@ public record BlogResponse(
         String slug,
         String title,
         String excerpt,
-        String category,
         BlogStatus status,
         String author,
         Instant publishedAt,
         int readTime,
         String coverColor,
         String coverTextColor,
+        String imageUrl,
         String quote,
-        Long relatedProductId,
-        String relatedProductSlug,
         List<String> content
 ) {
 }

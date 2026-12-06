@@ -39,9 +39,6 @@ public class BlogPost extends AuditableEntity {
     @Column(nullable = false, length = 500)
     private String excerpt;
 
-    @Column(nullable = false, length = 30)
-    private String category;
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     @Builder.Default
@@ -65,12 +62,11 @@ public class BlogPost extends AuditableEntity {
     @Builder.Default
     private String coverTextColor = "#EFEAE0";
 
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
+
     @Column(length = 500)
     private String quote;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "related_product_id")
-    private Product relatedProduct;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_id")

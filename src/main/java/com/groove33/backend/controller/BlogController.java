@@ -23,11 +23,10 @@ public class BlogController {
 
     @GetMapping
     public ResponseEntity<PageResponse<BlogSummaryResponse>> list(
-            @RequestParam(required = false) String category,
             @RequestParam(required = false) String q,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "9") int size) {
-        return ResponseEntity.ok(blogService.published(category, q, page, size));
+        return ResponseEntity.ok(blogService.published(q, page, size));
     }
 
     @GetMapping("/{slug}")

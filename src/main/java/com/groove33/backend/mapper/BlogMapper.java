@@ -14,13 +14,9 @@ import java.util.List;
 public interface BlogMapper {
 
     @Mapping(target = "author", source = "authorName")
-    @Mapping(target = "relatedProductId", source = "relatedProduct.id")
-    @Mapping(target = "relatedProductSlug", source = "relatedProduct.slug")
     BlogSummaryResponse toSummary(BlogPost post);
 
     @Mapping(target = "author", source = "authorName")
-    @Mapping(target = "relatedProductId", source = "relatedProduct.id")
-    @Mapping(target = "relatedProductSlug", source = "relatedProduct.slug")
     @Mapping(target = "content", expression = "java(paragraphs(post))")
     BlogResponse toResponse(BlogPost post);
 

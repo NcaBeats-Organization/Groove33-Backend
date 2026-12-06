@@ -20,9 +20,6 @@ public record BlogRequest(
         @NotBlank(message = "Extracto requerido")
         @Size(max = 500, message = "Máximo 500 caracteres")
         String excerpt,
-        @NotBlank(message = "Categoría requerida")
-        @Pattern(regexp = "Entrevistas|Reseñas|Guías|Cultura", message = "Categoría inválida")
-        String category,
         BlogStatus status,
         @NotBlank(message = "Autor requerido")
         @Size(max = 120, message = "Máximo 120 caracteres")
@@ -35,8 +32,9 @@ public record BlogRequest(
         @Pattern(regexp = "^#[0-9A-Fa-f]{6}$", message = "Color inválido")
         String coverTextColor,
         @Size(max = 500, message = "Máximo 500 caracteres")
+        String imageUrl,
+        @Size(max = 500, message = "Máximo 500 caracteres")
         String quote,
-        Long relatedProductId,
         @NotEmpty(message = "Agrega al menos un párrafo")
         List<@NotBlank(message = "Párrafo vacío") String> paragraphs
 ) {

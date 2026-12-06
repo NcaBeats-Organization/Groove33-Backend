@@ -9,15 +9,13 @@ public record BlogSummaryResponse(
         String slug,
         String title,
         String excerpt,
-        String category,
         BlogStatus status,
         String author,
         Instant publishedAt,
         int readTime,
         String coverColor,
         String coverTextColor,
-        String quote,
-        Long relatedProductId,
-        String relatedProductSlug
+        String imageUrl,
+        String quote
 ) {
 }

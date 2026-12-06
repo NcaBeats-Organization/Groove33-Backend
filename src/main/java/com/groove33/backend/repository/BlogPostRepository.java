@@ -19,11 +19,10 @@ public interface BlogPostRepository extends JpaRepository<BlogPost, Long> {
     @Query("""
         select b from BlogPost b
         where b.status = 'PUBLISHED' and b.deletedAt is null
-          and (:category is null or b.category = :category)
           and (:q is null or lower(b.title) like lower(concat('%', cast(:q as string), '%')))
         order by b.publishedAt desc
         """)
-    Page<BlogPost> searchPublished(@Param("category") String category, @Param("q") String q, Pageable pageable);
+    Page<BlogPost> searchPublished(@Param("q") String q, Pageable pageable);
 
     @Query("""
         select b from BlogPost b

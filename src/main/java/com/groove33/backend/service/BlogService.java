@@ -7,13 +7,11 @@ import com.groove33.backend.dto.response.BlogSummaryResponse;
 import com.groove33.backend.entity.BlogParagraph;
 import com.groove33.backend.entity.BlogPost;
 import com.groove33.backend.entity.BlogStatus;
-import com.groove33.backend.entity.Product;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.BlogMapper;
 import com.groove33.backend.repository.BlogParagraphRepository;
 import com.groove33.backend.repository.BlogPostRepository;
-import com.groove33.backend.repository.ProductRepository;
 import com.groove33.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -29,14 +27,13 @@ public class BlogService {
 
     private final BlogPostRepository blogRepository;
     private final BlogParagraphRepository paragraphRepository;
-    private final ProductRepository productRepository;
     private final UserRepository userRepository;
     private final BlogMapper blogMapper;
 
     @Transactional(readOnly = true)
-    public PageResponse<BlogSummaryResponse> published(String category, String q, int page, int size) {
+    public PageResponse<BlogSummaryResponse> published(String q, int page, int size) {
         Page<BlogPost> result = blogRepository.searchPublished(
-                blank(category), blank(q),
+                blank(q),
                 PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 30)));
         return PageResponse.from(result, blogMapper::toSummary);
     }
@@ -72,14 +69,13 @@ public class BlogService {
                 .slug(request.slug().trim())
                 .title(request.title().trim())
                 .excerpt(request.excerpt().trim())
-                .category(request.category())
                 .status(status)
                 .authorName(request.authorName().trim())
                 .readTime(request.readTime())
                 .coverColor(request.coverColor() == null ? "#111111" : request.coverColor())
                 .coverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor())
+                .imageUrl(cleanUrl(request.imageUrl()))
                 .quote(request.quote())
-                .relatedProduct(relatedProduct(request.relatedProductId()))
                 .createdBy(author)
                 .publishedAt(status == BlogStatus.PUBLISHED ? Instant.now() : null)
                 .build();
@@ -93,13 +89,12 @@ public class BlogService {
         post.setSlug(request.slug().trim());
         post.setTitle(request.title().trim());
         post.setExcerpt(request.excerpt().trim());
-        post.setCategory(request.category());
         post.setAuthorName(request.authorName().trim());
         post.setReadTime(request.readTime());
         post.setCoverColor(request.coverColor() == null ? "#111111" : request.coverColor());
         post.setCoverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor());
+        post.setImageUrl(cleanUrl(request.imageUrl()));
         post.setQuote(request.quote());
-        post.setRelatedProduct(relatedProduct(request.relatedProductId()));
         BlogStatus status = request.status() == null ? post.getStatus() : request.status();
         post.setStatus(status);
         if (status == BlogStatus.PUBLISHED && post.getPublishedAt() == null) {
@@ -134,11 +129,6 @@ public class BlogService {
                 .orElseThrow(() -> ApiException.notFound("Artículo no encontrado."));
     }
 
-    private Product relatedProduct(Long id) {
-        return id == null ? null : productRepository.findById(id)
-                .orElseThrow(() -> ApiException.badRequest("invalid_product", "Producto relacionado inválido."));
-    }
-
     private void fillParagraphs(BlogPost post, BlogRequest request) {
         int position = 1;
         for (String body : request.paragraphs()) {
@@ -150,6 +140,10 @@ public class BlogService {
     }
 
     private String blank(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+
+    private String cleanUrl(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }
 }
