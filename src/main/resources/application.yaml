@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: groove33-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/groove33}
+    username: ${SPRING_DATASOURCE_USERNAME:groove33}
+    password: ${SPRING_DATASOURCE_PASSWORD:groove33}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:missing-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:missing-google-client-secret}
+            scope: openid,email,profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  frontend-url: ${APP_FRONTEND_URL:http://localhost:3000}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  jwt:
+    secret: ${JWT_SECRET:groove33-dev-secret-change-me-please-32-bytes-minimum}
+    access-ttl-ms: ${JWT_ACCESS_TTL_MS:900000}
+    refresh-ttl-ms: ${JWT_REFRESH_TTL_MS:604800000}
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+    domain: ${COOKIE_DOMAIN:}
+  seed:
+    enabled: ${APP_SEED_ENABLED:false}
+  fintoc:
+    api-key: ${FINTOC_API_KEY:}
+    webhook-secret: ${FINTOC_WEBHOOK_SECRET:}
+    base-url: ${FINTOC_API_URL:https://api.fintoc.com}
+    success-url: ${FINTOC_SUCCESS_URL:http://localhost:3000/pago/exitoso}
+    cancel-url: ${FINTOC_CANCEL_URL:http://localhost:3000/pago/fallido}

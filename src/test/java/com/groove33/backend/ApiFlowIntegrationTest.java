@@ -1,0 +1,155 @@
+package com.groove33.backend;
+
+import jakarta.servlet.http.Cookie;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest(properties = "app.seed.enabled=true")
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+class ApiFlowIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void loginCartCheckoutAndRoleDashboards() throws Exception {
+        Cookie[] clientCookies = login("cliente@gmail.com", "Cliente1");
+
+        mockMvc.perform(get("/api/v1/auth/me").cookie(clientCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("cliente@gmail.com"))
+                .andExpect(jsonPath("$.role").value("CLIENTE"));
+
+        mockMvc.perform(get("/api/v1/products?size=48"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(25));
+
+        mockMvc.perform(get("/api/v1/categories"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(7));
+
+        mockMvc.perform(get("/api/v1/products/kind-of-blue-miles-davis"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.salePrice").value(27990.00))
+                .andExpect(jsonPath("$.finalPrice").value(27990.00))
+                .andExpect(jsonPath("$.discountPercent").value(15));
+
+        mockMvc.perform(post("/api/v1/cart/by-slug")
+                        .cookie(clientCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"slug\":\"kind-of-blue-miles-davis\",\"quantity\":1}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalItems").value(1))
+                .andExpect(jsonPath("$.items[0].finalPrice").value(27990.00))
+                .andExpect(jsonPath("$.items[0].subtotal").value(27990.00))
+                .andExpect(jsonPath("$.items[0].imageUrl").isNotEmpty());
+
+        MvcResult checkout = mockMvc.perform(post("/api/v1/orders")
+                        .cookie(clientCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "shippingRecipient": "Nico Pérez",
+                                  "shippingPhone": "+56912345678",
+                                  "shippingAddress": "Av. Providencia 1234",
+                                  "shippingCity": "Santiago",
+                                  "shippingRegionId": 1,
+                                  "shippingComunaId": 1,
+                                  "notes": "Test",
+                                  "useWallet": false
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paymentStatus").value("SUCCEEDED"))
+                .andExpect(jsonPath("$.redirectUrl").isNotEmpty())
+                .andReturn();
+
+        String orderNumber = tools.jackson.databind.json.JsonMapper.builder().build()
+                .readTree(checkout.getResponse().getContentAsString())
+                .path("orderNumber").asText();
+
+        mockMvc.perform(get("/api/v1/orders/" + orderNumber).cookie(clientCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paymentStatus").value("SUCCEEDED"));
+
+        mockMvc.perform(get("/api/v1/cart").cookie(clientCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalItems").value(0));
+
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+        mockMvc.perform(get("/api/v1/admin/dashboard").cookie(adminCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.orders").isNumber());
+
+        Cookie[] vendorCookies = login("vendedor1@duoc.cl", "Vende123");
+        MvcResult vendorProducts = mockMvc.perform(get("/api/v1/vendor/products").cookie(vendorCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(13))
+                .andExpect(jsonPath("$.content[0].sellerId").value(2))
+                .andReturn();
+
+        Cookie[] vendor2Cookies = login("vendedor2@duoc.cl", "Vende456");
+        MvcResult vendor2Products = mockMvc.perform(get("/api/v1/vendor/products").cookie(vendor2Cookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(12))
+                .andReturn();
+
+        long ownProductId = json(vendorProducts).path("content").path(0).path("id").asLong();
+        long foreignProductId = json(vendor2Products).path("content").path(0).path("id").asLong();
+
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .patch("/api/v1/vendor/products/" + ownProductId + "/stock")
+                        .cookie(vendorCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"stock\":2,\"criticalStock\":0}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .patch("/api/v1/vendor/products/" + foreignProductId + "/stock")
+                        .cookie(vendorCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"stock\":2,\"criticalStock\":0}"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void rejectsDisallowedDomainForNormalLogin() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"persona@outlook.com\",\"password\":\"1234\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    private tools.jackson.databind.JsonNode json(MvcResult result) throws Exception {
+        return tools.jackson.databind.json.JsonMapper.builder().build()
+                .readTree(result.getResponse().getContentAsString());
+    }
+
+    private Cookie[] login(String email, String password) throws Exception {
+        MvcResult result = mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"" + email + "\",\"password\":\"" + password + "\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user.email").value(email))
+                .andReturn();
+        Cookie access = null;
+        Cookie refresh = null;
+        for (Cookie cookie : result.getResponse().getCookies()) {
+            if ("g33_access".equals(cookie.getName())) access = cookie;
+            if ("g33_refresh".equals(cookie.getName())) refresh = cookie;
+        }
+        return new Cookie[]{access, refresh};
+    }
+}

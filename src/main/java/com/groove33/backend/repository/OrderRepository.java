@@ -1,0 +1,45 @@
+package com.groove33.backend.repository;
+
+import com.groove33.backend.entity.Order;
+import com.groove33.backend.entity.OrderStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+    Optional<Order> findByOrderNumber(String orderNumber);
+    Page<Order> findByUserIdOrderByCreatedAtDesc(Long userId, Pageable pageable);
+    Page<Order> findAllByOrderByCreatedAtDesc(Pageable pageable);
+    Page<Order> findByStatusOrderByCreatedAtDesc(OrderStatus status, Pageable pageable);
+
+    @Query("""
+        select distinct o from Order o join o.items i
+        where i.product.seller.id = :sellerId
+        order by o.createdAt desc
+        """)
+    Page<Order> findVendorOrders(@Param("sellerId") Long sellerId, Pageable pageable);
+
+    @Query("select coalesce(sum(o.total), 0) from Order o where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED")
+    BigDecimal sumPaidRevenue();
+
+    @Query("select coalesce(sum(o.total), 0) from Order o where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED and o.createdAt >= :from")
+    BigDecimal sumPaidRevenueSince(@Param("from") Instant from);
+
+    @Query("select count(o) from Order o where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED and o.createdAt >= :from")
+    long countPaidSince(@Param("from") Instant from);
+
+    @Query("""
+        select distinct o from Order o join o.items i
+        where i.product.seller.id = :sellerId and o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED and o.createdAt >= :from
+        """)
+    List<Order> findVendorPaidSince(@Param("sellerId") Long sellerId, @Param("from") Instant from);
+
+    long countByStatus(OrderStatus status);
+}

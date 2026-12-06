@@ -1,0 +1,24 @@
+package com.groove33.backend.dto.response;
+
+import com.groove33.backend.entity.Role;
+
+import java.time.Instant;
+
+public record AdminUserResponse(
+        Long id,
+        String email,
+        Role role,
+        boolean active,
+        String run,
+        String firstName,
+        String lastName,
+        String phone,
+        String address,
+        Long regionId,
+        String regionName,
+        Long comunaId,
+        String comunaName,
+        boolean profileCompleted,
+        Instant createdAt
+) {
+}

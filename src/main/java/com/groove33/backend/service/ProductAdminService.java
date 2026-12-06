@@ -1,0 +1,228 @@
+package com.groove33.backend.service;
+
+import com.groove33.backend.common.PageResponse;
+import com.groove33.backend.common.PriceCalculator;
+import com.groove33.backend.dto.request.ProductRequest;
+import com.groove33.backend.dto.request.StockUpdateRequest;
+import com.groove33.backend.dto.response.ProductResponse;
+import com.groove33.backend.dto.response.ProductSummaryResponse;
+import com.groove33.backend.entity.Category;
+import com.groove33.backend.entity.Product;
+import com.groove33.backend.entity.ProductTrack;
+import com.groove33.backend.entity.Role;
+import com.groove33.backend.entity.User;
+import com.groove33.backend.exception.ApiException;
+import com.groove33.backend.mapper.ProductMapper;
+import com.groove33.backend.repository.CategoryRepository;
+import com.groove33.backend.repository.ProductRepository;
+import com.groove33.backend.repository.ProductTrackRepository;
+import com.groove33.backend.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Instant;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ProductAdminService {
+
+    private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+    private final UserRepository userRepository;
+    private final ProductTrackRepository productTrackRepository;
+    private final ProductMapper productMapper;
+
+    @Transactional(readOnly = true)
+    public PageResponse<ProductSummaryResponse> vendorList(Long sellerId, String q, int page, int size) {
+        Page<Product> result = productRepository.searchBySeller(sellerId,
+                q == null || q.isBlank() ? null : q.trim(),
+                PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 50),
+                        Sort.by(Sort.Direction.DESC, "createdAt")));
+        return PageResponse.from(result, productMapper::toSummary);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<ProductSummaryResponse> adminList(int page, int size) {
+        Page<Product> result = productRepository.findByDeletedAtIsNull(
+                PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 50),
+                        Sort.by(Sort.Direction.DESC, "createdAt")));
+        return PageResponse.from(result, productMapper::toSummary);
+    }
+
+    @Transactional
+    public ProductResponse create(ProductRequest request, Long currentUserId, boolean admin) {
+        if (productRepository.findBySku(request.sku().trim()).isPresent()) {
+            throw ApiException.conflict("sku_exists", "Ese código de producto ya existe.");
+        }
+        if (productRepository.existsBySlug(request.slug().trim())) {
+            throw ApiException.conflict("slug_exists", "Ese slug de producto ya existe.");
+        }
+        Category category = category(request.categoryId());
+        User seller = admin ? resolveSeller(request.sellerId()) : user(currentUserId);
+        BigDecimal price = validatedPrice(request.price());
+        BigDecimal salePrice = validatedSalePrice(price, request.salePrice());
+        Product product = Product.builder()
+                .sku(request.sku().trim())
+                .slug(request.slug().trim())
+                .title(request.title().trim())
+                .artist(request.artist().trim())
+                .description(request.description())
+                .price(price)
+                .salePrice(salePrice)
+                .discountPercent(PriceCalculator.discountPercent(price, salePrice))
+                .stock(request.stock())
+                .criticalStock(request.criticalStock())
+                .category(category)
+                .condition(request.condition() == null ? "M" : request.condition())
+                .format(request.format() == null ? "LP 12\"" : request.format())
+                .weight(request.weight())
+                .rpm(request.rpm())
+                .releaseYear(request.releaseYear())
+                .label(request.label())
+                .country(request.country())
+                .coverColor(request.coverColor() == null ? "#111111" : request.coverColor())
+                .coverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor())
+                .imageUrl(request.imageUrl())
+                .used(request.used())
+                .featured(request.featured())
+                .active(true)
+                .seller(seller)
+                .build();
+        addTracks(product, request);
+        return productMapper.toResponse(productRepository.save(product));
+    }
+
+    @Transactional
+    public ProductResponse update(Long id, ProductRequest request, Long currentUserId, boolean admin) {
+        Product product = owned(id, currentUserId, admin);
+        productRepository.findBySku(request.sku().trim()).ifPresent(existing -> {
+            if (!existing.getId().equals(id)) throw ApiException.conflict("sku_exists", "Ese código de producto ya existe.");
+        });
+        product.setSku(request.sku().trim());
+        product.setSlug(request.slug().trim());
+        product.setTitle(request.title().trim());
+        product.setArtist(request.artist().trim());
+        product.setDescription(request.description());
+        BigDecimal price = validatedPrice(request.price());
+        BigDecimal salePrice = validatedSalePrice(price, request.salePrice());
+        product.setPrice(price);
+        product.setSalePrice(salePrice);
+        product.setDiscountPercent(PriceCalculator.discountPercent(price, salePrice));
+        if (!admin || product.getSeller() == null) {
+            product.setStock(request.stock());
+            product.setCriticalStock(request.criticalStock());
+        }
+        product.setCategory(category(request.categoryId()));
+        product.setCondition(request.condition() == null ? "M" : request.condition());
+        product.setFormat(request.format() == null ? "LP 12\"" : request.format());
+        product.setWeight(request.weight());
+        product.setRpm(request.rpm());
+        product.setReleaseYear(request.releaseYear());
+        product.setLabel(request.label());
+        product.setCountry(request.country());
+        product.setCoverColor(request.coverColor() == null ? "#111111" : request.coverColor());
+        product.setCoverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor());
+        product.setImageUrl(request.imageUrl());
+        product.setUsed(request.used());
+        product.setFeatured(request.featured());
+        if (admin && request.sellerId() != null) {
+            product.setSeller(resolveSeller(request.sellerId()));
+        }
+        if (request.tracks() != null) {
+            productTrackRepository.deleteByProductId(product.getId());
+            product.getTracks().clear();
+            addTracks(product, request);
+        }
+        return productMapper.toResponse(productRepository.save(product));
+    }
+
+    @Transactional
+    public ProductSummaryResponse updateStock(Long id, StockUpdateRequest request, Long currentUserId, boolean admin) {
+        Product product = owned(id, currentUserId, admin);
+        if (admin && product.getSeller() != null) {
+            throw ApiException.forbidden("El stock lo administra el vendedor asignado.");
+        }
+        product.setStock(request.stock());
+        product.setCriticalStock(request.criticalStock());
+        return productMapper.toSummary(productRepository.save(product));
+    }
+
+    @Transactional
+    public void delete(Long id, Long currentUserId, boolean admin) {
+        Product product = owned(id, currentUserId, admin);
+        product.setActive(false);
+        product.setDeletedAt(Instant.now());
+        productRepository.save(product);
+    }
+
+    private Product owned(Long id, Long currentUserId, boolean admin) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> ApiException.notFound("Producto no encontrado."));
+        if (!admin && (product.getSeller() == null || !product.getSeller().getId().equals(currentUserId))) {
+            throw ApiException.forbidden("No puedes administrar este producto.");
+        }
+        return product;
+    }
+
+    private BigDecimal validatedPrice(BigDecimal price) {
+        if (price == null || price.signum() <= 0) {
+            throw ApiException.badRequest("invalid_price", "El precio debe ser mayor a cero.");
+        }
+        if (!PriceCalculator.endsIn990(price)) {
+            throw ApiException.badRequest("invalid_price", "El precio debe terminar en 990.");
+        }
+        return price.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal validatedSalePrice(BigDecimal price, BigDecimal salePrice) {
+        if (salePrice == null || salePrice.signum() <= 0) return null;
+        if (salePrice.compareTo(price) >= 0) {
+            throw ApiException.badRequest("invalid_sale_price", "El precio de oferta debe ser menor al precio normal.");
+        }
+        if (!PriceCalculator.endsIn990(salePrice)) {
+            throw ApiException.badRequest("invalid_sale_price", "El precio de oferta debe terminar en 990.");
+        }
+        return salePrice.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private Category category(Long id) {
+        return categoryRepository.findById(id)
+                .orElseThrow(() -> ApiException.badRequest("invalid_category", "Categoría inválida."));
+    }
+
+    private User resolveSeller(Long id) {
+        if (id == null) return null;
+        User user = user(id);
+        if (user.getRole() != Role.VENDEDOR && user.getRole() != Role.ADMIN) {
+            throw ApiException.badRequest("invalid_seller", "El vendedor no tiene permisos para vender.");
+        }
+        return user;
+    }
+
+    private User user(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
+    }
+
+    private void addTracks(Product product, ProductRequest request) {
+        if (request.tracks() == null) return;
+        int position = 0;
+        for (var track : request.tracks()) {
+            position++;
+            product.getTracks().add(ProductTrack.builder()
+                    .product(product)
+                    .side(track.side())
+                    .position(track.position() > 0 ? track.position() : position)
+                    .title(track.title().trim())
+                    .duration(track.duration())
+                    .build());
+        }
+    }
+}

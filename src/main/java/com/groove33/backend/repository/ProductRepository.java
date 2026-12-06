@@ -1,0 +1,59 @@
+package com.groove33.backend.repository;
+
+import com.groove33.backend.entity.Product;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
+
+public interface ProductRepository extends JpaRepository<Product, Long> {
+    Optional<Product> findBySlugAndActiveTrue(String slug);
+    Optional<Product> findBySku(String sku);
+    boolean existsBySlug(String slug);
+    Optional<Product> findByIdAndActiveTrue(Long id);
+    List<Product> findTop8ByActiveTrueAndFeaturedTrueOrderByCreatedAtDesc();
+    List<Product> findBySellerIdAndActiveTrueOrderByCreatedAtDesc(Long sellerId);
+    long countByActiveTrueAndStockLessThanEqual(int stock);
+
+    @Query("""
+        select p from Product p
+        where p.active = true
+          and (:categoryId is null or p.category.id = :categoryId)
+          and (:q is null or lower(p.title) like lower(concat('%', cast(:q as string), '%'))
+               or lower(p.artist) like lower(concat('%', cast(:q as string), '%')))
+          and (:used is null or p.used = :used)
+          and (:onSale = false or p.discountPercent > 0)
+          and (:maxPrice is null or p.price <= :maxPrice)
+        """)
+    Page<Product> search(
+            @Param("categoryId") Long categoryId,
+            @Param("q") String q,
+            @Param("used") Boolean used,
+            @Param("onSale") boolean onSale,
+            @Param("maxPrice") BigDecimal maxPrice,
+            Pageable pageable);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from Product p where p.id = :id")
+    Optional<Product> findForUpdate(@Param("id") Long id);
+
+    @Query("select count(p) from Product p where p.active = true and p.category.id = :categoryId")
+    long countActiveByCategoryId(@Param("categoryId") Long categoryId);
+
+    @Query("""
+        select p from Product p
+        where p.active = true and p.seller.id = :sellerId
+          and (:q is null or lower(p.title) like lower(concat('%', cast(:q as string), '%'))
+               or lower(p.artist) like lower(concat('%', cast(:q as string), '%')))
+        """)
+    Page<Product> searchBySeller(@Param("sellerId") Long sellerId, @Param("q") String q, Pageable pageable);
+
+    Page<Product> findByDeletedAtIsNull(Pageable pageable);
+}

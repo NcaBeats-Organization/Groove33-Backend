@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:groove33;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: test-client
+            client-secret: test-secret
+            scope: openid,email,profile
+app:
+  seed:
+    enabled: false
+  jwt:
+    secret: groove33-test-secret-at-least-32-bytes-long
+  fintoc:
+    webhook-secret: test-webhook-secret

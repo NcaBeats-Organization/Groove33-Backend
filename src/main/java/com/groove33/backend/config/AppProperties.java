@@ -1,0 +1,59 @@
+package com.groove33.backend.config;
+
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Getter
+@Setter
+@Component
+@ConfigurationProperties(prefix = "app")
+public class AppProperties {
+
+    private String frontendUrl = "http://localhost:3000";
+    private Cors cors = new Cors();
+    private Jwt jwt = new Jwt();
+    private Cookie cookie = new Cookie();
+    private Seed seed = new Seed();
+    private Fintoc fintoc = new Fintoc();
+
+    @Getter
+    @Setter
+    public static class Cors {
+        private List<String> allowedOrigins = List.of("http://localhost:3000");
+    }
+
+    @Getter
+    @Setter
+    public static class Jwt {
+        private String secret;
+        private long accessTtlMs = 900_000;
+        private long refreshTtlMs = 604_800_000;
+    }
+
+    @Getter
+    @Setter
+    public static class Cookie {
+        private boolean secure = false;
+        private String domain;
+    }
+
+    @Getter
+    @Setter
+    public static class Seed {
+        private boolean enabled = true;
+    }
+
+    @Getter
+    @Setter
+    public static class Fintoc {
+        private String apiKey;
+        private String webhookSecret;
+        private String baseUrl = "https://api.fintoc.com";
+        private String successUrl = "http://localhost:3000/pago/exitoso";
+        private String cancelUrl = "http://localhost:3000/pago/fallido";
+    }
+}

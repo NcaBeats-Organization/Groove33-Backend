@@ -1,0 +1,2550 @@
+[
+  {
+    "sku": "G33-001",
+    "slug": "kind-of-blue-miles-davis",
+    "title": "Kind of Blue",
+    "artist": "Miles Davis",
+    "description": "Edición sellada de fábrica del disco que cambió la forma de improvisar. Prensa de 180 g, carpeta gatefold y masterizado desde las cintas originales.",
+    "price": 32990,
+    "discountPercent": 15,
+    "stock": 6,
+    "criticalStock": 2,
+    "categorySlug": "jazz",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1959,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-001.webp",
+    "used": false,
+    "featured": true,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "So What",
+        "duration": "9:08"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Freddie Freeloader",
+        "duration": "9:48"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Blue In Green",
+        "duration": "5:36"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "All Blues",
+        "duration": "11:33"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Flamenco Sketches",
+        "duration": "9:21"
+      }
+    ],
+    "salePrice": 27990
+  },
+  {
+    "sku": "G33-002",
+    "slug": "rumours-fleetwood-mac",
+    "title": "Rumours",
+    "artist": "Fleetwood Mac",
+    "description": "Copia usada en excelente estado: carátula limpia, vinilo sin marcas audibles y funda interior original. Una de las grandes obras del rock de los setenta.",
+    "price": 28990,
+    "discountPercent": 0,
+    "stock": 3,
+    "criticalStock": 2,
+    "categorySlug": "rock",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1977,
+    "label": "Warner Bros.",
+    "country": "Estados Unidos",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-002.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Second Hand News",
+        "duration": "2:56"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Dreams",
+        "duration": "4:18"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Never Going Back Again",
+        "duration": "2:14"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Don't Stop",
+        "duration": "3:13"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Go Your Own Way",
+        "duration": "3:44"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Songbird",
+        "duration": "3:21"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "The Chain",
+        "duration": "4:28"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "You Make Loving Fun",
+        "duration": "3:34"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "I Don't Want to Know",
+        "duration": "3:17"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Oh Daddy",
+        "duration": "3:56"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Gold Dust Woman",
+        "duration": "4:56"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-003",
+    "slug": "innervisions-stevie-wonder",
+    "title": "Innervisions",
+    "artist": "Stevie Wonder",
+    "description": "Prensado original con carpeta en muy buen estado. Vinilo NM, brillante y con surcos limpios. Soul, funk y conciencia social en estado puro.",
+    "price": 31990,
+    "discountPercent": 0,
+    "stock": 4,
+    "criticalStock": 2,
+    "categorySlug": "soul-funk",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1973,
+    "label": "Tamla",
+    "country": "Estados Unidos",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-003.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Too High",
+        "duration": "4:36"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Visions",
+        "duration": "5:23"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Living For the City",
+        "duration": "7:22"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Golden Lady",
+        "duration": "5:01"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Higher Ground",
+        "duration": "3:42"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Jesus Children of America",
+        "duration": "4:10"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "All In Love Is Fair",
+        "duration": "3:42"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Don't You Worry 'Bout a Thing",
+        "duration": "4:45"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "He's Misstra Know-It-All",
+        "duration": "5:35"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-004",
+    "slug": "discovery-daft-punk",
+    "title": "Discovery",
+    "artist": "Daft Punk",
+    "description": "Reedición sellada del álbum que llevó el filter house al estadio. Carpeta con acabado mate e ilustraciones de Simon Bailey.",
+    "price": 36990,
+    "discountPercent": 0,
+    "stock": 8,
+    "criticalStock": 2,
+    "categorySlug": "electronica",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2001,
+    "label": "Virgin",
+    "country": "Unión Europea",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-004.webp",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "One More Time",
+        "duration": "5:20"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Aerodynamic",
+        "duration": "3:33"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Digital Love",
+        "duration": "5:01"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Harder Better Faster Stronger",
+        "duration": "3:45"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Crescendolls",
+        "duration": "3:32"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Nightvision",
+        "duration": "1:44"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Superheroes",
+        "duration": "3:58"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "High Life",
+        "duration": "3:22"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Something About Us",
+        "duration": "3:53"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Voyager",
+        "duration": "3:48"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Veridis Quo",
+        "duration": "5:45"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Short Circuit",
+        "duration": "3:27"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Face to Face",
+        "duration": "4:00"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "Too Long",
+        "duration": "10:00"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-005",
+    "slug": "illmatic-nas",
+    "title": "Illmatic",
+    "artist": "Nas",
+    "description": "Copia usada en estado NM, con carátula apenas marcada en una esquina. El debut de Nas, producido por DJ Premier, Large Professor y Q-Tip.",
+    "price": 34990,
+    "discountPercent": 17,
+    "stock": 5,
+    "criticalStock": 2,
+    "categorySlug": "hip-hop",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "160 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1994,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#EFEAE0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-005.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "The Genesis",
+        "duration": "1:45"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "N.Y. State of Mind",
+        "duration": "4:54"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Life's a Bitch",
+        "duration": "3:31"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "The World Is Yours",
+        "duration": "4:50"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Halftime",
+        "duration": "4:21"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Memory Lane (Sittin' in da Park)",
+        "duration": "4:08"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "One Love",
+        "duration": "5:26"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "One Time 4 Your Mind",
+        "duration": "3:19"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Represent",
+        "duration": "4:13"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "It Ain't Hard to Tell",
+        "duration": "3:23"
+      }
+    ],
+    "salePrice": 28990
+  },
+  {
+    "sku": "G33-006",
+    "slug": "alturas-de-machu-picchu-los-jaivas",
+    "title": "Alturas de Machu Picchu",
+    "artist": "Los Jaivas",
+    "description": "Primera prensa chilena con solapas. Carátula VG+ con desgaste leve de estantería; vinilo sin saltos y con ruido de superficie mínimo.",
+    "price": 44990,
+    "discountPercent": 0,
+    "stock": 2,
+    "criticalStock": 2,
+    "categorySlug": "latinoamerica",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1981,
+    "label": "Alerce",
+    "country": "Chile",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-006.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Del Aire al Aire",
+        "duration": "2:17"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "La Poderosa Muerte",
+        "duration": "11:12"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Amor Americano",
+        "duration": "5:28"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Águila Sideral",
+        "duration": "5:22"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Antigua América",
+        "duration": "5:39"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Sube a Nacer Conmigo Hermano",
+        "duration": "4:47"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Final",
+        "duration": "2:37"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-007",
+    "slug": "blue-train-john-coltrane",
+    "title": "Blue Train",
+    "artist": "John Coltrane",
+    "description": "Reedición audiophile sellada, masterizada por Kevin Gray. Hard bop con una formación de lujo y una toma de sonido impecable.",
+    "price": 33990,
+    "discountPercent": 0,
+    "stock": 7,
+    "criticalStock": 2,
+    "categorySlug": "jazz",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1958,
+    "label": "Blue Note",
+    "country": "Estados Unidos",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-007.webp",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Blue Train",
+        "duration": "10:43"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Moment's Notice",
+        "duration": "9:10"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Locomotion",
+        "duration": "7:15"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "I'm Old Fashioned",
+        "duration": "7:59"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Lazy Bird",
+        "duration": "7:07"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-008",
+    "slug": "abbey-road-the-beatles",
+    "title": "Abbey Road",
+    "artist": "The Beatles",
+    "description": "Prensado británico de los setenta. Carátula con ring wear suave; vinilo VG+ con marcas visuales que no afectan la escucha.",
+    "price": 39990,
+    "discountPercent": 10,
+    "stock": 3,
+    "criticalStock": 2,
+    "categorySlug": "rock",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1969,
+    "label": "Apple",
+    "country": "Reino Unido",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-008.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Come Together",
+        "duration": "4:20"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Something",
+        "duration": "3:02"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Maxwell's Silver Hammer",
+        "duration": "3:28"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Oh! Darling",
+        "duration": "3:27"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Octopus's Garden",
+        "duration": "2:51"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "I Want You (She's So Heavy)",
+        "duration": "7:47"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Here Comes the Sun",
+        "duration": "3:06"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Because",
+        "duration": "2:46"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "You Never Give Me Your Money",
+        "duration": "4:03"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Sun King",
+        "duration": "2:26"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Mean Mr. Mustard",
+        "duration": "1:06"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Polythene Pam",
+        "duration": "1:13"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "She Came In Through the Bathroom Window",
+        "duration": "1:59"
+      },
+      {
+        "side": "B",
+        "position": 8,
+        "title": "Golden Slumbers",
+        "duration": "1:31"
+      },
+      {
+        "side": "B",
+        "position": 9,
+        "title": "Carry That Weight",
+        "duration": "1:36"
+      },
+      {
+        "side": "B",
+        "position": 10,
+        "title": "The End",
+        "duration": "2:22"
+      },
+      {
+        "side": "B",
+        "position": 11,
+        "title": "Her Majesty",
+        "duration": "0:25"
+      }
+    ],
+    "salePrice": 35990
+  },
+  {
+    "sku": "G33-009",
+    "slug": "songs-in-the-key-of-life-stevie-wonder",
+    "title": "Songs in the Key of Life",
+    "artist": "Stevie Wonder",
+    "description": "Doble LP usado con el booklet original. Carátula VG con desgaste visible; ambos vinilos reproducen completos, con algún clic aislado.",
+    "price": 42990,
+    "discountPercent": 16,
+    "stock": 2,
+    "criticalStock": 2,
+    "categorySlug": "soul-funk",
+    "condition": "VG",
+    "format": "Doble LP",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1976,
+    "label": "Tamla",
+    "country": "Estados Unidos",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-009.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Love's In Need Of Love Today",
+        "duration": "7:06"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Have A Talk With God",
+        "duration": "2:42"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Village Ghetto Land",
+        "duration": "3:25"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Contusion",
+        "duration": "3:46"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Sir Duke",
+        "duration": "3:54"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "I Wish",
+        "duration": "4:12"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Knocks Me Off My Feet",
+        "duration": "3:36"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Pastime Paradise",
+        "duration": "3:28"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Summer Soft",
+        "duration": "4:14"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Ordinary Pain",
+        "duration": "6:23"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Isn't She Lovely",
+        "duration": "6:34"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Joy Inside My Tears",
+        "duration": "6:30"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Black Man",
+        "duration": "8:31"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Ngiculela-Es Una Historia-I Am Singing",
+        "duration": "3:49"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "If It's Magic",
+        "duration": "3:12"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "As",
+        "duration": "7:08"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Another Star",
+        "duration": "8:25"
+      },
+      {
+        "side": "E",
+        "position": 1,
+        "title": "Saturn",
+        "duration": "4:54"
+      },
+      {
+        "side": "E",
+        "position": 2,
+        "title": "Ebony Eyes",
+        "duration": "4:10"
+      },
+      {
+        "side": "E",
+        "position": 3,
+        "title": "All Day Sucker",
+        "duration": "5:06"
+      },
+      {
+        "side": "E",
+        "position": 4,
+        "title": "Easy Goin' Evening (My Mama's Call)",
+        "duration": "4:05"
+      }
+    ],
+    "salePrice": 35990
+  },
+  {
+    "sku": "G33-010",
+    "slug": "random-access-memories-daft-punk",
+    "title": "Random Access Memories",
+    "artist": "Daft Punk",
+    "description": "Sellado, doble LP de 180 g con libreto y fundas impresas. La despedida de Daft Punk y su disco más orgánico.",
+    "price": 46990,
+    "discountPercent": 0,
+    "stock": 9,
+    "criticalStock": 2,
+    "categorySlug": "electronica",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2013,
+    "label": "Columbia",
+    "country": "Unión Europea",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-010.webp",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Give Life Back to Music",
+        "duration": "4:34"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "The Game of Love",
+        "duration": "5:22"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Giorgio by Moroder",
+        "duration": "9:05"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Within",
+        "duration": "3:49"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Instant Crush",
+        "duration": "5:38"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Lose Yourself to Dance",
+        "duration": "5:54"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Touch",
+        "duration": "8:19"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Get Lucky",
+        "duration": "6:10"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Beyond",
+        "duration": "4:50"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Motherboard",
+        "duration": "5:42"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Fragments of Time",
+        "duration": "4:40"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Doin' it Right",
+        "duration": "4:11"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Contact",
+        "duration": "6:21"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-011",
+    "slug": "enter-the-wu-tang-wu-tang-clan",
+    "title": "Enter the Wu-Tang (36 Chambers)",
+    "artist": "Wu-Tang Clan",
+    "description": "Copia usada en estado NM. El sonido crudo de Staten Island en su primera prensa, con la mítica portada de la cruz.",
+    "price": 37990,
+    "discountPercent": 0,
+    "stock": 4,
+    "criticalStock": 2,
+    "categorySlug": "hip-hop",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "160 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1993,
+    "label": "Loud",
+    "country": "Estados Unidos",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-011.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Bring da Ruckus",
+        "duration": "4:10"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Shame on a Nigga",
+        "duration": "2:57"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Clan in da Front",
+        "duration": "4:33"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Wu-Tang: 7th Chamber",
+        "duration": "6:06"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Can It Be All So Simple / Intermission",
+        "duration": "6:53"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Da Mystery of Chessboxin'",
+        "duration": "4:47"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Wu-Tang Clan Ain't Nuthing ta F' Wit",
+        "duration": "3:36"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "C.R.E.A.M.",
+        "duration": "4:12"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Method Man",
+        "duration": "5:50"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Protect Ya Neck",
+        "duration": "4:51"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Tearz",
+        "duration": "4:17"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Wu-Tang: 7th Chamber, Part II / Conclusion",
+        "duration": "6:09"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-012",
+    "slug": "invisible-la-ley",
+    "title": "Invisible",
+    "artist": "La Ley",
+    "description": "Edición chilena usada, carátula y vinilo en muy buen estado. El disco que instaló el rock alternativo chileno en la conversación global.",
+    "price": 29990,
+    "discountPercent": 0,
+    "stock": 3,
+    "criticalStock": 2,
+    "categorySlug": "rock",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1995,
+    "label": "EMI",
+    "country": "Chile",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-012.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Animal",
+        "duration": "6:02"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Día Cero",
+        "duration": "4:32"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "El Duelo",
+        "duration": "3:17"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Deuxime fois",
+        "duration": "4:01"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Hombre",
+        "duration": "4:06"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "R & R",
+        "duration": "4:05"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Invisible",
+        "duration": "4:02"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Fausto",
+        "duration": "5:19"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Cielo Market",
+        "duration": "3:40"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "El Rey",
+        "duration": "3:53"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "The Corridor",
+        "duration": "5:47"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "1-800 Dual",
+        "duration": "4:15"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-013",
+    "slug": "cantata-santa-maria-de-iquique-quilapayun",
+    "title": "Cantata Santa María de Iquique",
+    "artist": "Quilapayún",
+    "description": "Prensado original de DICAP con libreto. Carátula VG+ y vinilo con marcas leves; una pieza histórica de la música chilena.",
+    "price": 49990,
+    "discountPercent": 16,
+    "stock": 2,
+    "criticalStock": 2,
+    "categorySlug": "latinoamerica",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1970,
+    "label": "DICAP",
+    "country": "Chile",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-013.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Pregón",
+        "duration": "2:11"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Preludio Instrumental",
+        "duration": "5:43"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Relato I",
+        "duration": "2:10"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "El Sol en Desierto Grande",
+        "duration": "2:20"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Interludio Instrumental I",
+        "duration": "1:33"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Relato II",
+        "duration": "1:20"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Vamos Mujer",
+        "duration": "2:07"
+      },
+      {
+        "side": "A",
+        "position": 8,
+        "title": "Interludio Instrumental II",
+        "duration": "1:44"
+      },
+      {
+        "side": "A",
+        "position": 9,
+        "title": "Relato III",
+        "duration": "1:35"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Interludio Cantado",
+        "duration": "2:05"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Relato IV",
+        "duration": "1:00"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Soy Obrero Pampino",
+        "duration": "1:43"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Interludio Instrumental III",
+        "duration": "1:55"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Relato V",
+        "duration": "2:08"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Canción-Letanía",
+        "duration": "1:33"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "A los Hombres de la Pampa",
+        "duration": "2:54"
+      },
+      {
+        "side": "B",
+        "position": 8,
+        "title": "Pregón Final",
+        "duration": "0:32"
+      },
+      {
+        "side": "B",
+        "position": 9,
+        "title": "Canción Final",
+        "duration": "2:52"
+      }
+    ],
+    "salePrice": 41990
+  },
+  {
+    "sku": "G33-014",
+    "slug": "bitches-brew-miles-davis",
+    "title": "Bitches Brew",
+    "artist": "Miles Davis",
+    "description": "Doble LP usado con la carpeta gatefold original. Desgaste de estantería en bordes; vinilos VG+ con buen brillo.",
+    "price": 45990,
+    "discountPercent": 0,
+    "stock": 3,
+    "criticalStock": 2,
+    "categorySlug": "jazz",
+    "condition": "VG+",
+    "format": "Doble LP",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1970,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-014.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Pharaoh's Dance",
+        "duration": "20:04"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Bitches Brew",
+        "duration": "26:59"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Spanish Key",
+        "duration": "17:32"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "John McLaughlin",
+        "duration": "4:23"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Miles Runs the Voodoo Down",
+        "duration": "14:01"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Sanctuary",
+        "duration": "10:56"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Feio",
+        "duration": "11:49"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-015",
+    "slug": "the-dark-side-of-the-moon-pink-floyd",
+    "title": "The Dark Side of the Moon",
+    "artist": "Pink Floyd",
+    "description": "Reedición sellada de 180 g, con los dos pósters y las calcomanías originales. El clásico que no necesita presentación.",
+    "price": 35990,
+    "discountPercent": 11,
+    "stock": 10,
+    "criticalStock": 2,
+    "categorySlug": "rock",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1973,
+    "label": "Harvest",
+    "country": "Reino Unido",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-015.webp",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Speak to Me",
+        "duration": "1:04"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Breathe (In the Air)",
+        "duration": "2:50"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "On the Run",
+        "duration": "3:36"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Time",
+        "duration": "7:03"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "The Great Gig In the Sky",
+        "duration": "4:44"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Money",
+        "duration": "6:20"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Us and Them",
+        "duration": "7:53"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Any Colour You Like",
+        "duration": "3:26"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Brain Damage",
+        "duration": "3:50"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Eclipse",
+        "duration": "2:07"
+      }
+    ],
+    "salePrice": 31990
+  },
+  {
+    "sku": "G33-016",
+    "slug": "purple-rain-prince",
+    "title": "Purple Rain",
+    "artist": "Prince",
+    "description": "Copia usada NM con funda interior original. La banda sonora de un verano que todavía no termina.",
+    "price": 31990,
+    "discountPercent": 0,
+    "stock": 5,
+    "criticalStock": 2,
+    "categorySlug": "soul-funk",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1984,
+    "label": "Warner Bros.",
+    "country": "Estados Unidos",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-016.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Let's Go Crazy",
+        "duration": "4:39"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Take Me with U",
+        "duration": "3:54"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "The Beautiful Ones",
+        "duration": "5:14"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Computer Blue",
+        "duration": "4:00"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Darling Nikki",
+        "duration": "4:14"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "When Doves Cry",
+        "duration": "5:54"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "I Would Die 4 U",
+        "duration": "2:50"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Baby I'm a Star",
+        "duration": "4:24"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Purple Rain",
+        "duration": "8:42"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-017",
+    "slug": "selected-ambient-works-aphex-twin",
+    "title": "Selected Ambient Works 85–92",
+    "artist": "Aphex Twin",
+    "description": "Reedición sellada del debut de Richard D. James. Ambiente, techno y memoria analógica en una carpeta simple y perfecta.",
+    "price": 41990,
+    "discountPercent": 16,
+    "stock": 4,
+    "criticalStock": 2,
+    "categorySlug": "electronica",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1992,
+    "label": "R&S",
+    "country": "Bélgica",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-017.webp",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Xtal",
+        "duration": "4:54"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Tha",
+        "duration": "9:07"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Pulsewidth",
+        "duration": "3:48"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Ageispolis",
+        "duration": "5:23"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "I",
+        "duration": "1:17"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Green Calx",
+        "duration": "6:05"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Heliosphan",
+        "duration": "4:54"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "We Are the Music Makers",
+        "duration": "7:44"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Schottkey 7th Path",
+        "duration": "5:09"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Ptolemy",
+        "duration": "7:14"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Hedphelym",
+        "duration": "6:04"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Delphium",
+        "duration": "5:29"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Actium",
+        "duration": "7:35"
+      }
+    ],
+    "salePrice": 34990
+  },
+  {
+    "sku": "G33-018",
+    "slug": "ready-to-die-notorious-big",
+    "title": "Ready to Die",
+    "artist": "The Notorious B.I.G.",
+    "description": "Doble LP usado en VG+: carátula con desgaste leve y vinilos con algunas marcas superficiales. Suena fuerte, como corresponde.",
+    "price": 38990,
+    "discountPercent": 0,
+    "stock": 3,
+    "criticalStock": 2,
+    "categorySlug": "hip-hop",
+    "condition": "VG+",
+    "format": "Doble LP",
+    "weight": "160 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1994,
+    "label": "Bad Boy",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-018.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Intro",
+        "duration": "3:22"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Things Done Changed",
+        "duration": "3:58"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Gimme the Loot",
+        "duration": "5:04"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Machine Gun Funk",
+        "duration": "4:10"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Warning",
+        "duration": "2:57"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Ready To Die",
+        "duration": "4:27"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "One More Chance",
+        "duration": "4:19"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "#!*@ Me",
+        "duration": "1:31"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "The What",
+        "duration": "3:58"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Juicy",
+        "duration": "4:46"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Everyday Struggle",
+        "duration": "5:20"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Me and My B*tch",
+        "duration": "4:01"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Big Poppa",
+        "duration": "4:13"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Respect",
+        "duration": "4:34"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "Friend of Mine",
+        "duration": "3:29"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Unbelievable",
+        "duration": "3:44"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Suicidal Thoughts",
+        "duration": "2:50"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Who Shot Ya",
+        "duration": "5:19"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Just Playing (Dreams)",
+        "duration": "2:43"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-019",
+    "slug": "gracias-a-la-vida-violeta-parra",
+    "title": "Gracias a la Vida",
+    "artist": "Violeta Parra",
+    "description": "Prensado chileno original, con marcas de uso en carátula y vinilo. Un documento esencial, con el ruido justo de su historia.",
+    "price": 54990,
+    "discountPercent": 0,
+    "stock": 2,
+    "criticalStock": 2,
+    "categorySlug": "latinoamerica",
+    "condition": "VG",
+    "format": "Doble LP",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1970,
+    "label": "RCA",
+    "country": "Chile",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-019.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Gracias a la Vida",
+        "duration": "4:41"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Violeta Ausente",
+        "duration": "2:19"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Volver a los 17",
+        "duration": "4:11"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "El Primer Día del Señor",
+        "duration": "2:17"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "La Cueca de los Poetas",
+        "duration": "1:50"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Cuecas Punteadas",
+        "duration": "1:29"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Mazúrquica Modérnica",
+        "duration": "2:21"
+      },
+      {
+        "side": "A",
+        "position": 8,
+        "title": "En el Portal de Belén",
+        "duration": "1:56"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "El Albertío",
+        "duration": "2:11"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Entre Aquel Apostolado",
+        "duration": "3:20"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Cantores que Reflexionan",
+        "duration": "2:29"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Hay una Ciudad Muy Lejos",
+        "duration": "2:33"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Tres Polkas",
+        "duration": "2:06"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Pupila de Águila",
+        "duration": "3:19"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "Viva Dios, Viva la Virgen",
+        "duration": "1:59"
+      },
+      {
+        "side": "B",
+        "position": 8,
+        "title": "Run Run se Fue pa'l Norte",
+        "duration": "4:04"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Ojos Negros Matadores",
+        "duration": "1:32"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Maldigo del Alto Cielo",
+        "duration": "4:07"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Viva la Luz de Don Creador",
+        "duration": "1:45"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Rin del Angelito",
+        "duration": "2:07"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "Dicen que el Ají Maduro",
+        "duration": "1:35"
+      },
+      {
+        "side": "C",
+        "position": 6,
+        "title": "Una Copla Me Han Cantado",
+        "duration": "3:57"
+      },
+      {
+        "side": "C",
+        "position": 7,
+        "title": "Los Padres Saben Sentir",
+        "duration": "2:48"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "¿Dónde Estás, Prenda?",
+        "duration": "2:21"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "El Guillatún",
+        "duration": "2:30"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Arriba de Aquel Árbol",
+        "duration": "2:09"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Pastelero a tus Pasteles",
+        "duration": "1:55"
+      },
+      {
+        "side": "D",
+        "position": 5,
+        "title": "Miren Cómo Corre el Agua",
+        "duration": "1:27"
+      },
+      {
+        "side": "D",
+        "position": 6,
+        "title": "De Cuerpo Entero",
+        "duration": "1:41"
+      },
+      {
+        "side": "D",
+        "position": 7,
+        "title": "Aquí Se Acaba Esta Cueca",
+        "duration": "1:24"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-020",
+    "slug": "a-love-supreme-john-coltrane",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "description": "Edición usada en estado NM, con carátula laminada impecable. Cuatro movimientos de búsqueda espiritual y saxofón.",
+    "price": 36990,
+    "discountPercent": 0,
+    "stock": 5,
+    "criticalStock": 2,
+    "categorySlug": "jazz",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1965,
+    "label": "Impulse!",
+    "country": "Estados Unidos",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-020.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "A Love Supreme, Pt. 1: Acknowledgement",
+        "duration": "7:43"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "A Love Supreme, Pt. 2: Resolution",
+        "duration": "7:19"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "A Love Supreme, Pt. 3: Pursuance",
+        "duration": "10:43"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "A Love Supreme, Pt. 4: Psalm",
+        "duration": "7:04"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-021",
+    "slug": "nevermind-nirvana",
+    "title": "Nevermind",
+    "artist": "Nirvana",
+    "description": "Reedición sellada de 180 g. El disco que empujó el rock alternativo al centro del mapa, con el bebé más famoso del planeta.",
+    "price": 29990,
+    "discountPercent": 16,
+    "stock": 11,
+    "criticalStock": 2,
+    "categorySlug": "rock",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1991,
+    "label": "DGC",
+    "country": "Estados Unidos",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-021.webp",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Smells Like Teen Spirit",
+        "duration": "5:01"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "In Bloom",
+        "duration": "4:15"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Come As You Are",
+        "duration": "3:39"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Breed",
+        "duration": "3:04"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Lithium",
+        "duration": "4:17"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Polly",
+        "duration": "2:57"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Territorial Pissings",
+        "duration": "2:23"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Drain You",
+        "duration": "3:44"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Lounge Act",
+        "duration": "2:37"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Stay Away",
+        "duration": "3:32"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "On A Plain",
+        "duration": "3:16"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Something In The Way",
+        "duration": "3:52"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "Endless, Nameless",
+        "duration": "6:43"
+      }
+    ],
+    "salePrice": 24990
+  },
+  {
+    "sku": "G33-022",
+    "slug": "whats-going-on-marvin-gaye",
+    "title": "What's Going On",
+    "artist": "Marvin Gaye",
+    "description": "Copia usada NM en prensado de 180 g. Soul político, arreglos de cuerda y una voz que sigue preguntando lo mismo.",
+    "price": 34990,
+    "discountPercent": 11,
+    "stock": 4,
+    "criticalStock": 2,
+    "categorySlug": "soul-funk",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1971,
+    "label": "Tamla",
+    "country": "Estados Unidos",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-022.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "What's Going On",
+        "duration": "3:53"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "What's Happening Brother",
+        "duration": "2:44"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Flyin' High (In the Friendly Sky)",
+        "duration": "3:49"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Save the Children",
+        "duration": "4:03"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "God Is Love",
+        "duration": "1:42"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Mercy Mercy Me (The Ecology)",
+        "duration": "3:16"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Right On",
+        "duration": "7:31"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Wholy Holy",
+        "duration": "3:08"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Inner City Blues (Make Me Wanna Holler)",
+        "duration": "5:30"
+      }
+    ],
+    "salePrice": 30990
+  },
+  {
+    "sku": "G33-023",
+    "slug": "homework-daft-punk",
+    "title": "Homework",
+    "artist": "Daft Punk",
+    "description": "Doble LP usado, carátula VG+ y vinilos con marcas de uso. El french house de los primeros años, antes de los cascos.",
+    "price": 39990,
+    "discountPercent": 0,
+    "stock": 3,
+    "criticalStock": 2,
+    "categorySlug": "electronica",
+    "condition": "VG+",
+    "format": "Doble LP",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1997,
+    "label": "Virgin",
+    "country": "Unión Europea",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-023.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Daftendirekt",
+        "duration": "2:45"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Wdpk 837 FM",
+        "duration": "0:28"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Revolution 909",
+        "duration": "5:35"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Da Funk",
+        "duration": "5:29"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Phoenix",
+        "duration": "4:57"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Fresh",
+        "duration": "4:04"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Around the World",
+        "duration": "7:10"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Rollin' & Scratchin'",
+        "duration": "7:29"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Teachers",
+        "duration": "2:53"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "High Fidelity",
+        "duration": "6:02"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Rock'n Roll",
+        "duration": "7:34"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Oh Yeah",
+        "duration": "2:01"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Burnin'",
+        "duration": "6:54"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Indo Silver Club",
+        "duration": "4:35"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Alive",
+        "duration": "5:16"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Funk Ad",
+        "duration": "0:51"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-024",
+    "slug": "the-low-end-theory-a-tribe-called-quest",
+    "title": "The Low End Theory",
+    "artist": "A Tribe Called Quest",
+    "description": "Copia usada NM. Bajo, jazz y conversación: el disco que abrió la puerta para otra forma de hacer rap.",
+    "price": 32990,
+    "discountPercent": 0,
+    "stock": 5,
+    "criticalStock": 2,
+    "categorySlug": "hip-hop",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "160 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1991,
+    "label": "Jive",
+    "country": "Estados Unidos",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-024.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Excursions",
+        "duration": "3:55"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Buggin' Out",
+        "duration": "3:37"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Rap Promoter",
+        "duration": "2:13"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Butter",
+        "duration": "3:39"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Verses from the Abstract",
+        "duration": "3:59"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Show Business",
+        "duration": "3:53"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Vibes and Stuff",
+        "duration": "4:18"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Infamous Date Rape",
+        "duration": "2:54"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Check the Rhime",
+        "duration": "3:37"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Everything Is Fair",
+        "duration": "2:58"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Jazz (We've Got)",
+        "duration": "4:10"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Skypager",
+        "duration": "2:12"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "What?",
+        "duration": "2:29"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "Scenario",
+        "duration": "4:10"
+      }
+    ],
+    "salePrice": null
+  },
+  {
+    "sku": "G33-025",
+    "slug": "pateando-piedras-los-prisioneros",
+    "title": "Pateando Piedras",
+    "artist": "Los Prisioneros",
+    "description": "Primera prensa chilena. Carátula con desgaste de esquinas y vinilo VG+; uno de los discos más buscados del catálogo nacional.",
+    "price": 62990,
+    "discountPercent": 15,
+    "stock": 2,
+    "criticalStock": 2,
+    "categorySlug": "rock",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "140 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1986,
+    "label": "EMI",
+    "country": "Chile",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-025.webp",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Muevan las Industrías",
+        "duration": "4:03"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Por Qué No Se Van",
+        "duration": "2:59"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "El Baile de los Que Sobran",
+        "duration": "5:44"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Estar Solo",
+        "duration": "4:25"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Exijo Ser un Héroe",
+        "duration": "5:37"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Quieren Dinero",
+        "duration": "5:14"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Por Favor",
+        "duration": "3:30"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Porque los Ricos",
+        "duration": "4:54"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Una Mujer Que No Llame la Atención",
+        "duration": "3:20"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Independencia Cultural",
+        "duration": "4:31"
+      }
+    ],
+    "salePrice": 52990
+  }
+]

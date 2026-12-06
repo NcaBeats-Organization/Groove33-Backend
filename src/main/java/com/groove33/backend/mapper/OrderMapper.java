@@ -1,0 +1,26 @@
+package com.groove33.backend.mapper;
+
+import com.groove33.backend.dto.response.OrderItemResponse;
+import com.groove33.backend.dto.response.OrderResponse;
+import com.groove33.backend.entity.Order;
+import com.groove33.backend.entity.OrderItem;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.ReportingPolicy;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
+public interface OrderMapper {
+
+    @Mapping(target = "shippingRegion", source = "order.shippingRegion.name")
+    @Mapping(target = "shippingComuna", source = "order.shippingComuna.name")
+    @Mapping(target = "items", source = "order.items")
+    @Mapping(target = "paymentRedirectUrl", source = "paymentRedirectUrl")
+    OrderResponse toResponse(Order order, String paymentRedirectUrl);
+
+    @Mapping(target = "slug", source = "product.slug")
+    OrderItemResponse toItemResponse(OrderItem item);
+
+    List<OrderItemResponse> toItemResponses(List<OrderItem> items);
+}
