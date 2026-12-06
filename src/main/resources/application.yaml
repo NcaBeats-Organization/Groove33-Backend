@@ -65,6 +65,13 @@ app:
   resend:
     api-key: ${RESEND_API_KEY:}
     from: ${RESEND_FROM:Groove33 <onboarding@resend.dev>}
+  r2:
+    account-id: ${R2_ACCOUNT_ID:}
+    access-key-id: ${R2_ACCESS_KEY_ID:}
+    secret-access-key: ${R2_SECRET_ACCESS_KEY:}
+    bucket: ${R2_BUCKET:groove33-vinyl-images}
+    public-base-url: ${R2_PUBLIC_BASE_URL:}
+    upload-expiration-minutes: ${R2_UPLOAD_EXPIRATION_MINUTES:10}
   demo-fulfillment:
     enabled: ${APP_DEMO_FULFILLMENT_ENABLED:true}
     poll-interval-ms: ${APP_DEMO_FULFILLMENT_POLL_MS:15000}

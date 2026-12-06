@@ -21,6 +21,7 @@ public class AppProperties {
     private Seed seed = new Seed();
     private Fintoc fintoc = new Fintoc();
     private Resend resend = new Resend();
+    private R2 r2 = new R2();
     private DemoFulfillment demoFulfillment = new DemoFulfillment();
 
     @Getter
@@ -65,6 +66,17 @@ public class AppProperties {
     public static class Resend {
         private String apiKey;
         private String from = "Groove33 <onboarding@resend.dev>";
+    }
+
+    @Getter
+    @Setter
+    public static class R2 {
+        private String accountId;
+        private String accessKeyId;
+        private String secretAccessKey;
+        private String bucket = "groove33-vinyl-images";
+        private String publicBaseUrl;
+        private long uploadExpirationMinutes = 10;
     }
 
     @Getter

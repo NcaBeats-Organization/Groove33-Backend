@@ -48,6 +48,26 @@ El backend maneja el callback, crea/vincula el usuario y redirige al frontend.
 Google no está sujeto a la restricción de dominios; el login normal con
 email/contraseña sí acepta solo `@duoc.cl`, `@profesor.duoc.cl` y `@gmail.com`.
 
+### Uploads a R2
+
+El backend genera URLs prefirmadas para subir imágenes directamente a R2.
+
+```env
+R2_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+R2_BUCKET=groove33-vinyl-images
+R2_PUBLIC_BASE_URL=https://pub-...r2.dev
+R2_UPLOAD_EXPIRATION_MINUTES=10
+```
+
+- `POST /api/v1/uploads/presign`
+- `POST /api/v1/uploads/complete`
+
+Scopes disponibles: `PRODUCT_COVER`, `CATEGORY_IMAGE`, `BLOG_COVER`.
+Tipos permitidos: JPG, PNG, WebP y AVIF. Máximo 10 MB.
+El bucket debe permitir `PUT` desde el origen del frontend.
+
 ### Resend
 
 El newsletter se guarda en PostgreSQL y se sincroniza con Resend.
