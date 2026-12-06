@@ -80,7 +80,8 @@ class ApiFlowIntegrationTest {
 
         mockMvc.perform(get("/api/v1/products?size=48"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.content.length()").value(25));
+                .andExpect(jsonPath("$.content.length()").value(48))
+                .andExpect(jsonPath("$.totalElements").value(88));
 
         mockMvc.perform(get("/api/v1/products?onSale=true&size=48"))
                 .andExpect(status().isOk())
@@ -88,7 +89,7 @@ class ApiFlowIntegrationTest {
 
         mockMvc.perform(get("/api/v1/categories"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(7));
+                .andExpect(jsonPath("$.length()").value(12));
 
         mockMvc.perform(get("/api/v1/products/kind-of-blue-miles-davis"))
                 .andExpect(status().isOk())
@@ -157,14 +158,16 @@ class ApiFlowIntegrationTest {
         Cookie[] vendorCookies = login("vendedor1@duoc.cl", "Vende123");
         MvcResult vendorProducts = mockMvc.perform(get("/api/v1/vendor/products").cookie(vendorCookies))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.content.length()").value(13))
+                .andExpect(jsonPath("$.content.length()").value(20))
+                .andExpect(jsonPath("$.totalElements").value(45))
                 .andExpect(jsonPath("$.content[0].sellerId").value(2))
                 .andReturn();
 
         Cookie[] vendor2Cookies = login("vendedor2@duoc.cl", "Vende456");
         MvcResult vendor2Products = mockMvc.perform(get("/api/v1/vendor/products").cookie(vendor2Cookies))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.content.length()").value(12))
+                .andExpect(jsonPath("$.content.length()").value(20))
+                .andExpect(jsonPath("$.totalElements").value(43))
                 .andReturn();
 
         long ownProductId = json(vendorProducts).path("content").path(0).path("id").asLong();

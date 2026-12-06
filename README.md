@@ -80,8 +80,9 @@ Con `APP_SEED_ENABLED=true` (solo demo/dev):
 | VENDEDOR | vendedor2@duoc.cl | Vende456 |
 | CLIENTE | cliente@gmail.com | Cliente1 |
 
-El seed carga 25 discos, 7 blogs, pedidos con historial de seguimiento,
-wishlist, regiones/comunas y categorías.
+El seed carga 88 discos, 12 categorías, 7 blogs, pedidos con historial de
+seguimiento, wishlist y regiones/comunas. Las portadas nuevas se sirven desde
+el CDN de Deezer; las antiguas permanecen en R2.
 
 ## Roles y permisos
 

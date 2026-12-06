@@ -83,7 +83,10 @@ public class DataInitializer implements ApplicationRunner {
     public void run(ApplicationArguments args) throws Exception {
         if (!properties.getSeed().isEnabled()) return;
         ensureReferenceData();
-        if (userRepository.count() > 0 || productRepository.count() > 0) return;
+        if (userRepository.count() > 0 || productRepository.count() > 0) {
+            syncNewProducts();
+            return;
+        }
 
         Region region = regionRepository.findAllByOrderByPositionAsc().stream()
                 .filter(r -> r.getName().equals("Metropolitana de Santiago"))
@@ -126,18 +129,23 @@ public class DataInitializer implements ApplicationRunner {
                     .name("Metropolitana de Santiago").code("RM").position(1).build());
             comunaRepository.save(Comuna.builder().name("Santiago").region(region).position(1).build());
         }
-        if (categoryRepository.count() == 0) {
-            String[][] categories = {
-                    {"jazz", "Jazz", "#FF4A1C"}, {"rock", "Rock", "#111111"},
-                    {"soul-funk", "Soul & Funk", "#D9D2C0"}, {"electronica", "Electrónica", "#2B3FBF"},
-                    {"hip-hop", "Hip-hop", "#E4DDCC"}, {"latinoamerica", "Latinoamérica", "#FF4A1C"},
-                    {"clasica", "Clásica", "#111111"}
-            };
-            int position = 1;
-            for (String[] item : categories) {
+        Map<String, Category> existing = new HashMap<>();
+        categoryRepository.findAll().forEach(c -> existing.put(c.getSlug(), c));
+        String[][] categories = {
+                {"jazz", "Jazz", "#FF4A1C"}, {"rock", "Rock", "#111111"},
+                {"soul-funk", "Soul & Funk", "#D9D2C0"}, {"electronica", "Electrónica", "#2B3FBF"},
+                {"hip-hop", "Hip-hop", "#E4DDCC"}, {"latinoamerica", "Latinoamérica", "#FF4A1C"},
+                {"metal", "Metal", "#3B3B3B"}, {"pop", "Pop", "#F2C4D8"},
+                {"punk", "Punk", "#FF4A1C"}, {"reggae", "Reggae", "#2E7D32"},
+                {"blues", "Blues", "#2B3FBF"}, {"indie", "Indie & Alternativo", "#E4DDCC"}
+        };
+        int position = 1;
+        for (String[] item : categories) {
+            if (!existing.containsKey(item[0])) {
                 categoryRepository.save(Category.builder().slug(item[0]).name(item[1])
-                        .color(item[2]).position(position++).active(true).build());
+                        .color(item[2]).position(position).active(true).build());
             }
+            position++;
         }
     }
 
@@ -184,48 +192,82 @@ public class DataInitializer implements ApplicationRunner {
         List<ProductSeed> seeds = read("seed/products.json", new TypeReference<>() {
         });
         Map<String, Product> result = new HashMap<>();
-        Map<String, Category> categories = new HashMap<>();
-        categoryRepository.findAll().forEach(c -> categories.put(c.getSlug(), c));
+        Map<String, Category> categories = categoriesBySlug();
         for (ProductSeed seed : seeds) {
             Category category = categories.get(seed.categorySlug());
             if (category == null) continue;
-            Product product = Product.builder()
-                    .sku(seed.sku())
-                    .slug(seed.slug())
-                    .title(seed.title())
-                    .artist(seed.artist())
-                    .description(seed.description())
-                    .price(seed.price())
-                    .salePrice(seed.salePrice())
-                    .stock(seed.stock())
-                    .criticalStock(seed.criticalStock())
-                    .category(category)
-                    .condition(seed.condition())
-                    .format(seed.format())
-                    .weight(seed.weight())
-                    .rpm(seed.rpm())
-                    .releaseYear(seed.releaseYear())
-                    .label(seed.label())
-                    .country(seed.country())
-                    .coverColor(seed.coverColor())
-                    .coverTextColor(seed.coverTextColor())
-                    .imageUrl(seed.imageUrl())
-                    .used(seed.used())
-                    .featured(seed.featured())
-                    .seller(sellers.get(seed.sellerKey()))
-                    .build();
-            for (TrackSeed track : seed.tracks()) {
-                product.getTracks().add(ProductTrack.builder()
-                        .product(product)
-                        .side(track.side())
-                        .position(track.position())
-                        .title(track.title())
-                        .duration(track.duration())
-                        .build());
-            }
-            result.put(product.getSku(), productRepository.save(product));
+            result.put(seed.sku(), createProduct(seed, category, sellers.get(seed.sellerKey())));
         }
         return result;
+    }
+
+    private void syncNewProducts() throws Exception {
+        List<ProductSeed> seeds = read("seed/products.json", new TypeReference<>() {
+        });
+        Map<String, Category> categories = categoriesBySlug();
+        Map<String, User> sellers = new HashMap<>();
+        userRepository.findByEmailIgnoreCase("vendedor1@duoc.cl").ifPresent(u -> sellers.put("vendor1", u));
+        userRepository.findByEmailIgnoreCase("vendedor2@duoc.cl").ifPresent(u -> sellers.put("vendor2", u));
+        if (sellers.isEmpty()) return;
+
+        java.util.Set<String> existingSkus = new java.util.HashSet<>();
+        productRepository.findAll().forEach(p -> existingSkus.add(p.getSku()));
+        int added = 0;
+        for (ProductSeed seed : seeds) {
+            if (existingSkus.contains(seed.sku())) continue;
+            Category category = categories.get(seed.categorySlug());
+            User seller = sellers.get(seed.sellerKey());
+            if (category == null || seller == null) continue;
+            productRepository.save(createProduct(seed, category, seller));
+            added++;
+        }
+        if (added > 0) {
+            log.info("Catálogo sincronizado: {} productos nuevos", added);
+        }
+    }
+
+    private Map<String, Category> categoriesBySlug() {
+        Map<String, Category> categories = new HashMap<>();
+        categoryRepository.findAll().forEach(c -> categories.put(c.getSlug(), c));
+        return categories;
+    }
+
+    private Product createProduct(ProductSeed seed, Category category, User seller) {
+        Product product = Product.builder()
+                .sku(seed.sku())
+                .slug(seed.slug())
+                .title(seed.title())
+                .artist(seed.artist())
+                .description(seed.description())
+                .price(seed.price())
+                .salePrice(seed.salePrice())
+                .stock(seed.stock())
+                .criticalStock(seed.criticalStock())
+                .category(category)
+                .condition(seed.condition())
+                .format(seed.format())
+                .weight(seed.weight())
+                .rpm(seed.rpm())
+                .releaseYear(seed.releaseYear())
+                .label(seed.label())
+                .country(seed.country())
+                .coverColor(seed.coverColor())
+                .coverTextColor(seed.coverTextColor())
+                .imageUrl(seed.imageUrl())
+                .used(seed.used())
+                .featured(seed.featured())
+                .seller(seller)
+                .build();
+        for (TrackSeed track : seed.tracks()) {
+            product.getTracks().add(ProductTrack.builder()
+                    .product(product)
+                    .side(track.side())
+                    .position(track.position())
+                    .title(track.title())
+                    .duration(track.duration())
+                    .build());
+        }
+        return productRepository.save(product);
     }
 
     private void seedBlogs(User admin, Map<String, Product> products) throws Exception {

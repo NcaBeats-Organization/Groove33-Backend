@@ -2521,5 +2521,6092 @@
       }
     ],
     "salePrice": 52990
+  },
+  {
+    "sku": "G33-026",
+    "slug": "2pac-all-eyez-on-me",
+    "title": "All Eyez On Me",
+    "artist": "2Pac",
+    "description": "All Eyez On Me (1996) en vinilo. Estados Unidos pressing, Death Row / Interscope. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del hip hop.",
+    "price": 31990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "hip-hop",
+    "condition": "VG+",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1996,
+    "label": "Death Row / Interscope",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/7856515f9e28265943f125fad02f63b1/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Ambitionz Az A Ridah",
+        "duration": "4:38"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "All About U",
+        "duration": "4:36"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Skandalouz",
+        "duration": "4:08"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Got My Mind Made Up",
+        "duration": "5:12"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "How Do U Want It",
+        "duration": "4:47"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "2 Of Amerikaz Most Wanted",
+        "duration": "4:06"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "No More Pain",
+        "duration": "6:14"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Heartz Of Men",
+        "duration": "4:43"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Life Goes On",
+        "duration": "5:01"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Only God Can Judge Me",
+        "duration": "4:57"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Tradin' War Stories",
+        "duration": "5:29"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "California Love (Remix)",
+        "duration": "6:24"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "I Ain't Mad At Cha",
+        "duration": "4:53"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "What's Ya Phone #",
+        "duration": "5:09"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Can't C Me",
+        "duration": "5:30"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Shorty Wanna Be A Thug",
+        "duration": "3:51"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Holla At Me",
+        "duration": "4:55"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Wonda Why They Call U Bytch",
+        "duration": "4:18"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "When We Ride",
+        "duration": "5:09"
+      },
+      {
+        "side": "C",
+        "position": 6,
+        "title": "Thug Passion",
+        "duration": "5:07"
+      },
+      {
+        "side": "C",
+        "position": 7,
+        "title": "Picture Me Rollin'",
+        "duration": "5:14"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Check Out Time",
+        "duration": "4:39"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Ratha Be Ya Nigga",
+        "duration": "4:13"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "All Eyez On Me",
+        "duration": "5:07"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Run Tha Streetz",
+        "duration": "5:16"
+      },
+      {
+        "side": "D",
+        "position": 5,
+        "title": "Ain't Hard 2 Find",
+        "duration": "4:28"
+      },
+      {
+        "side": "D",
+        "position": 6,
+        "title": "Heaven Ain't Hard 2 Find",
+        "duration": "3:59"
+      }
+    ]
+  },
+  {
+    "sku": "G33-027",
+    "slug": "eminem-the-marshall-mathers-lp",
+    "title": "The Marshall Mathers LP",
+    "artist": "Eminem",
+    "description": "The Marshall Mathers LP (2000) en vinilo. Estados Unidos pressing, Aftermath / Interscope. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del hip hop.",
+    "price": 34990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "hip-hop",
+    "condition": "NM",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2000,
+    "label": "Aftermath / Interscope",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/941c2d3c366affdc662956559e078a4e/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Public Service Announcement 2000",
+        "duration": "0:25"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Kill You",
+        "duration": "4:24"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Stan",
+        "duration": "6:43"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Paul (Skit)",
+        "duration": "0:11"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Who Knew",
+        "duration": "3:48"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Steve Berman",
+        "duration": "0:54"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "The Way I Am",
+        "duration": "4:51"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "The Real Slim Shady",
+        "duration": "4:44"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Remember Me?",
+        "duration": "3:39"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "I'm Back",
+        "duration": "5:10"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Marshall Mathers",
+        "duration": "5:20"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Ken Kaniff (Skit)",
+        "duration": "1:02"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Drug Ballad",
+        "duration": "5:00"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Amityville (Album Version Explicit)",
+        "duration": "4:14"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Bitch Please II",
+        "duration": "4:48"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Kim",
+        "duration": "6:17"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Under The Influence",
+        "duration": "5:21"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Criminal",
+        "duration": "5:19"
+      }
+    ]
+  },
+  {
+    "sku": "G33-028",
+    "slug": "eminem-the-eminem-show",
+    "title": "The Eminem Show",
+    "artist": "Eminem",
+    "description": "The Eminem Show (2002) en vinilo. Estados Unidos pressing, Shady / Aftermath. Edición sellada, revisada y lista para sonar. Una pieza esencial del hip hop.",
+    "price": 36990,
+    "salePrice": null,
+    "stock": 3,
+    "criticalStock": 0,
+    "categorySlug": "hip-hop",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2002,
+    "label": "Shady / Aftermath",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/ec3c8ed67427064c70f67e5815b74cef/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Curtains Up (Skit)",
+        "duration": "0:29"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "White America",
+        "duration": "5:24"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Business",
+        "duration": "4:11"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Cleanin' Out My Closet",
+        "duration": "4:57"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Square Dance",
+        "duration": "5:23"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "The Kiss (Skit)",
+        "duration": "1:15"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Soldier",
+        "duration": "3:46"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Say Goodbye Hollywood",
+        "duration": "4:32"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Drips",
+        "duration": "4:45"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Without Me",
+        "duration": "4:50"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Paul Rosenberg (Skit)",
+        "duration": "0:22"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Sing For The Moment",
+        "duration": "5:39"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Superman",
+        "duration": "5:50"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Hailie's Song",
+        "duration": "5:20"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "Steve Berman (Skit)",
+        "duration": "0:33"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "When The Music Stops",
+        "duration": "4:29"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Say What You Say",
+        "duration": "5:09"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Till I Collapse",
+        "duration": "4:57"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "My Dad's Gone Crazy",
+        "duration": "4:27"
+      },
+      {
+        "side": "D",
+        "position": 5,
+        "title": "Curtains Close",
+        "duration": "1:01"
+      }
+    ]
+  },
+  {
+    "sku": "G33-029",
+    "slug": "dr-dre-2001",
+    "title": "2001",
+    "artist": "Dr. Dre",
+    "description": "2001 (1999) en vinilo. Estados Unidos pressing, Aftermath / Interscope. Edición sellada, revisada y lista para sonar. Una pieza esencial del hip hop.",
+    "price": 36990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "hip-hop",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1999,
+    "label": "Aftermath / Interscope",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/0d9a24d054cbc5ab11843beed9f1422b/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Lolo (Intro)",
+        "duration": "0:41"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "The Watcher",
+        "duration": "3:27"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Fuck You",
+        "duration": "3:25"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Still D.R.E.",
+        "duration": "4:31"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Big Ego's",
+        "duration": "3:58"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Xxplosive",
+        "duration": "3:35"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "What's The Difference",
+        "duration": "4:04"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Bar One",
+        "duration": "0:51"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Light Speed",
+        "duration": "2:41"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Forgot About Dre",
+        "duration": "3:42"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "The Next Episode",
+        "duration": "2:42"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Let's Get High",
+        "duration": "2:27"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Bitch Niggaz",
+        "duration": "4:14"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "The Car Bomb",
+        "duration": "1:01"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Murder Ink",
+        "duration": "2:28"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Ed-Ucation",
+        "duration": "1:32"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "Some L.A. Niggaz",
+        "duration": "4:25"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Pause 4 Porno",
+        "duration": "1:33"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Housewife",
+        "duration": "4:03"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Ackrite",
+        "duration": "3:40"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Bang Bang",
+        "duration": "3:42"
+      },
+      {
+        "side": "D",
+        "position": 5,
+        "title": "The Message",
+        "duration": "5:09"
+      }
+    ]
+  },
+  {
+    "sku": "G33-030",
+    "slug": "dr-dre-the-chronic",
+    "title": "The Chronic",
+    "artist": "Dr. Dre",
+    "description": "The Chronic (1992) en vinilo. Estados Unidos pressing, Death Row / Interscope. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del hip hop.",
+    "price": 31990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "hip-hop",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1992,
+    "label": "Death Row / Interscope",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/36cffacf94fdcc49921affe8a865f6f1/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "The Chronic (Intro)",
+        "duration": "1:58"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Fuck Wit Dre Day (And Everybody's Celebratin')",
+        "duration": "4:52"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Let Me Ride",
+        "duration": "4:21"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "The Day The Niggaz Took Over",
+        "duration": "4:33"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Nuthin' But A \"G\" Thang",
+        "duration": "3:58"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Deeez Nuuuts",
+        "duration": "5:06"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Lil' Ghetto Boy",
+        "duration": "5:29"
+      },
+      {
+        "side": "A",
+        "position": 8,
+        "title": "A Nigga Witta Gun",
+        "duration": "3:52"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Rat-Tat-Tat-Tat",
+        "duration": "3:49"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "The $20 Sack Pyramid",
+        "duration": "2:53"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Lyrical Gangbang",
+        "duration": "4:04"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "High Powered",
+        "duration": "2:44"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "The Doctor's Office",
+        "duration": "1:04"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Stranded On Death Row",
+        "duration": "4:47"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "The Roach (The Chronic Outro)",
+        "duration": "4:37"
+      },
+      {
+        "side": "B",
+        "position": 8,
+        "title": "Bitches Ain't Shit",
+        "duration": "4:47"
+      }
+    ]
+  },
+  {
+    "sku": "G33-031",
+    "slug": "50-cent-get-rich-or-die-tryin",
+    "title": "Get Rich Or Die Tryin'",
+    "artist": "50 Cent",
+    "description": "Get Rich Or Die Tryin' (2003) en vinilo. Estados Unidos pressing, Shady / Aftermath. Edición sellada, revisada y lista para sonar. Una pieza esencial del hip hop.",
+    "price": 34990,
+    "salePrice": null,
+    "stock": 3,
+    "criticalStock": 0,
+    "categorySlug": "hip-hop",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2003,
+    "label": "Shady / Aftermath",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/8f4dd4d8abf85ceda96b6b4adf217590/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Intro",
+        "duration": "0:06"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "What Up Gangsta",
+        "duration": "2:57"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Patiently Waiting",
+        "duration": "4:48"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Many Men (Wish Death)",
+        "duration": "4:16"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "In Da Club",
+        "duration": "3:13"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "High All The Time",
+        "duration": "4:29"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Heat",
+        "duration": "4:12"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "If I Can't",
+        "duration": "3:16"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Blood Hound",
+        "duration": "4:00"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Back Down",
+        "duration": "4:03"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "P.I.M.P.",
+        "duration": "4:09"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Like My Style",
+        "duration": "3:13"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Poor Lil Rich",
+        "duration": "3:18"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "21 Questions",
+        "duration": "3:44"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "Don't Push Me",
+        "duration": "4:08"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Gotta Make It To Heaven",
+        "duration": "4:00"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Wanksta",
+        "duration": "3:39"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "U Not Like Me",
+        "duration": "4:15"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Lifes On The Line",
+        "duration": "3:38"
+      }
+    ]
+  },
+  {
+    "sku": "G33-032",
+    "slug": "50-cent-the-massacre",
+    "title": "The Massacre",
+    "artist": "50 Cent",
+    "description": "The Massacre (2005) en vinilo. Estados Unidos pressing, Shady / Aftermath. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del hip hop.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "hip-hop",
+    "condition": "VG+",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2005,
+    "label": "Shady / Aftermath",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/8550ab66b25e9ccfbe3cad3cdb7d8284/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Intro/ 50 Cent / The Massacre",
+        "duration": "0:42"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "In My Hood",
+        "duration": "3:51"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "This Is 50",
+        "duration": "3:04"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "I'm Supposed To Die Tonight",
+        "duration": "3:50"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Piggy Bank",
+        "duration": "4:16"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "GATman And Robbin",
+        "duration": "3:47"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Candy Shop",
+        "duration": "3:28"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Outta Control",
+        "duration": "3:21"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Get In My Car",
+        "duration": "4:06"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Ski Mask Way",
+        "duration": "3:05"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "A Baltimore Love Thing",
+        "duration": "4:17"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Ryder Music",
+        "duration": "3:48"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Disco Inferno",
+        "duration": "3:36"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Just A Lil Bit",
+        "duration": "3:57"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Gunz Come Out",
+        "duration": "4:24"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "My Toy Soldier",
+        "duration": "3:44"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Position Of Power",
+        "duration": "3:12"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Build You Up",
+        "duration": "2:55"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "God Gave Me Style",
+        "duration": "3:02"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "So Amazing",
+        "duration": "3:16"
+      },
+      {
+        "side": "D",
+        "position": 5,
+        "title": "I Don't Need 'Em",
+        "duration": "3:21"
+      }
+    ]
+  },
+  {
+    "sku": "G33-033",
+    "slug": "snoop-dogg-doggystyle",
+    "title": "Doggystyle",
+    "artist": "Snoop Dogg",
+    "description": "Doggystyle (1993) en vinilo. Estados Unidos pressing, Death Row / Interscope. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del hip hop.",
+    "price": 32990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "hip-hop",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1993,
+    "label": "Death Row / Interscope",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/513525f8796e03f191e5496cdf39b192/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Bathtub",
+        "duration": "1:50"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "G Funk Intro",
+        "duration": "2:24"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Gin and Juice",
+        "duration": "3:31"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Tha Shiznit",
+        "duration": "4:40"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Lodi Dodi",
+        "duration": "5:01"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Murder Was The Case",
+        "duration": "3:38"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Serial Killa",
+        "duration": "3:33"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Who Am I (What’s My Name)?",
+        "duration": "4:06"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "For All My Niggaz & Bitches",
+        "duration": "4:43"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Ain’t No Fun (If The Homies Can’t Have None)",
+        "duration": "4:06"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Doggy Dogg World",
+        "duration": "5:38"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Gz and Hustlas",
+        "duration": "4:35"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Pump Pump",
+        "duration": "4:39"
+      }
+    ]
+  },
+  {
+    "sku": "G33-034",
+    "slug": "john-coltrane-giant-steps",
+    "title": "Giant Steps",
+    "artist": "John Coltrane",
+    "description": "Giant Steps (1960) en vinilo. Estados Unidos pressing, Atlantic. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del jazz.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "jazz",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1960,
+    "label": "Atlantic",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/2470093a7d7f0a00e08dd82b47ce92ec/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Giant Steps",
+        "duration": "4:44"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Cousin Mary",
+        "duration": "5:46"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Countdown",
+        "duration": "2:23"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Spiral",
+        "duration": "5:58"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Syeeda's Song Flute",
+        "duration": "7:01"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Naima",
+        "duration": "4:21"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Mr. P. C.",
+        "duration": "6:55"
+      }
+    ]
+  },
+  {
+    "sku": "G33-035",
+    "slug": "miles-davis-sketches-of-spain",
+    "title": "Sketches Of Spain",
+    "artist": "Miles Davis",
+    "description": "Sketches Of Spain (1960) en vinilo. Estados Unidos pressing, Columbia. Edición sellada, revisada y lista para sonar. Una pieza esencial del jazz.",
+    "price": 32990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "jazz",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1960,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/1a1f421286cb1bbd8821d7463bbda464/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Concierto de Aranjuez: Adagio",
+        "duration": "16:21"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Will O' the Wisp",
+        "duration": "3:47"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "The Pan Piper",
+        "duration": "3:52"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Saeta",
+        "duration": "5:33"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Solea",
+        "duration": "12:14"
+      }
+    ]
+  },
+  {
+    "sku": "G33-036",
+    "slug": "herbie-hancock-maiden-voyage",
+    "title": "Maiden Voyage",
+    "artist": "Herbie Hancock",
+    "description": "Maiden Voyage (1965) en vinilo. Estados Unidos pressing, Blue Note. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del jazz.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "jazz",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1965,
+    "label": "Blue Note",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/6a0b717df6700ee2484bdc7d053d0a07/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Maiden Voyage",
+        "duration": "7:57"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "The Eye Of The Hurricane",
+        "duration": "6:01"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Little One",
+        "duration": "8:47"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Survival Of The Fittest",
+        "duration": "10:03"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Dolphin Dance",
+        "duration": "9:16"
+      }
+    ]
+  },
+  {
+    "sku": "G33-037",
+    "slug": "bill-evans-sunday-at-the-village-vanguard",
+    "title": "Sunday At The Village Vanguard",
+    "artist": "Bill Evans",
+    "description": "Sunday At The Village Vanguard (1961) en vinilo. Estados Unidos pressing, Riverside. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del jazz.",
+    "price": 24990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "jazz",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1961,
+    "label": "Riverside",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/f440fa3e448e0edf545cc816f3a599c2/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Gloria's Step",
+        "duration": "6:12"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Man's Gone Now",
+        "duration": "6:25"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Solar",
+        "duration": "8:56"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Alice in Wonderland",
+        "duration": "8:32"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "All of You",
+        "duration": "8:19"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Jade Visions",
+        "duration": "3:55"
+      }
+    ]
+  },
+  {
+    "sku": "G33-038",
+    "slug": "charles-mingus-mingus-ah-um",
+    "title": "Mingus Ah Um",
+    "artist": "Charles Mingus",
+    "description": "Mingus Ah Um (1959) en vinilo. Estados Unidos pressing, Columbia. Edición sellada, revisada y lista para sonar. Una pieza esencial del jazz.",
+    "price": 31990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "jazz",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1959,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/82adc1b128b7cc37198e48dc628fe436/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Better Get Hit In Your Soul (Instrumental)",
+        "duration": "7:21"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Goodbye Pork Pie Hat",
+        "duration": "4:46"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Boogie Stop Shuffle",
+        "duration": "3:41"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Self-Portrait In Three Colours",
+        "duration": "3:05"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Open Letter to Duke",
+        "duration": "4:56"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Bird Calls",
+        "duration": "3:12"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Fables Of Faubus",
+        "duration": "8:12"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Pussy Cat Dues",
+        "duration": "6:27"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Jelly Roll",
+        "duration": "4:01"
+      }
+    ]
+  },
+  {
+    "sku": "G33-039",
+    "slug": "ac-dc-back-in-black",
+    "title": "Back In Black",
+    "artist": "AC/DC",
+    "description": "Back In Black (1980) en vinilo. Estados Unidos pressing, Atlantic. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del rock.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "rock",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1980,
+    "label": "Atlantic",
+    "country": "Estados Unidos",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/41041b14873956eff0459c8ea2c296a8/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Hells Bells",
+        "duration": "5:09"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Shoot to Thrill",
+        "duration": "5:14"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "What Do You Do for Money Honey",
+        "duration": "3:33"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Givin the Dog a Bone",
+        "duration": "3:30"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Let Me Put My Love Into You",
+        "duration": "4:12"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Back In Black",
+        "duration": "4:13"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "You Shook Me All Night Long",
+        "duration": "3:28"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Have a Drink on Me",
+        "duration": "3:57"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Shake a Leg",
+        "duration": "4:03"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Rock and Roll Ain't Noise Pollution",
+        "duration": "4:26"
+      }
+    ]
+  },
+  {
+    "sku": "G33-040",
+    "slug": "journey-escape",
+    "title": "Escape",
+    "artist": "Journey",
+    "description": "Escape (1981) en vinilo. Estados Unidos pressing, Columbia. Edición sellada, revisada y lista para sonar. Una pieza esencial del rock.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "rock",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1981,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/0d4a3bfa2ee80789b86951e182a8e607/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Don't Stop Believin' (2022 Remaster)",
+        "duration": "4:09"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Stone in Love (2022 Remaster)",
+        "duration": "4:25"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Who's Crying Now (2022 Remaster)",
+        "duration": "5:00"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Keep on Runnin' (2022 Remaster)",
+        "duration": "3:40"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Still They Ride (2022 Remaster)",
+        "duration": "3:49"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Escape (2022 Remaster)",
+        "duration": "5:17"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Lay It Down (2022 Remaster)",
+        "duration": "4:13"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Dead or Alive (2022 Remaster)",
+        "duration": "3:19"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Mother, Father (2022 Remaster)",
+        "duration": "5:28"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Open Arms (2022 Remaster)",
+        "duration": "3:19"
+      }
+    ]
+  },
+  {
+    "sku": "G33-041",
+    "slug": "led-zeppelin-led-zeppelin-iv",
+    "title": "Led Zeppelin IV",
+    "artist": "Led Zeppelin",
+    "description": "Led Zeppelin IV (1971) en vinilo. Reino Unido pressing, Atlantic. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del rock.",
+    "price": 34990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "rock",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1971,
+    "label": "Atlantic",
+    "country": "Reino Unido",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/d9a0c5312a2f7427bcd4666c4f358e06/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Black Dog",
+        "duration": "4:56"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Rock And Roll",
+        "duration": "3:40"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "The Battle Of Evermore",
+        "duration": "5:51"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Stairway To Heaven",
+        "duration": "8:02"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Misty Mountain Hop",
+        "duration": "4:38"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Four Sticks",
+        "duration": "4:45"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Going To California",
+        "duration": "3:32"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "When The Levee Breaks",
+        "duration": "7:10"
+      }
+    ]
+  },
+  {
+    "sku": "G33-042",
+    "slug": "the-rolling-stones-exile-on-main-st",
+    "title": "Exile On Main St.",
+    "artist": "The Rolling Stones",
+    "description": "Exile On Main St. (1972) en vinilo. Estados Unidos pressing, Rolling Stones. Edición sellada, revisada y lista para sonar. Una pieza esencial del rock.",
+    "price": 39990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "rock",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1972,
+    "label": "Rolling Stones",
+    "country": "Estados Unidos",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/28e5ea6c9e305a2cb85a589b1260a88a/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Rocks Off",
+        "duration": "4:31"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Rip This Joint",
+        "duration": "2:22"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Shake Your Hips",
+        "duration": "2:59"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Casino Boogie",
+        "duration": "3:33"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Tumbling Dice",
+        "duration": "3:45"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Sweet Virginia",
+        "duration": "4:25"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Torn And Frayed",
+        "duration": "4:17"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Sweet Black Angel",
+        "duration": "2:54"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Loving Cup",
+        "duration": "4:23"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Happy",
+        "duration": "3:04"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Turd On The Run",
+        "duration": "2:36"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Ventilator Blues",
+        "duration": "3:24"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "I Just Want To See His Face",
+        "duration": "2:52"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "Let It Loose",
+        "duration": "5:16"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "All Down The Line",
+        "duration": "3:49"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Stop Breaking Down",
+        "duration": "4:34"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Shine A Light",
+        "duration": "4:14"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Soul Survivor",
+        "duration": "3:49"
+      }
+    ]
+  },
+  {
+    "sku": "G33-043",
+    "slug": "david-bowie-the-rise-and-fall-of-ziggy-stardust",
+    "title": "The Rise And Fall Of Ziggy Stardust",
+    "artist": "David Bowie",
+    "description": "The Rise And Fall Of Ziggy Stardust (1972) en vinilo. Reino Unido pressing, RCA. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del rock.",
+    "price": 32990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "rock",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1972,
+    "label": "RCA",
+    "country": "Reino Unido",
+    "coverColor": "#111111",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/23bdeda0503dec55e7ba6a9f56d0c3c2/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Five Years (2012 Remaster)",
+        "duration": "4:43"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Soul Love (2012 Remaster)",
+        "duration": "3:34"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Moonage Daydream (2012 Remaster)",
+        "duration": "4:39"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Starman (2012 Remaster)",
+        "duration": "4:14"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "It Ain't Easy (2012 Remaster)",
+        "duration": "2:57"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Lady Stardust (2012 Remaster)",
+        "duration": "3:21"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Star (2012 Remaster)",
+        "duration": "2:47"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Hang on to Yourself (2012 Remaster)",
+        "duration": "2:39"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Ziggy Stardust (2012 Remaster)",
+        "duration": "3:13"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Suffragette City (2012 Remaster)",
+        "duration": "3:28"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Rock 'n' Roll Suicide (2012 Remaster)",
+        "duration": "2:58"
+      }
+    ]
+  },
+  {
+    "sku": "G33-044",
+    "slug": "curtis-mayfield-superfly",
+    "title": "Superfly",
+    "artist": "Curtis Mayfield",
+    "description": "Superfly (1972) en vinilo. Estados Unidos pressing, Curtom. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del soul funk.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "soul-funk",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1972,
+    "label": "Curtom",
+    "country": "Estados Unidos",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/b4e4f807faaeb21b3f9723d9ca82ff33/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Little Child Runnin' Wild",
+        "duration": "5:26"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Pusherman",
+        "duration": "5:00"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Freddie's Dead",
+        "duration": "5:28"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Junkie Chase (Instrumental)",
+        "duration": "1:40"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Give Me Your Love (Love Song)",
+        "duration": "4:20"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Eddie You Should Know Better",
+        "duration": "2:20"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "No Thing on Me (Cocaine Song)",
+        "duration": "4:58"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Think (Instrumental)",
+        "duration": "3:48"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Superfly",
+        "duration": "3:53"
+      }
+    ]
+  },
+  {
+    "sku": "G33-045",
+    "slug": "james-brown-live-at-the-apollo",
+    "title": "Live At The Apollo",
+    "artist": "James Brown",
+    "description": "Live At The Apollo (1963) en vinilo. Estados Unidos pressing, King. Edición sellada, revisada y lista para sonar. Una pieza esencial del soul funk.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "soul-funk",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1963,
+    "label": "King",
+    "country": "Estados Unidos",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/08e62be518e2b6d9cebd1838c36f8f2c/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Introduction by Fats Gonder (Opening Fanfare) (Live)",
+        "duration": "1:48"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "I'll Go Crazy (Live)",
+        "duration": "2:05"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Try Me (Live)",
+        "duration": "2:26"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Think (Live)",
+        "duration": "1:57"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "I Don't Mind (Live)",
+        "duration": "2:38"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Lost Someone (Live)",
+        "duration": "10:43"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Medley: Please, Please, Please / You've Got the Power / I Found Someone (Live)",
+        "duration": "6:26"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Night Train (Live)",
+        "duration": "3:28"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Think (Live)",
+        "duration": "2:00"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Medley: I Found Someone / Why Do You Do Me / I Want You so Bad (Live)",
+        "duration": "2:10"
+      }
+    ]
+  },
+  {
+    "sku": "G33-046",
+    "slug": "sly-and-the-family-stone-there-s-a-riot-goin-on",
+    "title": "There's A Riot Goin' On",
+    "artist": "Sly & The Family Stone",
+    "description": "There's A Riot Goin' On (1971) en vinilo. Estados Unidos pressing, Epic. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del soul funk.",
+    "price": 31990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "soul-funk",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1971,
+    "label": "Epic",
+    "country": "Estados Unidos",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/888e7a061815c4793a4125c51b6a2bc4/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Luv N' Haight (Single Version)",
+        "duration": "4:01"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Just Like a Baby",
+        "duration": "5:12"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Poet",
+        "duration": "3:01"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Family Affair (Single Version)",
+        "duration": "3:05"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Africa Talks to You (\"The Asphalt Jungle\")",
+        "duration": "8:43"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "There's a Riot Goin' On (silent)",
+        "duration": "0:04"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Brave & Strong (Single Version)",
+        "duration": "3:30"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "(You Caught Me) Smilin' (Single Version)",
+        "duration": "2:53"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Time",
+        "duration": "3:00"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Spaced Cowboy",
+        "duration": "3:55"
+      }
+    ]
+  },
+  {
+    "sku": "G33-047",
+    "slug": "earth-wind-and-fire-that-s-the-way-of-the-world",
+    "title": "That's The Way Of The World",
+    "artist": "Earth, Wind & Fire",
+    "description": "That's The Way Of The World (1975) en vinilo. Estados Unidos pressing, Columbia. Edición sellada, revisada y lista para sonar. Una pieza esencial del soul funk.",
+    "price": 28990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "soul-funk",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1975,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/dced85766846f9faa3f097f092941f36/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Shining Star",
+        "duration": "2:51"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "That's the Way of the World",
+        "duration": "5:46"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Happy Feelin'",
+        "duration": "3:36"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "All About Love (First Impression)",
+        "duration": "6:35"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Yearnin' Learnin'",
+        "duration": "3:39"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Reasons",
+        "duration": "4:59"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Africano",
+        "duration": "5:09"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "See the Light",
+        "duration": "6:18"
+      }
+    ]
+  },
+  {
+    "sku": "G33-048",
+    "slug": "al-green-let-s-stay-together",
+    "title": "Let's Stay Together",
+    "artist": "Al Green",
+    "description": "Let's Stay Together (1972) en vinilo. Estados Unidos pressing, Hi. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del soul funk.",
+    "price": 26990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "soul-funk",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1972,
+    "label": "Hi",
+    "country": "Estados Unidos",
+    "coverColor": "#D9D2C0",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/636b12f33731e3c4415c5e02a149237b/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Let's Stay Together",
+        "duration": "3:19"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "La-La for You",
+        "duration": "3:30"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "So You're Leaving",
+        "duration": "2:55"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "What Is This Feeling",
+        "duration": "3:42"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Old Time Lovin'",
+        "duration": "3:18"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "I've Never Found a Girl",
+        "duration": "3:40"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "How Can You Mend a Broken Heart",
+        "duration": "6:23"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Judy",
+        "duration": "3:44"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "It Ain't No Fun to Me",
+        "duration": "3:29"
+      }
+    ]
+  },
+  {
+    "sku": "G33-049",
+    "slug": "the-chemical-brothers-dig-your-own-hole",
+    "title": "Dig Your Own Hole",
+    "artist": "The Chemical Brothers",
+    "description": "Dig Your Own Hole (1997) en vinilo. Reino Unido pressing, Virgin. Edición sellada, revisada y lista para sonar. Una pieza esencial del electronica.",
+    "price": 34990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "electronica",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1997,
+    "label": "Virgin",
+    "country": "Reino Unido",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/7c8bd1e14f031edc71eb4fdd6737c428/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Block Rockin' Beats",
+        "duration": "5:13"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Dig Your Own Hole",
+        "duration": "5:27"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Elektrobank",
+        "duration": "8:18"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Piku",
+        "duration": "4:55"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Setting Sun",
+        "duration": "5:27"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "It Doesn't Matter",
+        "duration": "6:14"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Don't Stop The Rock",
+        "duration": "4:49"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Get Up On It Like This",
+        "duration": "2:45"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Lost In The K-Hole",
+        "duration": "3:52"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Where Do I Begin",
+        "duration": "6:56"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "The Private Psychedelic Reel",
+        "duration": "9:21"
+      }
+    ]
+  },
+  {
+    "sku": "G33-050",
+    "slug": "massive-attack-mezzanine",
+    "title": "Mezzanine",
+    "artist": "Massive Attack",
+    "description": "Mezzanine (1998) en vinilo. Reino Unido pressing, Virgin. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del electronica.",
+    "price": 32990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "electronica",
+    "condition": "NM",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1998,
+    "label": "Virgin",
+    "country": "Reino Unido",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/85abbdc3ed4a7b94ace97f868fe70f63/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Angel",
+        "duration": "6:18"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Risingson",
+        "duration": "4:59"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Teardrop",
+        "duration": "5:27"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Inertia Creeps",
+        "duration": "5:56"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Exchange",
+        "duration": "4:11"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Dissolved Girl",
+        "duration": "6:07"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Man Next Door",
+        "duration": "5:55"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Black Milk",
+        "duration": "6:20"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Mezzanine",
+        "duration": "5:54"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Group Four",
+        "duration": "8:13"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "(Exchange)",
+        "duration": "4:08"
+      }
+    ]
+  },
+  {
+    "sku": "G33-051",
+    "slug": "portishead-dummy",
+    "title": "Dummy",
+    "artist": "Portishead",
+    "description": "Dummy (1994) en vinilo. Reino Unido pressing, Go! Beat. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del electronica.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "electronica",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1994,
+    "label": "Go! Beat",
+    "country": "Reino Unido",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/5942b88996f33c82790023d5d99395d3/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Mysterons",
+        "duration": "5:02"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Sour Times",
+        "duration": "4:11"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Strangers",
+        "duration": "3:55"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "It Could Be Sweet",
+        "duration": "4:17"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Wandering Star",
+        "duration": "4:51"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "It's A Fire",
+        "duration": "3:45"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Numb",
+        "duration": "3:55"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Roads",
+        "duration": "5:04"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Pedestal",
+        "duration": "3:37"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Biscuit",
+        "duration": "5:01"
+      }
+    ]
+  },
+  {
+    "sku": "G33-052",
+    "slug": "the-prodigy-the-fat-of-the-land",
+    "title": "The Fat Of The Land",
+    "artist": "The Prodigy",
+    "description": "The Fat Of The Land (1997) en vinilo. Reino Unido pressing, XL. Edición sellada, revisada y lista para sonar. Una pieza esencial del electronica.",
+    "price": 31990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "electronica",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1997,
+    "label": "XL",
+    "country": "Reino Unido",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/ca2a015f912887a634e2a0a124acb05a/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Smack My Bitch Up",
+        "duration": "5:43"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Breathe",
+        "duration": "5:36"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Diesel Power",
+        "duration": "4:17"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Funky Shit",
+        "duration": "5:16"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Serial Thrilla",
+        "duration": "5:11"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Mindfields",
+        "duration": "5:39"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Narayan",
+        "duration": "9:05"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Firestarter",
+        "duration": "4:39"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Climbatize",
+        "duration": "6:38"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Fuel My Fire",
+        "duration": "4:18"
+      }
+    ]
+  },
+  {
+    "sku": "G33-053",
+    "slug": "bjork-homogenic",
+    "title": "Homogenic",
+    "artist": "Björk",
+    "description": "Homogenic (1997) en vinilo. Reino Unido pressing, One Little Independent. Edición sellada, revisada y lista para sonar. Una pieza esencial del electronica.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "electronica",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1997,
+    "label": "One Little Independent",
+    "country": "Reino Unido",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/767ed9448afc5f293cd951da92ae5b3d/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Hunter",
+        "duration": "4:15"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Jóga",
+        "duration": "5:05"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Unravel",
+        "duration": "3:21"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Bachelorette",
+        "duration": "5:12"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "All Neon Like",
+        "duration": "5:53"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "5 Years",
+        "duration": "4:29"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Immature (Mark Bell's Version)",
+        "duration": "3:06"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Alarm Call",
+        "duration": "4:19"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Pluto",
+        "duration": "3:19"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "All Is Full Of Love (Howie's Version)",
+        "duration": "4:33"
+      }
+    ]
+  },
+  {
+    "sku": "G33-054",
+    "slug": "los-bunkers-vida-de-perros",
+    "title": "Vida De Perros",
+    "artist": "Los Bunkers",
+    "description": "Vida De Perros (2005) en vinilo. Chile pressing, Big Sur. Edición sellada, revisada y lista para sonar. Una pieza esencial del latinoamerica.",
+    "price": 28990,
+    "salePrice": null,
+    "stock": 3,
+    "criticalStock": 0,
+    "categorySlug": "latinoamerica",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2005,
+    "label": "Big Sur",
+    "country": "Chile",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/aef4084783a02b3ce6f781a99f947d04/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Ven Aquí",
+        "duration": "3:38"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Nada Más de Mi",
+        "duration": "3:14"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Llueve Sobre La Ciudad",
+        "duration": "3:57"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Tu",
+        "duration": "3:06"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Maribel",
+        "duration": "4:08"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Ahora Que No Estás",
+        "duration": "5:52"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Miéntele",
+        "duration": "3:59"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Nada Es Igual",
+        "duration": "3:57"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Te Vistes y Te Vas",
+        "duration": "3:30"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Vida De Perros",
+        "duration": "3:36"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Hoy",
+        "duration": "3:43"
+      }
+    ]
+  },
+  {
+    "sku": "G33-055",
+    "slug": "los-tres-la-espada-and-la-pared",
+    "title": "La Espada & La Pared",
+    "artist": "Los Tres",
+    "description": "La Espada & La Pared (1991) en vinilo. Chile pressing, Sony. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del latinoamerica.",
+    "price": 24990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "latinoamerica",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1991,
+    "label": "Sony",
+    "country": "Chile",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/2c36829f27e78c37d81e12d7b04b9a02/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Déjate Caer",
+        "duration": "3:28"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Hojas de Te",
+        "duration": "3:35"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "La Espada & la Pared",
+        "duration": "5:02"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Dos en Uno",
+        "duration": "5:52"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Tirate",
+        "duration": "3:16"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Te Desheredo Album Version",
+        "duration": "4:48"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Partir de Cero",
+        "duration": "4:16"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Moizefala",
+        "duration": "4:35"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "V & V Instrumental",
+        "duration": "2:55"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Me Rompio el Corazon",
+        "duration": "4:34"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "La Espada Album Version",
+        "duration": "0:36"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Tu Cariño Se Me Va",
+        "duration": "2:48"
+      }
+    ]
+  },
+  {
+    "sku": "G33-056",
+    "slug": "charly-garcia-clics-modernos",
+    "title": "Clics Modernos",
+    "artist": "Charly García",
+    "description": "Clics Modernos (1983) en vinilo. Argentina pressing, SG. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del latinoamerica.",
+    "price": 28990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "latinoamerica",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1983,
+    "label": "SG",
+    "country": "Argentina",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/37ad6b28e5958ed75655a7f021b84423/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Nos Siguen Pegando Abajo",
+        "duration": "3:26"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "No Soy Un Extraño",
+        "duration": "3:17"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Dos Cero Uno",
+        "duration": "2:07"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Nuevos Trapos",
+        "duration": "4:05"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Bancate Ese Defecto",
+        "duration": "4:52"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "No Me Dejan Salir",
+        "duration": "4:23"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Los Dinosaurios",
+        "duration": "3:27"
+      }
+    ]
+  },
+  {
+    "sku": "G33-057",
+    "slug": "soda-stereo-signos",
+    "title": "Signos",
+    "artist": "Soda Stereo",
+    "description": "Signos (1986) en vinilo. Argentina pressing, CBS. Edición sellada, revisada y lista para sonar. Una pieza esencial del latinoamerica.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "latinoamerica",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1986,
+    "label": "CBS",
+    "country": "Argentina",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/47a9d03f57db35e7e53da8b9dc80420d/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Sin Sobresaltos Remasterizado 2007",
+        "duration": "4:22"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "El Rito Remasterizado 2007",
+        "duration": "6:06"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Prófugos Remasterizado 2007",
+        "duration": "5:17"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "No Existes Remasterizado 2007",
+        "duration": "4:43"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Persiana Americana Remasterizado 2007",
+        "duration": "4:52"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "En Camino Remasterizado 2007",
+        "duration": "4:29"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Signos Remasterizado 2007",
+        "duration": "5:15"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Final Caja Negra Remasterizado 2007",
+        "duration": "5:44"
+      }
+    ]
+  },
+  {
+    "sku": "G33-058",
+    "slug": "cafe-tacvba-re",
+    "title": "Re",
+    "artist": "Café Tacvba",
+    "description": "Re (1994) en vinilo. México pressing, Warner. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del latinoamerica.",
+    "price": 31990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "latinoamerica",
+    "condition": "VG+",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1994,
+    "label": "Warner",
+    "country": "México",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/f0c7c7135c3875b4e73223899e06e9b4/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "El aparato",
+        "duration": "3:18"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "La ingrata",
+        "duration": "3:32"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "El ciclón",
+        "duration": "2:55"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "El borrego",
+        "duration": "2:08"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Esa noche",
+        "duration": "3:26"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "24 horas",
+        "duration": "2:19"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Ixtepec",
+        "duration": "3:20"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Trópico de cáncer",
+        "duration": "4:38"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "El metro",
+        "duration": "3:46"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "El fin de la infancia",
+        "duration": "2:18"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Madrugal",
+        "duration": "1:08"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Pez",
+        "duration": "2:18"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Verde",
+        "duration": "1:54"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "La negrita",
+        "duration": "3:04"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "El Tlatoani del barrio",
+        "duration": "3:26"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Las flores",
+        "duration": "2:15"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "La pinta",
+        "duration": "2:49"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "El baile y el salón",
+        "duration": "5:08"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "El puñal y el corazón",
+        "duration": "4:20"
+      },
+      {
+        "side": "D",
+        "position": 5,
+        "title": "El balcón",
+        "duration": "1:40"
+      }
+    ]
+  },
+  {
+    "sku": "G33-059",
+    "slug": "black-sabbath-paranoid",
+    "title": "Paranoid",
+    "artist": "Black Sabbath",
+    "description": "Paranoid (1970) en vinilo. Reino Unido pressing, Vertigo. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del metal.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "metal",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1970,
+    "label": "Vertigo",
+    "country": "Reino Unido",
+    "coverColor": "#3B3B3B",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/bb3b4d0378c91d2fca5204bac48f5e71/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "War Pigs (Remastered 2009)",
+        "duration": "7:56"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Paranoid (Remastered 2009)",
+        "duration": "2:49"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Planet Caravan (Remastered 2009)",
+        "duration": "4:30"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Iron Man (Remastered 2009)",
+        "duration": "5:56"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Electric Funeral (Remastered 2009)",
+        "duration": "4:50"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Hand of Doom (Remastered 2009)",
+        "duration": "7:07"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Rat Salad (Remastered 2009)",
+        "duration": "2:29"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Fairies Wear Boots (Remastered 2009)",
+        "duration": "6:14"
+      }
+    ]
+  },
+  {
+    "sku": "G33-060",
+    "slug": "iron-maiden-the-number-of-the-beast",
+    "title": "The Number Of The Beast",
+    "artist": "Iron Maiden",
+    "description": "The Number Of The Beast (1982) en vinilo. Reino Unido pressing, EMI. Edición sellada, revisada y lista para sonar. Una pieza esencial del metal.",
+    "price": 31990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "metal",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1982,
+    "label": "EMI",
+    "country": "Reino Unido",
+    "coverColor": "#3B3B3B",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/7ed7d6130119c3a0afa60499ae8e9599/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Invaders (2015 Remaster)",
+        "duration": "3:23"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Children of the Damned (2015 Remaster)",
+        "duration": "4:35"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "The Prisoner (2015 Remaster)",
+        "duration": "6:02"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "22 Acacia Avenue (2015 Remaster)",
+        "duration": "6:36"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "The Number of the Beast (2015 Remaster)",
+        "duration": "4:50"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Run to the Hills (2015 Remaster)",
+        "duration": "3:53"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Gangland (2015 Remaster)",
+        "duration": "3:49"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Hallowed Be Thy Name (2015 Remaster)",
+        "duration": "7:11"
+      }
+    ]
+  },
+  {
+    "sku": "G33-061",
+    "slug": "metallica-master-of-puppets",
+    "title": "Master Of Puppets",
+    "artist": "Metallica",
+    "description": "Master Of Puppets (1986) en vinilo. Estados Unidos pressing, Elektra. Edición sellada, revisada y lista para sonar. Una pieza esencial del metal.",
+    "price": 32990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "metal",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1986,
+    "label": "Elektra",
+    "country": "Estados Unidos",
+    "coverColor": "#3B3B3B",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/291e2af9295ca885b154eee75dfa0432/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Battery",
+        "duration": "5:12"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Master Of Puppets",
+        "duration": "8:35"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "The Thing That Should Not Be",
+        "duration": "6:36"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Welcome Home (Sanitarium)",
+        "duration": "6:27"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Disposable Heroes",
+        "duration": "8:16"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Leper Messiah",
+        "duration": "5:40"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Orion",
+        "duration": "8:27"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Damage, Inc.",
+        "duration": "5:32"
+      }
+    ]
+  },
+  {
+    "sku": "G33-062",
+    "slug": "megadeth-rust-in-peace",
+    "title": "Rust In Peace",
+    "artist": "Megadeth",
+    "description": "Rust In Peace (1990) en vinilo. Estados Unidos pressing, Capitol. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del metal.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "metal",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1990,
+    "label": "Capitol",
+    "country": "Estados Unidos",
+    "coverColor": "#3B3B3B",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/e72c97303ec864bff2ce9059ff030c61/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Holy Wars...The Punishment Due",
+        "duration": "6:34"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Hangar 18",
+        "duration": "5:12"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Take No Prisoners",
+        "duration": "3:28"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Five Magics",
+        "duration": "5:41"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Poison Was The Cure",
+        "duration": "2:58"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Lucretia",
+        "duration": "3:56"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Tornado Of Souls",
+        "duration": "5:21"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Dawn Patrol",
+        "duration": "1:49"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Rust In Peace...Polaris",
+        "duration": "5:36"
+      }
+    ]
+  },
+  {
+    "sku": "G33-063",
+    "slug": "slayer-reign-in-blood",
+    "title": "Reign In Blood",
+    "artist": "Slayer",
+    "description": "Reign In Blood (1986) en vinilo. Estados Unidos pressing, Def Jam. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del metal.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "metal",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1986,
+    "label": "Def Jam",
+    "country": "Estados Unidos",
+    "coverColor": "#3B3B3B",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/b7abf0b8b7f35c4eaf11be5c11fb40fb/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Angel Of Death",
+        "duration": "4:51"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Piece By Piece",
+        "duration": "2:02"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Necrophobic",
+        "duration": "1:40"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Altar Of Sacrifice",
+        "duration": "2:54"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Jesus Saves",
+        "duration": "2:51"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Criminally Insane",
+        "duration": "2:23"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Reborn",
+        "duration": "2:11"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Epidemic",
+        "duration": "2:23"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Postmortem",
+        "duration": "3:27"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Raining Blood",
+        "duration": "3:42"
+      }
+    ]
+  },
+  {
+    "sku": "G33-064",
+    "slug": "michael-jackson-thriller",
+    "title": "Thriller",
+    "artist": "Michael Jackson",
+    "description": "Thriller (1982) en vinilo. Estados Unidos pressing, Epic. Edición sellada, revisada y lista para sonar. Una pieza esencial del pop.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 3,
+    "criticalStock": 0,
+    "categorySlug": "pop",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1982,
+    "label": "Epic",
+    "country": "Estados Unidos",
+    "coverColor": "#F2C4D8",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/f01e09ceb8ad1e96707c1b4aadb5911b/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Wanna Be Startin' Somethin'",
+        "duration": "6:03"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Baby Be Mine",
+        "duration": "4:20"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "The Girl Is Mine (with Paul McCartney)",
+        "duration": "3:42"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Thriller",
+        "duration": "5:58"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Beat It",
+        "duration": "4:18"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Billie Jean",
+        "duration": "4:53"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Human Nature",
+        "duration": "4:05"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "P.Y.T. (Pretty Young Thing)",
+        "duration": "3:58"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "The Lady in My Life",
+        "duration": "4:58"
+      }
+    ]
+  },
+  {
+    "sku": "G33-065",
+    "slug": "madonna-like-a-prayer",
+    "title": "Like A Prayer",
+    "artist": "Madonna",
+    "description": "Like A Prayer (1989) en vinilo. Estados Unidos pressing, Sire. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del pop.",
+    "price": 24990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "pop",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1989,
+    "label": "Sire",
+    "country": "Estados Unidos",
+    "coverColor": "#F2C4D8",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/cb3560d83ededa230d78f7bf047c583a/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Like a Prayer",
+        "duration": "5:40"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Express Yourself",
+        "duration": "4:39"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Love Song",
+        "duration": "4:52"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Till Death Do Us Part",
+        "duration": "5:18"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Promise to Try",
+        "duration": "3:38"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Cherish",
+        "duration": "5:03"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Dear Jessie",
+        "duration": "4:21"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Oh Father",
+        "duration": "4:58"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Keep It Together",
+        "duration": "5:03"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Spanish Eyes",
+        "duration": "5:17"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Act of Contrition",
+        "duration": "2:19"
+      }
+    ]
+  },
+  {
+    "sku": "G33-066",
+    "slug": "whitney-houston-whitney",
+    "title": "Whitney",
+    "artist": "Whitney Houston",
+    "description": "Whitney (1987) en vinilo. Estados Unidos pressing, Arista. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del pop.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "pop",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1987,
+    "label": "Arista",
+    "country": "Estados Unidos",
+    "coverColor": "#F2C4D8",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/3142ddb39a5d0585b62268a3c56a72dc/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "I Wanna Dance with Somebody (Who Loves Me)",
+        "duration": "4:52"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Just the Lonely Talking Again",
+        "duration": "5:34"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Love Will Save the Day",
+        "duration": "5:25"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Didn't We Almost Have It All",
+        "duration": "5:07"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "So Emotional",
+        "duration": "4:37"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Where You Are",
+        "duration": "4:11"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Love Is a Contact Sport",
+        "duration": "4:19"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "You're Still My Man",
+        "duration": "4:18"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "For the Love of You",
+        "duration": "5:33"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Where Do Broken Hearts Go",
+        "duration": "4:38"
+      }
+    ]
+  },
+  {
+    "sku": "G33-067",
+    "slug": "abba-arrival",
+    "title": "Arrival",
+    "artist": "ABBA",
+    "description": "Arrival (1976) en vinilo. Suecia pressing, Polar. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del pop.",
+    "price": 22990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "pop",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1976,
+    "label": "Polar",
+    "country": "Suecia",
+    "coverColor": "#F2C4D8",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/6d99196c168eaf687e0d3c88a7a87604/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "When I Kissed The Teacher",
+        "duration": "3:00"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Dancing Queen",
+        "duration": "3:51"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "My Love, My Life",
+        "duration": "3:52"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Dum Dum Diddle",
+        "duration": "2:53"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Knowing Me, Knowing You",
+        "duration": "4:02"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Money, Money, Money",
+        "duration": "3:05"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "That's Me",
+        "duration": "3:17"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Why Did It Have To Be Me?",
+        "duration": "3:20"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Tiger",
+        "duration": "2:55"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Arrival",
+        "duration": "3:00"
+      }
+    ]
+  },
+  {
+    "sku": "G33-068",
+    "slug": "george-michael-faith",
+    "title": "Faith",
+    "artist": "George Michael",
+    "description": "Faith (1987) en vinilo. Estados Unidos pressing, Columbia. Edición sellada, revisada y lista para sonar. Una pieza esencial del pop.",
+    "price": 26990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "pop",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1987,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#F2C4D8",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/f24a4351040ae09175cbd775607aafe6/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Faith (Remastered)",
+        "duration": "3:13"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Father Figure (Remastered)",
+        "duration": "5:41"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "I Want Your Sex (Pts. 1 & 2 Remastered)",
+        "duration": "9:13"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "One More Try (Remastered)",
+        "duration": "5:53"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Hard Day (Remastered)",
+        "duration": "4:48"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Hand to Mouth (Remastered)",
+        "duration": "4:35"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Look at Your Hands (Remastered)",
+        "duration": "4:35"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Monkey (Remastered)",
+        "duration": "5:05"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Kissing a Fool (Remastered)",
+        "duration": "4:40"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "A Last Request (I Want Your Sex) (Remastered)",
+        "duration": "3:47"
+      }
+    ]
+  },
+  {
+    "sku": "G33-069",
+    "slug": "ramones-ramones",
+    "title": "Ramones",
+    "artist": "Ramones",
+    "description": "Ramones (1976) en vinilo. Estados Unidos pressing, Sire. Edición sellada, revisada y lista para sonar. Una pieza esencial del punk.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "punk",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1976,
+    "label": "Sire",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/5e4fa09fd2de120d601098123f43e328/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Blitzkrieg Bop (2016 Remaster)",
+        "duration": "2:14"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Beat on the Brat (2016 Remaster)",
+        "duration": "2:31"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Judy Is a Punk (2016 Remaster)",
+        "duration": "1:32"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "I Wanna Be Your Boyfriend (2016 Remaster)",
+        "duration": "2:24"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Chain Saw (2016 Remaster)",
+        "duration": "1:56"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Now I Wanna Sniff Some Glue (2016 Remaster)",
+        "duration": "1:35"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "I Don't Wanna Go Down to the Basement (2016 Remaster)",
+        "duration": "2:40"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Loudmouth (2016 Remaster)",
+        "duration": "2:15"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Havana Affair (2016 Remaster)",
+        "duration": "1:57"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Listen to My Heart (2016 Remaster)",
+        "duration": "1:58"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "53rd & 3rd (2016 Remaster)",
+        "duration": "2:21"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Let's Dance (2016 Remaster)",
+        "duration": "1:51"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "I Don't Wanna Walk Around with You (2016 Remaster)",
+        "duration": "1:42"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "Today Your Love, Tomorrow the World (2016 Remaster)",
+        "duration": "2:12"
+      }
+    ]
+  },
+  {
+    "sku": "G33-070",
+    "slug": "the-clash-london-calling",
+    "title": "London Calling",
+    "artist": "The Clash",
+    "description": "London Calling (1979) en vinilo. Reino Unido pressing, CBS. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del punk.",
+    "price": 34990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "punk",
+    "condition": "VG+",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1979,
+    "label": "CBS",
+    "country": "Reino Unido",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/1dbb7d7bee08ed2b18deabffd675bd36/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "London Calling (Remastered)",
+        "duration": "3:19"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Brand New Cadillac (Remastered)",
+        "duration": "2:08"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Jimmy Jazz (Remastered)",
+        "duration": "3:54"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Hateful (Remastered)",
+        "duration": "2:43"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Rudie Can't Fail (Remastered)",
+        "duration": "3:28"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Spanish Bombs (Remastered)",
+        "duration": "3:18"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "The Right Profile (Remastered)",
+        "duration": "3:54"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Lost in the Supermarket (Remastered)",
+        "duration": "3:46"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Clampdown (Remastered)",
+        "duration": "3:49"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "The Guns of Brixton (Remastered)",
+        "duration": "3:10"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Wrong 'Em Boyo (Remastered)",
+        "duration": "3:10"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Death or Glory (Remastered)",
+        "duration": "3:55"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Koka Kola (Remastered)",
+        "duration": "1:47"
+      },
+      {
+        "side": "C",
+        "position": 4,
+        "title": "The Card Cheat (Remastered)",
+        "duration": "3:49"
+      },
+      {
+        "side": "C",
+        "position": 5,
+        "title": "Lover's Rock (Remastered)",
+        "duration": "4:03"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "Four Horsemen (Remastered)",
+        "duration": "2:55"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "I'm Not Down (Remastered)",
+        "duration": "3:05"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "Revolution Rock (Remastered)",
+        "duration": "5:33"
+      },
+      {
+        "side": "D",
+        "position": 4,
+        "title": "Train in Vain (Stand by Me) (Remastered)",
+        "duration": "3:12"
+      }
+    ]
+  },
+  {
+    "sku": "G33-071",
+    "slug": "sex-pistols-never-mind-the-bollocks",
+    "title": "Never Mind The Bollocks",
+    "artist": "Sex Pistols",
+    "description": "Never Mind The Bollocks (1977) en vinilo. Reino Unido pressing, Virgin. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del punk.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "punk",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1977,
+    "label": "Virgin",
+    "country": "Reino Unido",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/575828a67a039569e32cc217c50e3346/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Holidays In The Sun",
+        "duration": "3:19"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Bodies",
+        "duration": "3:01"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "No Feelings",
+        "duration": "2:48"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Liar",
+        "duration": "2:40"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "God Save The Queen",
+        "duration": "3:17"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Problems",
+        "duration": "4:09"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Seventeen",
+        "duration": "2:00"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Anarchy In The UK",
+        "duration": "3:30"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Submission",
+        "duration": "4:11"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Pretty Vacant",
+        "duration": "3:15"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "New York",
+        "duration": "3:03"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "EMI",
+        "duration": "3:08"
+      }
+    ]
+  },
+  {
+    "sku": "G33-072",
+    "slug": "green-day-dookie",
+    "title": "Dookie",
+    "artist": "Green Day",
+    "description": "Dookie (1994) en vinilo. Estados Unidos pressing, Reprise. Edición sellada, revisada y lista para sonar. Una pieza esencial del punk.",
+    "price": 28990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "punk",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1994,
+    "label": "Reprise",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/1e17054b7bfa6576f64ea867b71ef479/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Burnout",
+        "duration": "2:07"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Having a Blast",
+        "duration": "2:44"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Chump",
+        "duration": "2:54"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Longview",
+        "duration": "3:53"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Welcome to Paradise",
+        "duration": "3:44"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Pulling Teeth",
+        "duration": "2:30"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Basket Case",
+        "duration": "3:01"
+      },
+      {
+        "side": "A",
+        "position": 8,
+        "title": "She",
+        "duration": "2:14"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Sassafras Roots",
+        "duration": "2:37"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "When I Come Around",
+        "duration": "2:58"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Coming Clean",
+        "duration": "1:34"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Emenius Sleepus",
+        "duration": "1:43"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "In the End",
+        "duration": "1:46"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "F.O.D.",
+        "duration": "2:50"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "All by Myself",
+        "duration": "1:40"
+      }
+    ]
+  },
+  {
+    "sku": "G33-073",
+    "slug": "the-offspring-smash",
+    "title": "Smash",
+    "artist": "The Offspring",
+    "description": "Smash (1994) en vinilo. Estados Unidos pressing, Epitaph. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del punk.",
+    "price": 24990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "punk",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1994,
+    "label": "Epitaph",
+    "country": "Estados Unidos",
+    "coverColor": "#FF4A1C",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/7199697566542a1b1d7918e3cb381899/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Time to Relax (2008 Remaster)",
+        "duration": "0:25"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Nitro (Youth Energy) (2008 Remaster)",
+        "duration": "2:26"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Bad Habit (2008 Remaster)",
+        "duration": "3:43"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Gotta Get Away (2008 Remaster)",
+        "duration": "3:52"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Genocide (2008 Remaster)",
+        "duration": "3:33"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Something to Believe In (2008 Remaster)",
+        "duration": "3:17"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Come Out and Play (2008 Remaster)",
+        "duration": "3:17"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Self Esteem (2008 Remaster)",
+        "duration": "4:17"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "It'll Be a Long Time (2008 Remaster)",
+        "duration": "2:43"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Killboy Powerhead (2008 Remaster)",
+        "duration": "2:02"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "What Happened to You? (2008 Remaster)",
+        "duration": "2:12"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "So Alone (2008 Remaster)",
+        "duration": "1:17"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Not the One (2008 Remaster)",
+        "duration": "2:54"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "Smash (2008 Remaster)",
+        "duration": "10:40"
+      }
+    ]
+  },
+  {
+    "sku": "G33-074",
+    "slug": "bob-marley-and-the-wailers-exodus",
+    "title": "Exodus",
+    "artist": "Bob Marley & The Wailers",
+    "description": "Exodus (1977) en vinilo. Reino Unido pressing, Island. Edición sellada, revisada y lista para sonar. Una pieza esencial del reggae.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "reggae",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1977,
+    "label": "Island",
+    "country": "Reino Unido",
+    "coverColor": "#2E7D32",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/4a8376ef313d132ca7b434fe82309f47/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Natural Mystic",
+        "duration": "3:27"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "So Much Things To Say",
+        "duration": "3:08"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Guiltiness",
+        "duration": "3:20"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "The Heathen",
+        "duration": "2:32"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Exodus",
+        "duration": "7:40"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Jamming",
+        "duration": "3:31"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Waiting In Vain",
+        "duration": "4:16"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Turn Your Lights Down Low",
+        "duration": "3:40"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Three Little Birds",
+        "duration": "3:03"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "One Love / People Get Ready",
+        "duration": "2:51"
+      }
+    ]
+  },
+  {
+    "sku": "G33-075",
+    "slug": "bob-marley-and-the-wailers-catch-a-fire",
+    "title": "Catch A Fire",
+    "artist": "Bob Marley & The Wailers",
+    "description": "Catch A Fire (1973) en vinilo. Reino Unido pressing, Island. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del reggae.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "reggae",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1973,
+    "label": "Island",
+    "country": "Reino Unido",
+    "coverColor": "#2E7D32",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/f10f1058ef12ae8f0e24b5adc3850816/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Concrete Jungle",
+        "duration": "4:12"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Slave Driver",
+        "duration": "2:54"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "400 Years",
+        "duration": "2:45"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Stop That Train",
+        "duration": "3:55"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Baby We've Got A Date (Rock It Baby)",
+        "duration": "3:59"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Stir It Up",
+        "duration": "5:30"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Kinky Reggae",
+        "duration": "3:36"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "No More Trouble",
+        "duration": "3:59"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Midnight Ravers",
+        "duration": "5:08"
+      }
+    ]
+  },
+  {
+    "sku": "G33-076",
+    "slug": "peter-tosh-legalize-it",
+    "title": "Legalize It",
+    "artist": "Peter Tosh",
+    "description": "Legalize It (1976) en vinilo. Jamaica pressing, Intel Diplo. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del reggae.",
+    "price": 26990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "reggae",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1976,
+    "label": "Intel Diplo",
+    "country": "Jamaica",
+    "coverColor": "#2E7D32",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/9eb9106b32b273c848fa610509b026a7/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Legalize It",
+        "duration": "4:40"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Burial",
+        "duration": "3:53"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Whatcha Gonna Do",
+        "duration": "2:25"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "No Sympathy",
+        "duration": "4:35"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Why Must I Cry",
+        "duration": "3:05"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Igziabeher (Let Jah Be Praised)",
+        "duration": "4:36"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Ketchy Shuby",
+        "duration": "4:57"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Till Your Well Runs Dry",
+        "duration": "6:08"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Brand New Second Hand",
+        "duration": "4:03"
+      }
+    ]
+  },
+  {
+    "sku": "G33-077",
+    "slug": "jimmy-cliff-the-harder-they-come",
+    "title": "The Harder They Come",
+    "artist": "Jimmy Cliff",
+    "description": "The Harder They Come (1972) en vinilo. Jamaica pressing, Island. Edición sellada, revisada y lista para sonar. Una pieza esencial del reggae.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "reggae",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1972,
+    "label": "Island",
+    "country": "Jamaica",
+    "coverColor": "#2E7D32",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/adb2b691a766d89c3d351bc62be50503/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "You Can Get It If You Really Want",
+        "duration": "2:41"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Draw Your Brakes",
+        "duration": "2:56"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Rivers Of Babylon",
+        "duration": "4:15"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Many Rivers To Cross",
+        "duration": "3:01"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Sweet And Dandy",
+        "duration": "2:59"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "The Harder They Come",
+        "duration": "3:39"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Johnny Too Bad",
+        "duration": "3:03"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "007 (Shanty Town)",
+        "duration": "2:41"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Pressure Drop",
+        "duration": "3:41"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Sitting In Limbo",
+        "duration": "4:55"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "You Can Get It If You Really Want (Alternate Version)",
+        "duration": "2:42"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "The Harder They Come",
+        "duration": "3:07"
+      }
+    ]
+  },
+  {
+    "sku": "G33-078",
+    "slug": "toots-and-the-maytals-funky-kingston",
+    "title": "Funky Kingston",
+    "artist": "Toots & The Maytals",
+    "description": "Funky Kingston (1973) en vinilo. Jamaica pressing, Trojan. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del reggae.",
+    "price": 24990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "reggae",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1973,
+    "label": "Trojan",
+    "country": "Jamaica",
+    "coverColor": "#2E7D32",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/e332880670fe771a8ac98a9ba7fd3739/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Time Tough",
+        "duration": "4:23"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "In The Dark",
+        "duration": "2:47"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Funky Kingston",
+        "duration": "4:53"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Love Is Gonna Let Me Down (Album Version)",
+        "duration": "3:17"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Louie, Louie",
+        "duration": "4:28"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Pomps & Pride",
+        "duration": "4:30"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Got To Be There (Album Version)",
+        "duration": "3:05"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Country Road",
+        "duration": "3:21"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Pressure Drop",
+        "duration": "3:41"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Sailin' On (Album Version)",
+        "duration": "3:35"
+      }
+    ]
+  },
+  {
+    "sku": "G33-079",
+    "slug": "b-b-king-live-at-the-regal",
+    "title": "Live At The Regal",
+    "artist": "B.B. King",
+    "description": "Live At The Regal (1965) en vinilo. Estados Unidos pressing, ABC. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del blues.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "blues",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1965,
+    "label": "ABC",
+    "country": "Estados Unidos",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/dfeda711f6f9d7eeffdb45923fe4d96d/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Every Day I Have The Blues (Live At The Regal Theater, Chicago, 1964)",
+        "duration": "3:09"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Sweet Little Angel (Live At The Regal Theater, Chicago, 1964)",
+        "duration": "4:09"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "It's My Own Fault",
+        "duration": "3:09"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "How Blue Can You Get?",
+        "duration": "3:35"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Please Love Me (Live At The Regal Theater, Chicago, 1964)",
+        "duration": "2:59"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "You Upset Me Baby",
+        "duration": "2:39"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Worry, Worry",
+        "duration": "6:23"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Woke Up This Mornin' (Live At The Regal Theater, Chicago, 1964)",
+        "duration": "1:42"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "You Done Lost Your Good Thing Now",
+        "duration": "4:33"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Help The Poor",
+        "duration": "2:40"
+      }
+    ]
+  },
+  {
+    "sku": "G33-080",
+    "slug": "muddy-waters-at-newport-1960",
+    "title": "At Newport 1960",
+    "artist": "Muddy Waters",
+    "description": "At Newport 1960 (1960) en vinilo. Estados Unidos pressing, Chess. Edición sellada, revisada y lista para sonar. Una pieza esencial del blues.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "blues",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1960,
+    "label": "Chess",
+    "country": "Estados Unidos",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/357b5919219e4f2409544de4121859d3/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "I Got My Brand On You",
+        "duration": "4:39"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "I'm Your Hoochie Coochie Man",
+        "duration": "2:54"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Baby, Please Don't Go",
+        "duration": "2:58"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Soon Forgotten",
+        "duration": "4:14"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Tiger In Your Tank",
+        "duration": "4:29"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "I Feel So Good",
+        "duration": "2:50"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "I've Got My Mojo Working",
+        "duration": "4:22"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "I've Got My Mojo Working, Part 2",
+        "duration": "2:58"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Goodbye Newport Blues",
+        "duration": "4:43"
+      }
+    ]
+  },
+  {
+    "sku": "G33-081",
+    "slug": "robert-johnson-king-of-the-delta-blues-singers",
+    "title": "King Of The Delta Blues Singers",
+    "artist": "Robert Johnson",
+    "description": "King Of The Delta Blues Singers (1961) en vinilo. Estados Unidos pressing, Columbia. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del blues.",
+    "price": 31990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "blues",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1961,
+    "label": "Columbia",
+    "country": "Estados Unidos",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/45aa505470b22266d9a24f6bfbf888ec/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Crossroads Blues",
+        "duration": "2:29"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Terraplane Blues",
+        "duration": "3:00"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Come On In My Kitchen",
+        "duration": "2:51"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Walking Blues",
+        "duration": "2:29"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Last Fair Deal Gone Down",
+        "duration": "2:37"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "32-20 Blues",
+        "duration": "2:51"
+      },
+      {
+        "side": "A",
+        "position": 7,
+        "title": "Kindhearted Woman Blues",
+        "duration": "2:50"
+      },
+      {
+        "side": "A",
+        "position": 8,
+        "title": "If I Had Possession Over Judgement Day",
+        "duration": "2:34"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Preaching Blues",
+        "duration": "2:51"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "When You Got a Good Friend",
+        "duration": "2:37"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Rambling On My Mind",
+        "duration": "2:49"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Stones In My Passway",
+        "duration": "2:26"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Traveling Riverside Blues",
+        "duration": "2:44"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Milkcow's Calf Blues",
+        "duration": "2:15"
+      },
+      {
+        "side": "B",
+        "position": 7,
+        "title": "Me and the Devil Blues",
+        "duration": "2:31"
+      },
+      {
+        "side": "B",
+        "position": 8,
+        "title": "Hellhound On My Trail",
+        "duration": "2:36"
+      }
+    ]
+  },
+  {
+    "sku": "G33-082",
+    "slug": "howlin-wolf-moanin-in-the-moonlight",
+    "title": "Moanin' In The Moonlight",
+    "artist": "Howlin' Wolf",
+    "description": "Moanin' In The Moonlight (1959) en vinilo. Estados Unidos pressing, Chess. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del blues.",
+    "price": 26990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "blues",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1959,
+    "label": "Chess",
+    "country": "Estados Unidos",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/d49a12ee3356835f8f9a84624503d674/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Moanin' At Midnight",
+        "duration": "2:53"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "How Many More Years",
+        "duration": "2:45"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Smokestack Lightnin'",
+        "duration": "3:06"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Baby How Long",
+        "duration": "2:51"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "No Place To Go (You Gonna Wreck My Life)",
+        "duration": "2:50"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "All Night Boogie (All Night Long)",
+        "duration": "2:11"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Evil (Is Going On)",
+        "duration": "2:53"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "I'm Leavin You",
+        "duration": "2:55"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Moanin' For My Baby",
+        "duration": "2:46"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "I Asked For Water",
+        "duration": "2:47"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Forty Four",
+        "duration": "2:47"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "Somebody In My Home",
+        "duration": "2:26"
+      }
+    ]
+  },
+  {
+    "sku": "G33-083",
+    "slug": "john-lee-hooker-the-healer",
+    "title": "The Healer",
+    "artist": "John Lee Hooker",
+    "description": "The Healer (1989) en vinilo. Estados Unidos pressing, Silvertone. Edición sellada, revisada y lista para sonar. Una pieza esencial del blues.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "blues",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1989,
+    "label": "Silvertone",
+    "country": "Estados Unidos",
+    "coverColor": "#2B3FBF",
+    "coverTextColor": "#EFEAE0",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/fe8e04d54ff80c0901457292ac6700c4/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "The Healer",
+        "duration": "5:37"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "I'm In The Mood",
+        "duration": "4:28"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Baby Lee",
+        "duration": "3:43"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Cuttin' Out",
+        "duration": "4:35"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Think Twice Before You Go",
+        "duration": "2:58"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Sally Mae",
+        "duration": "3:15"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "That's Alright",
+        "duration": "4:23"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Rockin' Chair",
+        "duration": "4:09"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "My Dream",
+        "duration": "4:02"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "No Substitute",
+        "duration": "4:07"
+      }
+    ]
+  },
+  {
+    "sku": "G33-084",
+    "slug": "radiohead-ok-computer",
+    "title": "OK Computer",
+    "artist": "Radiohead",
+    "description": "OK Computer (1997) en vinilo. Reino Unido pressing, Parlophone. Edición sellada, revisada y lista para sonar. Una pieza esencial del indie.",
+    "price": 34990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "indie",
+    "condition": "M",
+    "format": "Doble LP",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1997,
+    "label": "Parlophone",
+    "country": "Reino Unido",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/05a186e0a859a36f9cd51cdae2158fe1/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Airbag",
+        "duration": "4:47"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Paranoid Android",
+        "duration": "6:27"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Subterranean Homesick Alien",
+        "duration": "4:27"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Exit Music (For A Film)",
+        "duration": "4:27"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Let Down",
+        "duration": "4:59"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Karma Police",
+        "duration": "4:24"
+      },
+      {
+        "side": "C",
+        "position": 1,
+        "title": "Fitter Happier",
+        "duration": "1:57"
+      },
+      {
+        "side": "C",
+        "position": 2,
+        "title": "Electioneering",
+        "duration": "3:50"
+      },
+      {
+        "side": "C",
+        "position": 3,
+        "title": "Climbing Up the Walls",
+        "duration": "4:45"
+      },
+      {
+        "side": "D",
+        "position": 1,
+        "title": "No Surprises",
+        "duration": "3:49"
+      },
+      {
+        "side": "D",
+        "position": 2,
+        "title": "Lucky",
+        "duration": "4:18"
+      },
+      {
+        "side": "D",
+        "position": 3,
+        "title": "The Tourist",
+        "duration": "5:26"
+      }
+    ]
+  },
+  {
+    "sku": "G33-085",
+    "slug": "the-strokes-is-this-it",
+    "title": "Is This It",
+    "artist": "The Strokes",
+    "description": "Is This It (2001) en vinilo. Estados Unidos pressing, RCA. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del indie.",
+    "price": 26990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "indie",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2001,
+    "label": "RCA",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/700f0375d5ac8570f16a2c7eb128303f/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Is This It",
+        "duration": "2:30"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "The Modern Age",
+        "duration": "3:27"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "Soma",
+        "duration": "2:33"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Barely Legal",
+        "duration": "3:54"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Someday",
+        "duration": "3:03"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Alone, Together",
+        "duration": "3:08"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Last Nite",
+        "duration": "3:12"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Hard To Explain",
+        "duration": "3:43"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "New York City Cops",
+        "duration": "3:30"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Trying Your Luck",
+        "duration": "3:22"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Take It Or Leave It",
+        "duration": "3:14"
+      }
+    ]
+  },
+  {
+    "sku": "G33-086",
+    "slug": "arctic-monkeys-am",
+    "title": "AM",
+    "artist": "Arctic Monkeys",
+    "description": "AM (2013) en vinilo. Reino Unido pressing, Domino. Edición sellada, revisada y lista para sonar. Una pieza esencial del indie.",
+    "price": 29990,
+    "salePrice": null,
+    "stock": 2,
+    "criticalStock": 0,
+    "categorySlug": "indie",
+    "condition": "M",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2013,
+    "label": "Domino",
+    "country": "Reino Unido",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/64e54e307bd5e2bdb27ffeb662fd910d/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Do I Wanna Know?",
+        "duration": "4:32"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "R U Mine?",
+        "duration": "3:21"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "One For The Road",
+        "duration": "3:26"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Arabella",
+        "duration": "3:27"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "I Want It All",
+        "duration": "3:05"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "No. 1 Party Anthem",
+        "duration": "4:03"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Mad Sounds",
+        "duration": "3:35"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Fireside",
+        "duration": "3:01"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Why'd You Only Call Me When You're High?",
+        "duration": "2:41"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "Snap Out Of It",
+        "duration": "3:13"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Knee Socks",
+        "duration": "4:17"
+      },
+      {
+        "side": "B",
+        "position": 6,
+        "title": "I Wanna Be Yours",
+        "duration": "3:03"
+      }
+    ]
+  },
+  {
+    "sku": "G33-087",
+    "slug": "the-smiths-the-queen-is-dead",
+    "title": "The Queen Is Dead",
+    "artist": "The Smiths",
+    "description": "The Queen Is Dead (1986) en vinilo. Reino Unido pressing, Rough Trade. Edición en estado NM, revisada y lista para sonar. Una pieza esencial del indie.",
+    "price": 27990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "indie",
+    "condition": "NM",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 1986,
+    "label": "Rough Trade",
+    "country": "Reino Unido",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/7ca9c4c9988765720bf3b722e101d2c3/1000x1000-000000-80-0-0.jpg",
+    "used": false,
+    "featured": false,
+    "sellerKey": "vendor2",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "The Queen Is Dead (2011 Remaster)",
+        "duration": "6:27"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Frankly, Mr. Shankly (2011 Remaster)",
+        "duration": "2:18"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "I Know It's Over (2011 Remaster)",
+        "duration": "5:49"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "Never Had No One Ever (2011 Remaster)",
+        "duration": "3:38"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Cemetry Gates (2011 Remaster)",
+        "duration": "2:41"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Bigmouth Strikes Again (2011 Remaster)",
+        "duration": "3:13"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "The Boy with the Thorn in His Side (2011 Remaster)",
+        "duration": "3:16"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Vicar in a Tutu (2011 Remaster)",
+        "duration": "2:24"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "There Is a Light That Never Goes Out (2011 Remaster)",
+        "duration": "4:04"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Some Girls Are Bigger Than Others (2011 Remaster)",
+        "duration": "3:17"
+      }
+    ]
+  },
+  {
+    "sku": "G33-088",
+    "slug": "interpol-turn-on-the-bright-lights",
+    "title": "Turn On The Bright Lights",
+    "artist": "Interpol",
+    "description": "Turn On The Bright Lights (2002) en vinilo. Estados Unidos pressing, Matador. Copia usada en estado VG+, revisada y lista para sonar. Una pieza esencial del indie.",
+    "price": 24990,
+    "salePrice": null,
+    "stock": 1,
+    "criticalStock": 0,
+    "categorySlug": "indie",
+    "condition": "VG+",
+    "format": "LP 12\"",
+    "weight": "180 g",
+    "rpm": "33⅓ RPM",
+    "releaseYear": 2002,
+    "label": "Matador",
+    "country": "Estados Unidos",
+    "coverColor": "#E4DDCC",
+    "coverTextColor": "#111111",
+    "imageUrl": "https://cdn-images.dzcdn.net/images/cover/0a173735439b7697209c97b687f7e625/1000x1000-000000-80-0-0.jpg",
+    "used": true,
+    "featured": false,
+    "sellerKey": "vendor1",
+    "tracks": [
+      {
+        "side": "A",
+        "position": 1,
+        "title": "Untitled",
+        "duration": "3:56"
+      },
+      {
+        "side": "A",
+        "position": 2,
+        "title": "Obstacle 1",
+        "duration": "4:11"
+      },
+      {
+        "side": "A",
+        "position": 3,
+        "title": "NYC",
+        "duration": "4:19"
+      },
+      {
+        "side": "A",
+        "position": 4,
+        "title": "PDA",
+        "duration": "4:59"
+      },
+      {
+        "side": "A",
+        "position": 5,
+        "title": "Say Hello to the Angels",
+        "duration": "4:28"
+      },
+      {
+        "side": "A",
+        "position": 6,
+        "title": "Hands Away",
+        "duration": "3:05"
+      },
+      {
+        "side": "B",
+        "position": 1,
+        "title": "Obstacle 2",
+        "duration": "3:47"
+      },
+      {
+        "side": "B",
+        "position": 2,
+        "title": "Stella was a diver and she was always down",
+        "duration": "6:27"
+      },
+      {
+        "side": "B",
+        "position": 3,
+        "title": "Roland",
+        "duration": "3:35"
+      },
+      {
+        "side": "B",
+        "position": 4,
+        "title": "The New",
+        "duration": "6:07"
+      },
+      {
+        "side": "B",
+        "position": 5,
+        "title": "Leif Erikson",
+        "duration": "4:00"
+      }
+    ]
   }
 ]
