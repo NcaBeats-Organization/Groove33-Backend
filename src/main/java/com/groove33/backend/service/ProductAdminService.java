@@ -91,7 +91,6 @@ public class ProductAdminService {
                 .imageUrl(request.imageUrl())
                 .used(request.used())
                 .featured(request.featured())
-                .active(true)
                 .seller(seller)
                 .build();
         addTracks(product, request);
@@ -155,7 +154,6 @@ public class ProductAdminService {
     @Transactional
     public void delete(Long id, Long currentUserId, boolean admin) {
         Product product = owned(id, currentUserId, admin);
-        product.setActive(false);
         product.setDeletedAt(Instant.now());
         productRepository.save(product);
     }

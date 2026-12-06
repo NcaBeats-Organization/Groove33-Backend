@@ -103,10 +103,6 @@ public class Product extends AuditableEntity {
     @Builder.Default
     private boolean featured = false;
 
-    @Column(nullable = false)
-    @Builder.Default
-    private boolean active = true;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "seller_id")
     private User seller;
@@ -117,6 +113,10 @@ public class Product extends AuditableEntity {
 
     @Column(name = "deleted_at")
     private Instant deletedAt;
+
+    public boolean isActive() {
+        return deletedAt == null;
+    }
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @OrderBy("side ASC, position ASC")

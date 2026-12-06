@@ -19,7 +19,6 @@ public class NewsletterService {
         String normalized = email.trim().toLowerCase();
         NewsletterSubscriber subscriber = repository.findByEmailIgnoreCase(normalized)
                 .orElseGet(() -> NewsletterSubscriber.builder().email(normalized).build());
-        subscriber.setActive(true);
         subscriber.setUnsubscribedAt(null);
         repository.save(subscriber);
     }
@@ -27,7 +26,6 @@ public class NewsletterService {
     @Transactional
     public void unsubscribe(String email) {
         repository.findByEmailIgnoreCase(email.trim().toLowerCase()).ifPresent(subscriber -> {
-            subscriber.setActive(false);
             subscriber.setUnsubscribedAt(Instant.now());
             repository.save(subscriber);
         });

@@ -56,7 +56,7 @@ public class CatalogService {
 
     @Transactional(readOnly = true)
     public ProductResponse detail(String slug) {
-        Product product = productRepository.findBySlugAndActiveTrue(slug)
+        Product product = productRepository.findBySlugAndDeletedAtIsNull(slug)
                 .orElseThrow(() -> ApiException.notFound("Producto no encontrado."));
         return productMapper.toResponse(product);
     }
@@ -67,7 +67,7 @@ public class CatalogService {
         if (!bestSellers.isEmpty()) {
             return bestSellers.stream().map(productMapper::toSummary).toList();
         }
-        return productRepository.findTop8ByActiveTrueAndFeaturedTrueOrderByCreatedAtDesc()
+        return productRepository.findTop8ByDeletedAtIsNullAndFeaturedTrueOrderByCreatedAtDesc()
                 .stream().map(productMapper::toSummary).toList();
     }
 

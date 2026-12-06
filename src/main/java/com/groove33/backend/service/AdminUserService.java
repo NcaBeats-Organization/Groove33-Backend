@@ -71,7 +71,7 @@ public class AdminUserService {
                 .email(email)
                 .passwordHash(passwordEncoder.encode(request.password()))
                 .role(request.role())
-                .active(request.active())
+                .deletedAt(request.active() ? null : Instant.now())
                 .emailVerified(true)
                 .profileCompleted(true)
                 .build());
@@ -118,7 +118,9 @@ public class AdminUserService {
         boolean activeChanged = user.isActive() != request.active();
         user.setEmail(email);
         user.setRole(request.role());
-        user.setActive(request.active());
+        if (activeChanged) {
+            user.setDeletedAt(request.active() ? null : Instant.now());
+        }
         if (request.password() != null && !request.password().isBlank()) {
             user.setPasswordHash(passwordEncoder.encode(request.password()));
         }
@@ -153,7 +155,6 @@ public class AdminUserService {
     public void delete(Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
-        user.setActive(false);
         user.setDeletedAt(Instant.now());
         user.setTokenVersion(user.getTokenVersion() + 1);
         userRepository.save(user);
@@ -184,7 +185,6 @@ public class AdminUserService {
         NewsletterSubscriber subscriber = newsletterRepository.findByEmailIgnoreCase(user.getEmail())
                 .orElseGet(() -> NewsletterSubscriber.builder().email(user.getEmail()).user(user).build());
         subscriber.setUser(user);
-        subscriber.setActive(subscribed);
         subscriber.setUnsubscribedAt(subscribed ? null : Instant.now());
         newsletterRepository.save(subscriber);
     }

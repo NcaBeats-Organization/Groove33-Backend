@@ -62,7 +62,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
                            com.groove33.backend.entity.OrderStatus.PREPARING,
                            com.groove33.backend.entity.OrderStatus.SHIPPED,
                            com.groove33.backend.entity.OrderStatus.DELIVERED)
-          and i.product.active = true
+          and i.product.deletedAt is null
         group by i.product
         order by sum(i.quantity) desc, sum(i.subtotal) desc, i.product.title asc
         """)

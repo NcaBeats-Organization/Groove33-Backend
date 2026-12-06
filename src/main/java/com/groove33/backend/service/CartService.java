@@ -42,7 +42,7 @@ public class CartService {
     public CartResponse add(Long userId, Long productId, int quantity) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
-        Product product = productRepository.findByIdAndActiveTrue(productId)
+        Product product = productRepository.findByIdAndDeletedAtIsNull(productId)
                 .orElseThrow(() -> ApiException.notFound("Producto no encontrado."));
         if (product.getStock() <= 0) {
             throw ApiException.conflict("out_of_stock", "Producto sin stock.");
@@ -64,7 +64,7 @@ public class CartService {
 
     @Transactional
     public CartResponse addBySlug(Long userId, String slug, int quantity) {
-        Product product = productRepository.findBySlugAndActiveTrue(slug)
+        Product product = productRepository.findBySlugAndDeletedAtIsNull(slug)
                 .orElseThrow(() -> ApiException.notFound("Producto no encontrado."));
         return add(userId, product.getId(), quantity);
     }

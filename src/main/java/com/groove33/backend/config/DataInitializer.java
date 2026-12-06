@@ -146,7 +146,6 @@ public class DataInitializer implements ApplicationRunner {
                 .email(email)
                 .passwordHash(passwordEncoder.encode(password))
                 .role(role)
-                .active(true)
                 .emailVerified(true)
                 .profileCompleted(true)
                 .build());
@@ -177,7 +176,6 @@ public class DataInitializer implements ApplicationRunner {
         newsletterRepository.save(NewsletterSubscriber.builder()
                 .email(user.getEmail())
                 .user(user)
-                .active(true)
                 .build());
     }
 
@@ -213,7 +211,6 @@ public class DataInitializer implements ApplicationRunner {
                     .imageUrl(seed.imageUrl())
                     .used(seed.used())
                     .featured(seed.featured())
-                    .active(true)
                     .seller(sellers.get(seed.sellerKey()))
                     .build();
             for (TrackSeed track : seed.tracks()) {

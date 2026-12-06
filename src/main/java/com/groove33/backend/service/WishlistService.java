@@ -36,7 +36,7 @@ public class WishlistService {
     public List<ProductSummaryResponse> add(Long userId, Long productId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
-        Product product = productRepository.findByIdAndActiveTrue(productId)
+        Product product = productRepository.findByIdAndDeletedAtIsNull(productId)
                 .orElseThrow(() -> ApiException.notFound("Producto no encontrado."));
         if (!wishlistRepository.existsByUserIdAndProductId(userId, productId)) {
             wishlistRepository.save(WishlistItem.builder().user(user).product(product).build());

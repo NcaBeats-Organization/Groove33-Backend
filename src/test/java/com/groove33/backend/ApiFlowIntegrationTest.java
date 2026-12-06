@@ -78,7 +78,8 @@ class ApiFlowIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.salePrice").value(27990.00))
                 .andExpect(jsonPath("$.finalPrice").value(27990.00))
-                .andExpect(jsonPath("$.discountPercent").value(15));
+                .andExpect(jsonPath("$.discountPercent").value(15))
+                .andExpect(jsonPath("$.active").value(true));
 
         mockMvc.perform(post("/api/v1/cart/by-slug")
                         .cookie(clientCookies)
@@ -127,6 +128,10 @@ class ApiFlowIntegrationTest {
         mockMvc.perform(get("/api/v1/admin/dashboard").cookie(adminCookies))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.orders").isNumber());
+
+        mockMvc.perform(get("/api/v1/admin/users").cookie(adminCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].active").value(true));
 
         Cookie[] vendorCookies = login("vendedor1@duoc.cl", "Vende123");
         MvcResult vendorProducts = mockMvc.perform(get("/api/v1/vendor/products").cookie(vendorCookies))

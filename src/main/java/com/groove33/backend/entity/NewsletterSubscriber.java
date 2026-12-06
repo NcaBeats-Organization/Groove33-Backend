@@ -30,10 +30,10 @@ public class NewsletterSubscriber extends AuditableEntity {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @Column(nullable = false)
-    @Builder.Default
-    private boolean active = true;
-
     @Column(name = "unsubscribed_at")
     private Instant unsubscribedAt;
+
+    public boolean isActive() {
+        return unsubscribedAt == null;
+    }
 }

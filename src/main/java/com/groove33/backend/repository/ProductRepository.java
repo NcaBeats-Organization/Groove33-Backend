@@ -14,17 +14,17 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
-    Optional<Product> findBySlugAndActiveTrue(String slug);
+    Optional<Product> findBySlugAndDeletedAtIsNull(String slug);
     Optional<Product> findBySku(String sku);
     boolean existsBySlug(String slug);
-    Optional<Product> findByIdAndActiveTrue(Long id);
-    List<Product> findTop8ByActiveTrueAndFeaturedTrueOrderByCreatedAtDesc();
-    List<Product> findBySellerIdAndActiveTrueOrderByCreatedAtDesc(Long sellerId);
-    long countByActiveTrueAndStockLessThanEqual(int stock);
+    Optional<Product> findByIdAndDeletedAtIsNull(Long id);
+    List<Product> findTop8ByDeletedAtIsNullAndFeaturedTrueOrderByCreatedAtDesc();
+    List<Product> findBySellerIdAndDeletedAtIsNullOrderByCreatedAtDesc(Long sellerId);
+    long countByDeletedAtIsNullAndStockLessThanEqual(int stock);
 
     @Query("""
         select p from Product p
-        where p.active = true
+        where p.deletedAt is null
           and (:categoryId is null or p.category.id = :categoryId)
           and (:q is null or lower(p.title) like lower(concat('%', cast(:q as string), '%'))
                or lower(p.artist) like lower(concat('%', cast(:q as string), '%')))
@@ -44,12 +44,12 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("select p from Product p where p.id = :id")
     Optional<Product> findForUpdate(@Param("id") Long id);
 
-    @Query("select count(p) from Product p where p.active = true and p.category.id = :categoryId")
+    @Query("select count(p) from Product p where p.deletedAt is null and p.category.id = :categoryId")
     long countActiveByCategoryId(@Param("categoryId") Long categoryId);
 
     @Query("""
         select p from Product p
-        where p.active = true and p.seller.id = :sellerId
+        where p.deletedAt is null and p.seller.id = :sellerId
           and (:q is null or lower(p.title) like lower(concat('%', cast(:q as string), '%'))
                or lower(p.artist) like lower(concat('%', cast(:q as string), '%')))
         """)

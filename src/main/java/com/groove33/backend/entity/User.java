@@ -33,10 +33,6 @@ public class User extends AuditableEntity {
     @Builder.Default
     private Role role = Role.CLIENTE;
 
-    @Column(nullable = false)
-    @Builder.Default
-    private boolean active = true;
-
     @Column(name = "email_verified", nullable = false)
     @Builder.Default
     private boolean emailVerified = false;
@@ -51,4 +47,8 @@ public class User extends AuditableEntity {
 
     @Column(name = "deleted_at")
     private Instant deletedAt;
+
+    public boolean isActive() {
+        return deletedAt == null;
+    }
 }

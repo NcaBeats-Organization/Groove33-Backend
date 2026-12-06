@@ -71,7 +71,6 @@ public class AuthService {
                 .email(email)
                 .passwordHash(passwordEncoder.encode(request.password()))
                 .role(Role.CLIENTE)
-                .active(true)
                 .emailVerified(false)
                 .profileCompleted(true)
                 .build());
@@ -99,7 +98,7 @@ public class AuthService {
     public AuthResult login(LoginRequest request, String userAgent, String ip) {
         User user = userRepository.findByEmailIgnoreCase(normalizeEmail(request.email()))
                 .orElseThrow(() -> ApiException.unauthorized("Credenciales inválidas."));
-        if (!user.isActive() || user.getDeletedAt() != null) {
+        if (user.getDeletedAt() != null) {
             throw ApiException.unauthorized("Credenciales inválidas.");
         }
         if (user.getPasswordHash() == null) {
@@ -133,7 +132,7 @@ public class AuthService {
         }
         User user = userRepository.findById(Long.valueOf(jwt.getSubject()))
                 .orElseThrow(() -> ApiException.unauthorized("Sesión expirada."));
-        if (!user.isActive() || user.getDeletedAt() != null) {
+        if (user.getDeletedAt() != null) {
             throw ApiException.unauthorized("Sesión expirada.");
         }
         Number tokenVersion = jwt.getClaim("tokenVersion");
@@ -188,7 +187,7 @@ public class AuthService {
     @Transactional(readOnly = true)
     public UserResponse me(Long userId) {
         User user = userRepository.findById(userId)
-                .filter(u -> u.isActive() && u.getDeletedAt() == null)
+                .filter(u -> u.getDeletedAt() == null)
                 .orElseThrow(() -> ApiException.unauthorized("Sesión expirada."));
         return toResponse(user, profileRepository.findById(userId).orElse(null));
     }
@@ -229,7 +228,6 @@ public class AuthService {
     public void deleteAccount(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
-        user.setActive(false);
         user.setDeletedAt(Instant.now());
         user.setTokenVersion(user.getTokenVersion() + 1);
         userRepository.save(user);
@@ -253,7 +251,6 @@ public class AuthService {
                 user = userRepository.save(User.builder()
                         .email(normalizeEmail(google.email()))
                         .role(Role.CLIENTE)
-                        .active(true)
                         .emailVerified(true)
                         .profileCompleted(false)
                         .build());
@@ -267,7 +264,7 @@ public class AuthService {
                     .build());
         }
 
-        if (!user.isActive() || user.getDeletedAt() != null) {
+        if (user.getDeletedAt() != null) {
             throw ApiException.forbidden("Esta cuenta está deshabilitada.");
         }
         user.setEmailVerified(true);
@@ -346,7 +343,6 @@ public class AuthService {
                         .user(user)
                         .build());
         subscriber.setUser(user);
-        subscriber.setActive(subscribed);
         subscriber.setUnsubscribedAt(subscribed ? null : Instant.now());
         newsletterRepository.save(subscriber);
     }

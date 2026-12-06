@@ -51,7 +51,7 @@ public class DashboardService {
         List<Order> vendorPaid = orderRepository.findVendorPaidSince(sellerId, from);
         List<Order> recent = orderRepository.findVendorOrders(sellerId, PageRequest.of(0, 5)).getContent();
         long customers = vendorPaid.stream().map(o -> o.getUser().getId()).distinct().count();
-        List<Product> products = productRepository.findBySellerIdAndActiveTrueOrderByCreatedAtDesc(sellerId);
+        List<Product> products = productRepository.findBySellerIdAndDeletedAtIsNullOrderByCreatedAtDesc(sellerId);
         long lowStock = products.stream().filter(p -> p.getStock() <= p.getCriticalStock()).count();
         return build(vendorPaid, recent, customers, lowStock, days, sellerId, true);
     }
