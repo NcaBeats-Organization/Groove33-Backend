@@ -50,8 +50,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class OrderService {
 
-    private static final BigDecimal FREE_SHIPPING = new BigDecimal("60000");
-    private static final BigDecimal STANDARD_SHIPPING = new BigDecimal("4990");
     private static final String FINTOC = "FINTOC";
 
     private final OrderRepository orderRepository;
@@ -64,6 +62,8 @@ public class OrderService {
     private final CartService cartService;
     private final OrderMapper orderMapper;
     private final FintocClient fintocClient;
+    private final ShippingService shippingService;
+    private final OrderStatusService orderStatusService;
     private final AppProperties properties;
     private final ObjectMapper objectMapper;
 
@@ -97,7 +97,7 @@ public class OrderService {
             }
             subtotal = subtotal.add(finalPrice(product).multiply(BigDecimal.valueOf(item.getQuantity())));
         }
-        BigDecimal shipping = subtotal.compareTo(FREE_SHIPPING) >= 0 ? BigDecimal.ZERO : STANDARD_SHIPPING;
+        BigDecimal shipping = shippingService.costFor(subtotal);
         BigDecimal total = subtotal.add(shipping);
 
         Order order = Order.builder()
@@ -114,6 +114,7 @@ public class OrderService {
                 .shippingComuna(comuna)
                 .notes(request.notes())
                 .build();
+        orderStatusService.initialize(order);
 
         for (CartItem item : cart) {
             Product product = item.getProduct();
@@ -152,7 +153,7 @@ public class OrderService {
             payment.setStatus(PaymentStatus.FAILED);
             payment.setFailureReason(ex.getMessage());
             paymentRepository.save(payment);
-            order.setStatus(OrderStatus.PAYMENT_FAILED);
+            orderStatusService.transition(order, OrderStatus.PAYMENT_FAILED, "No pudimos iniciar el pago");
             orderRepository.save(order);
             restoreStock(order);
             throw ex;
@@ -244,7 +245,7 @@ public class OrderService {
             if (type.contains("succeeded")) {
                 payment.setStatus(PaymentStatus.SUCCEEDED);
                 payment.setPaidAt(Instant.now());
-                order.setStatus(OrderStatus.PAID);
+                orderStatusService.transition(order, OrderStatus.PAID, "Recibimos tu pago");
                 cartService.clear(order.getUser().getId());
             } else if (type.contains("failed") || type.contains("cancel")) {
                 if (order.getStatus() != OrderStatus.PAYMENT_FAILED
@@ -253,7 +254,9 @@ public class OrderService {
                 }
                 payment.setStatus(type.contains("cancel") ? PaymentStatus.CANCELLED : PaymentStatus.FAILED);
                 payment.setFailureReason(type);
-                order.setStatus(type.contains("cancel") ? OrderStatus.CANCELLED : OrderStatus.PAYMENT_FAILED);
+                orderStatusService.transition(order,
+                        type.contains("cancel") ? OrderStatus.CANCELLED : OrderStatus.PAYMENT_FAILED,
+                        "El pago no se completó");
             }
             paymentRepository.save(payment);
             orderRepository.save(order);

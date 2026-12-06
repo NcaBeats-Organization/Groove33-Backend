@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,6 +20,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     Page<Order> findByUserIdOrderByCreatedAtDesc(Long userId, Pageable pageable);
     Page<Order> findAllByOrderByCreatedAtDesc(Pageable pageable);
     Page<Order> findByStatusOrderByCreatedAtDesc(OrderStatus status, Pageable pageable);
+    List<Order> findByStatusInAndStatusChangedAtBefore(Collection<OrderStatus> statuses, Instant cutoff);
 
     @Query("""
         select distinct o from Order o join o.items i
@@ -32,6 +34,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         where o.status in (com.groove33.backend.entity.OrderStatus.PAID,
                            com.groove33.backend.entity.OrderStatus.PREPARING,
                            com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.IN_TRANSIT,
                            com.groove33.backend.entity.OrderStatus.DELIVERED)
         """)
     BigDecimal sumPaidRevenue();
@@ -41,6 +44,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         where o.status in (com.groove33.backend.entity.OrderStatus.PAID,
                            com.groove33.backend.entity.OrderStatus.PREPARING,
                            com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.IN_TRANSIT,
                            com.groove33.backend.entity.OrderStatus.DELIVERED)
           and o.createdAt >= :from
         """)
@@ -51,6 +55,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         where o.status in (com.groove33.backend.entity.OrderStatus.PAID,
                            com.groove33.backend.entity.OrderStatus.PREPARING,
                            com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.IN_TRANSIT,
                            com.groove33.backend.entity.OrderStatus.DELIVERED)
           and o.createdAt >= :from
         """)
@@ -61,6 +66,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
         where o.status in (com.groove33.backend.entity.OrderStatus.PAID,
                            com.groove33.backend.entity.OrderStatus.PREPARING,
                            com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.IN_TRANSIT,
                            com.groove33.backend.entity.OrderStatus.DELIVERED)
           and i.product.deletedAt is null
         group by i.product
@@ -74,6 +80,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
           and o.status in (com.groove33.backend.entity.OrderStatus.PAID,
                            com.groove33.backend.entity.OrderStatus.PREPARING,
                            com.groove33.backend.entity.OrderStatus.SHIPPED,
+                           com.groove33.backend.entity.OrderStatus.IN_TRANSIT,
                            com.groove33.backend.entity.OrderStatus.DELIVERED)
           and o.createdAt >= :from
         """)

@@ -21,6 +21,8 @@ spring:
 app:
   seed:
     enabled: false
+  demo-fulfillment:
+    enabled: false
   jwt:
     secret: groove33-test-secret-at-least-32-bytes-long
   fintoc:

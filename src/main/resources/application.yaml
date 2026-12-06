@@ -62,3 +62,7 @@ app:
     base-url: ${FINTOC_API_URL:https://api.fintoc.com}
     success-url: ${FINTOC_SUCCESS_URL:http://localhost:3000/pago/exitoso}
     cancel-url: ${FINTOC_CANCEL_URL:http://localhost:3000/pago/fallido}
+  demo-fulfillment:
+    enabled: ${APP_DEMO_FULFILLMENT_ENABLED:true}
+    poll-interval-ms: ${APP_DEMO_FULFILLMENT_POLL_MS:15000}
+    step-delay: ${APP_DEMO_FULFILLMENT_STEP_DELAY:30s}

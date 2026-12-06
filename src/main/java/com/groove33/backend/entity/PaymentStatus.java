@@ -7,7 +7,7 @@ public enum PaymentStatus {
         if (status == null) return PENDING;
         return switch (status) {
             case PENDING_PAYMENT -> PENDING;
-            case PAID, PREPARING, SHIPPED, DELIVERED -> SUCCEEDED;
+            case PAID, PREPARING, SHIPPED, IN_TRANSIT, DELIVERED -> SUCCEEDED;
             case PAYMENT_FAILED -> FAILED;
             case CANCELLED -> CANCELLED;
             case REFUNDED -> REFUNDED;

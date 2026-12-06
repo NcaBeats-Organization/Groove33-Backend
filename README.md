@@ -52,9 +52,22 @@ email/contraseña sí acepta solo `@duoc.cl`, `@profesor.duoc.cl` y `@gmail.com`
 
 - `FINTOC_API_KEY=sk_test_...` para sandbox.
 - Webhook: `POST /api/v1/webhooks/fintoc`, con `FINTOC_WEBHOOK_SECRET`.
-- Si no hay API key, el checkout usa un pago simulado y redirige a la página
-  de éxito, para que el frontend pueda probarse sin credenciales.
+- Si no hay API key, el checkout falla con `fintoc_not_configured`; no se
+  simula un pago exitoso.
 - El webhook valida `Fintoc-Signature` (HMAC SHA-256 + timestamp) y es idempotente.
+
+### Seguimiento demo
+
+Con `APP_DEMO_FULFILLMENT_ENABLED=true` el backend avanza los pedidos pagados:
+
+```text
+PAID → PREPARING → SHIPPED → IN_TRANSIT → DELIVERED
+```
+
+- Job cada `15s` (`APP_DEMO_FULFILLMENT_POLL_MS`).
+- Cada paso espera `30s` (`APP_DEMO_FULFILLMENT_STEP_DELAY`).
+- Es una simulación académica: no hay transportista ni logística real.
+- Los tests desactivan el job para que no altere los estados.
 
 ## Usuarios seed
 
@@ -67,16 +80,16 @@ Con `APP_SEED_ENABLED=true` (solo demo/dev):
 | VENDEDOR | vendedor2@duoc.cl | Vende456 |
 | CLIENTE | cliente@gmail.com | Cliente1 |
 
-El seed carga 25 discos, 7 blogs, pedidos, wishlist, una reserva, regiones/comunas,
-categorías y una wallet de cliente con saldo de bienvenida.
+El seed carga 25 discos, 7 blogs, pedidos con historial de seguimiento,
+wishlist, regiones/comunas y categorías.
 
 ## Roles y permisos
 
 - Público: catálogo, categorías, blogs publicados, regiones/comunas, contacto,
   newsletter, login/registro, refresh y webhook Fintoc.
-- `CLIENTE`: perfil, carrito, pedidos propios, reservas, wishlist, direcciones y wallet.
+- `CLIENTE`: perfil, carrito, pedidos propios, wishlist y direcciones.
 - `VENDEDOR`: CRUD de sus propios productos/stock, pedidos con sus discos.
-- `ADMIN`: usuarios, roles, catálogo completo, pedidos, blogs, dashboard y ajustes de wallet.
+- `ADMIN`: usuarios, roles, catálogo completo, pedidos, blogs y dashboard.
 
 La API es default-deny; además hay `@PreAuthorize` para ownership.
 
@@ -84,12 +97,12 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 
 - `POST /api/v1/auth/register`, `/login`, `/refresh`, `/logout`
 - `GET /api/v1/auth/me`, `PUT /api/v1/auth/profile`, `DELETE /api/v1/auth/account`
-- `GET /api/v1/products`, `/products/{slug}`, `/products/featured`, `/products/offers`
+- `GET /api/v1/products`, `/products/{slug}`, `/products/featured`
 - `GET /api/v1/categories`, `/categories/{slug}`
+- `GET /api/v1/shipping/quote?subtotal=...`
 - `GET /api/v1/blogs`, `/blogs/{slug}`
 - `GET/POST/PUT/DELETE /api/v1/cart`
 - `POST /api/v1/orders`, `GET /api/v1/orders`, `/orders/{orderNumber}`
-- `GET /api/v1/wallet`
 - `GET/POST/PUT/DELETE /api/v1/addresses`
 - `GET/POST/DELETE /api/v1/wishlist`
 - `POST /api/v1/contact`, `/newsletter`
@@ -104,8 +117,8 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 ./mvnw -DskipTests package
 ```
 
-Los tests usan H2 en modo PostgreSQL para validar contexto, seed y flujo
-login → carrito → checkout → dashboard de roles.
+Los tests usan H2 en modo PostgreSQL para validar contexto, seed, envío,
+transiciones de estado y flujo login → carrito → checkout → dashboard de roles.
 
 ## Notas de seguridad
 

@@ -12,6 +12,9 @@ public record OrderResponse(
         String orderNumber,
         OrderStatus status,
         PaymentStatus paymentStatus,
+        String trackingCode,
+        Instant estimatedDeliveryAt,
+        Instant statusChangedAt,
         BigDecimal subtotal,
         BigDecimal shippingCost,
         BigDecimal total,
@@ -23,6 +26,7 @@ public record OrderResponse(
         String shippingComuna,
         Instant createdAt,
         List<OrderItemResponse> items,
+        List<OrderStatusEventResponse> statusHistory,
         String paymentRedirectUrl
 ) {
 }

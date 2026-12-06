@@ -106,6 +106,7 @@ public class DashboardService {
         return status == OrderStatus.PAID
                 || status == OrderStatus.PREPARING
                 || status == OrderStatus.SHIPPED
+                || status == OrderStatus.IN_TRANSIT
                 || status == OrderStatus.DELIVERED;
     }
 

@@ -14,6 +14,7 @@ import com.groove33.backend.entity.NewsletterSubscriber;
 import com.groove33.backend.entity.Order;
 import com.groove33.backend.entity.OrderItem;
 import com.groove33.backend.entity.OrderStatus;
+import com.groove33.backend.entity.OrderStatusEvent;
 import com.groove33.backend.entity.Payment;
 import com.groove33.backend.entity.PaymentStatus;
 import com.groove33.backend.entity.Product;
@@ -266,11 +267,16 @@ public class DataInitializer implements ApplicationRunner {
         BigDecimal unit = product.getPrice();
         BigDecimal subtotal = unit.multiply(BigDecimal.valueOf(1));
         boolean paid = status == OrderStatus.PAID || status == OrderStatus.PREPARING
-                || status == OrderStatus.SHIPPED || status == OrderStatus.DELIVERED;
+                || status == OrderStatus.SHIPPED || status == OrderStatus.IN_TRANSIT
+                || status == OrderStatus.DELIVERED;
+        Instant now = Instant.now();
         Order order = Order.builder()
                 .orderNumber(number)
                 .user(user)
                 .status(status)
+                .statusChangedAt(now)
+                .trackingCode(paid ? "G33-TRK-" + number.replaceFirst("^G33-", "") : null)
+                .estimatedDeliveryAt(paid ? now.plus(3, ChronoUnit.DAYS) : null)
                 .subtotal(subtotal)
                 .shippingCost(BigDecimal.ZERO)
                 .total(subtotal)
@@ -290,6 +296,16 @@ public class DataInitializer implements ApplicationRunner {
                 .quantity(1)
                 .subtotal(subtotal)
                 .build());
+        List<OrderStatus> timeline = timeline(status);
+        Instant start = now.minus(timeline.size() * 10L, ChronoUnit.MINUTES);
+        for (int i = 0; i < timeline.size(); i++) {
+            OrderStatus eventStatus = timeline.get(i);
+            order.addStatusEvent(OrderStatusEvent.builder()
+                    .status(eventStatus)
+                    .note(note(eventStatus))
+                    .occurredAt(start.plus(i * 10L, ChronoUnit.MINUTES))
+                    .build());
+        }
         Order saved = orderRepository.save(order);
         if (paid) {
             paymentRepository.save(Payment.builder()
@@ -298,10 +314,40 @@ public class DataInitializer implements ApplicationRunner {
                     .status(PaymentStatus.SUCCEEDED)
                     .amount(subtotal)
                     .currency("CLP")
-                    .paidAt(Instant.now())
+                    .paidAt(now)
                     .rawResponse("{\"seed\":true}")
                     .build());
         }
+    }
+
+    private List<OrderStatus> timeline(OrderStatus status) {
+        return switch (status) {
+            case PENDING_PAYMENT -> List.of(OrderStatus.PENDING_PAYMENT);
+            case PAID -> List.of(OrderStatus.PENDING_PAYMENT, OrderStatus.PAID);
+            case PREPARING -> List.of(OrderStatus.PENDING_PAYMENT, OrderStatus.PAID, OrderStatus.PREPARING);
+            case SHIPPED -> List.of(OrderStatus.PENDING_PAYMENT, OrderStatus.PAID,
+                    OrderStatus.PREPARING, OrderStatus.SHIPPED);
+            case IN_TRANSIT -> List.of(OrderStatus.PENDING_PAYMENT, OrderStatus.PAID,
+                    OrderStatus.PREPARING, OrderStatus.SHIPPED, OrderStatus.IN_TRANSIT);
+            case DELIVERED -> List.of(OrderStatus.PENDING_PAYMENT, OrderStatus.PAID,
+                    OrderStatus.PREPARING, OrderStatus.SHIPPED, OrderStatus.IN_TRANSIT,
+                    OrderStatus.DELIVERED);
+            default -> List.of(status);
+        };
+    }
+
+    private String note(OrderStatus status) {
+        return switch (status) {
+            case PENDING_PAYMENT -> "Pedido creado";
+            case PAID -> "Recibimos tu pago";
+            case PREPARING -> "Estamos preparando tu pedido";
+            case SHIPPED -> "Tu pedido salió de la bodega";
+            case IN_TRANSIT -> "Tu pedido va en camino";
+            case DELIVERED -> "Tu pedido fue entregado";
+            case PAYMENT_FAILED -> "El pago no se completó";
+            case CANCELLED -> "Pedido cancelado";
+            case REFUNDED -> "Pedido reembolsado";
+        };
     }
 
     private void seedWishlist(User client, Map<String, Product> products) {

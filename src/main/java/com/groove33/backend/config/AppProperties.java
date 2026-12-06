@@ -5,6 +5,7 @@ import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
 import java.util.List;
 
 @Getter
@@ -19,6 +20,7 @@ public class AppProperties {
     private Cookie cookie = new Cookie();
     private Seed seed = new Seed();
     private Fintoc fintoc = new Fintoc();
+    private DemoFulfillment demoFulfillment = new DemoFulfillment();
 
     @Getter
     @Setter
@@ -55,5 +57,13 @@ public class AppProperties {
         private String baseUrl = "https://api.fintoc.com";
         private String successUrl = "http://localhost:3000/pago/exitoso";
         private String cancelUrl = "http://localhost:3000/pago/fallido";
+    }
+
+    @Getter
+    @Setter
+    public static class DemoFulfillment {
+        private boolean enabled = false;
+        private long pollIntervalMs = 15000;
+        private Duration stepDelay = Duration.ofSeconds(30);
     }
 }

@@ -9,6 +9,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import lombok.AllArgsConstructor;
@@ -18,6 +19,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -70,6 +72,16 @@ public class Order extends AuditableEntity {
     @Column(length = 500)
     private String notes;
 
+    @Column(name = "tracking_code", unique = true, length = 40)
+    private String trackingCode;
+
+    @Column(name = "estimated_delivery_at")
+    private Instant estimatedDeliveryAt;
+
+    @Column(name = "status_changed_at", nullable = false)
+    @Builder.Default
+    private Instant statusChangedAt = Instant.now();
+
     @Version
     @Column(nullable = false)
     private Long version;
@@ -78,8 +90,18 @@ public class Order extends AuditableEntity {
     @Builder.Default
     private List<OrderItem> items = new ArrayList<>();
 
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OrderBy("occurredAt ASC, id ASC")
+    @Builder.Default
+    private List<OrderStatusEvent> statusEvents = new ArrayList<>();
+
     public void addItem(OrderItem item) {
         item.setOrder(this);
         items.add(item);
+    }
+
+    public void addStatusEvent(OrderStatusEvent event) {
+        event.setOrder(this);
+        statusEvents.add(event);
     }
 }

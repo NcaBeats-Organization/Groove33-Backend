@@ -60,7 +60,23 @@ class ApiFlowIntegrationTest {
         mockMvc.perform(get("/api/v1/orders/G33-1042").cookie(clientCookies))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("SHIPPED"))
-                .andExpect(jsonPath("$.paymentStatus").value("SUCCEEDED"));
+                .andExpect(jsonPath("$.paymentStatus").value("SUCCEEDED"))
+                .andExpect(jsonPath("$.trackingCode").value("G33-TRK-1042"))
+                .andExpect(jsonPath("$.estimatedDeliveryAt").isNotEmpty())
+                .andExpect(jsonPath("$.statusHistory.length()").value(4))
+                .andExpect(jsonPath("$.items[0].productId").isNumber())
+                .andExpect(jsonPath("$.items[0].imageUrl").isNotEmpty());
+
+        mockMvc.perform(get("/api/v1/shipping/quote?subtotal=50000"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.method").value("Despacho a domicilio"))
+                .andExpect(jsonPath("$.cost").value(4990))
+                .andExpect(jsonPath("$.missingForFree").value(10000));
+
+        mockMvc.perform(get("/api/v1/shipping/quote?subtotal=70000"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cost").value(0))
+                .andExpect(jsonPath("$.missingForFree").value(0));
 
         mockMvc.perform(get("/api/v1/products?size=48"))
                 .andExpect(status().isOk())
@@ -118,7 +134,8 @@ class ApiFlowIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.paymentStatus").value("PENDING"))
                 .andExpect(jsonPath("$.shippingRegion").value("Metropolitana de Santiago"))
-                .andExpect(jsonPath("$.shippingComuna").value("Santiago"));
+                .andExpect(jsonPath("$.shippingComuna").value("Santiago"))
+                .andExpect(jsonPath("$.statusHistory.length()").value(1));
 
         mockMvc.perform(get("/api/v1/cart").cookie(clientCookies))
                 .andExpect(status().isOk())
