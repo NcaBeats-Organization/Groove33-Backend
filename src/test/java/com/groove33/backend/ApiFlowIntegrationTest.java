@@ -32,6 +32,13 @@ class ApiFlowIntegrationTest {
     private FintocClient fintocClient;
 
     @Test
+    void featuredProductIsCurrentBestSeller() throws Exception {
+        mockMvc.perform(get("/api/v1/products/featured"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].sku").value("G33-004"));
+    }
+
+    @Test
     void loginCartCheckoutAndRoleDashboards() throws Exception {
         when(fintocClient.configured()).thenReturn(true);
         when(fintocClient.createCheckout(any(), any()))
