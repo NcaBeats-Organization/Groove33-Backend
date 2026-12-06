@@ -112,7 +112,6 @@ public class OrderService {
                 .shippingPhone(request.shippingPhone())
                 .shippingAddress(request.shippingAddress().trim())
                 .shippingCity(request.shippingCity().trim())
-                .shippingRegion(region)
                 .shippingComuna(comuna)
                 .notes(request.notes())
                 .build();

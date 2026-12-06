@@ -93,7 +93,6 @@ public class AdminUserService {
                 .recipient(request.firstName() + " " + request.lastName())
                 .phone(request.phone())
                 .street(request.address().trim())
-                .region(region)
                 .comuna(comuna)
                 .isDefault(true)
                 .build());
@@ -141,7 +140,6 @@ public class AdminUserService {
         profileRepository.save(profile);
         Address address = addressRepository.findByUserIdAndIsDefaultTrue(id).orElseGet(() -> Address.builder()
                 .user(user).label("Principal").isDefault(true).build());
-        address.setRegion(region);
         address.setComuna(comuna);
         address.setStreet(request.address().trim());
         address.setRecipient(request.firstName() + " " + request.lastName());

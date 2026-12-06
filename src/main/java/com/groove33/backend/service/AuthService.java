@@ -89,7 +89,7 @@ public class AuthService {
                 .updatedAt(Instant.now())
                 .build());
 
-        upsertDefaultAddress(user, region, comuna, request.address(), request.firstName(), request.phone());
+        upsertDefaultAddress(user, comuna, request.address(), request.firstName(), request.phone());
         upsertNewsletter(user, request.newsletterOptIn());
 
         return issue(user, profile, userAgent, ip);
@@ -218,7 +218,7 @@ public class AuthService {
         profile.setPriceAlertsOptIn(request.priceAlertsOptIn());
         profile.setUpdatedAt(Instant.now());
         profileRepository.save(profile);
-        upsertDefaultAddress(user, region, comuna, request.address(), request.firstName(), request.phone());
+        upsertDefaultAddress(user, comuna, request.address(), request.firstName(), request.phone());
         upsertNewsletter(user, request.newsletterOptIn());
         user.setProfileCompleted(true);
         userRepository.save(user);
@@ -324,14 +324,13 @@ public class AuthService {
         return userMapper.toResponse(user, profile, provider);
     }
 
-    private void upsertDefaultAddress(User user, Region region, Comuna comuna, String street,
+    private void upsertDefaultAddress(User user, Comuna comuna, String street,
                                       String recipient, String phone) {
         Address address = addressRepository.findByUserIdAndIsDefaultTrue(user.getId())
                 .orElseGet(() -> Address.builder()
                         .user(user)
                         .label("Principal")
                         .build());
-        address.setRegion(region);
         address.setComuna(comuna);
         address.setStreet(street.trim());
         address.setRecipient(recipient);

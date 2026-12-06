@@ -92,13 +92,13 @@ public class DataInitializer implements ApplicationRunner {
                 .findFirst().orElseThrow();
 
         User admin = createUser("admin@duoc.cl", "Admin123", Role.ADMIN,
-                "190110222", "Administrador", "Groove33", region, comuna);
+                "190110222", "Administrador", "Groove33", comuna);
         User vendor1 = createUser("vendedor1@duoc.cl", "Vende123", Role.VENDEDOR,
-                "186543211", "Valentina", "Pérez", region, comuna);
+                "186543211", "Valentina", "Pérez", comuna);
         User vendor2 = createUser("vendedor2@duoc.cl", "Vende456", Role.VENDEDOR,
-                "185432106", "Diego", "Fuentes", region, comuna);
+                "185432106", "Diego", "Fuentes", comuna);
         User client = createUser("cliente@gmail.com", "Cliente1", Role.CLIENTE,
-                "123456785", "Nico", "Pérez", region, comuna);
+                "123456785", "Nico", "Pérez", comuna);
         newsletter(client);
         newsletter(admin);
 
@@ -141,7 +141,7 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     private User createUser(String email, String password, Role role, String run, String firstName,
-                            String lastName, Region region, Comuna comuna) {
+                            String lastName, Comuna comuna) {
         User user = userRepository.save(User.builder()
                 .email(email)
                 .passwordHash(passwordEncoder.encode(password))
@@ -167,7 +167,6 @@ public class DataInitializer implements ApplicationRunner {
                 .recipient(firstName + " " + lastName)
                 .phone("+56912345678")
                 .street("Av. Providencia 1234, Depto 3")
-                .region(region)
                 .comuna(comuna)
                 .isDefault(true)
                 .build());
@@ -284,7 +283,6 @@ public class DataInitializer implements ApplicationRunner {
                 .shippingPhone("+56912345678")
                 .shippingAddress("Av. Providencia 1234, Depto 3")
                 .shippingCity("Santiago")
-                .shippingRegion(addressRepository.findByUserIdAndIsDefaultTrue(user.getId()).orElseThrow().getRegion())
                 .shippingComuna(addressRepository.findByUserIdAndIsDefaultTrue(user.getId()).orElseThrow().getComuna())
                 .build();
         order.addItem(OrderItem.builder()

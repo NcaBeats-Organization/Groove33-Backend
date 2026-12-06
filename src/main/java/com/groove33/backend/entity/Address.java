@@ -38,10 +38,6 @@ public class Address extends AuditableEntity {
     private String street;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "region_id", nullable = false)
-    private Region region;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "comuna_id", nullable = false)
     private Comuna comuna;
 

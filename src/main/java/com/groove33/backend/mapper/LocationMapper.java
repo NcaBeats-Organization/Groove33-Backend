@@ -17,8 +17,8 @@ public interface LocationMapper {
     @Mapping(target = "regionId", source = "region.id")
     ComunaResponse toResponse(Comuna comuna);
 
-    @Mapping(target = "regionId", source = "region.id")
-    @Mapping(target = "regionName", source = "region.name")
+    @Mapping(target = "regionId", source = "comuna.region.id")
+    @Mapping(target = "regionName", source = "comuna.region.name")
     @Mapping(target = "comunaId", source = "comuna.id")
     @Mapping(target = "comunaName", source = "comuna.name")
     AddressResponse toResponse(Address address);

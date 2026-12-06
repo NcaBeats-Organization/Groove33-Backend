@@ -51,6 +51,12 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.email").value("cliente@gmail.com"))
                 .andExpect(jsonPath("$.role").value("CLIENTE"));
 
+        mockMvc.perform(get("/api/v1/addresses").cookie(clientCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].regionId").value(1))
+                .andExpect(jsonPath("$[0].regionName").value("Metropolitana de Santiago"))
+                .andExpect(jsonPath("$[0].comunaName").value("Santiago"));
+
         mockMvc.perform(get("/api/v1/products?size=48"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content.length()").value(25));
@@ -104,7 +110,9 @@ class ApiFlowIntegrationTest {
 
         mockMvc.perform(get("/api/v1/orders/" + orderNumber).cookie(clientCookies))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.paymentStatus").value("PENDING"));
+                .andExpect(jsonPath("$.paymentStatus").value("PENDING"))
+                .andExpect(jsonPath("$.shippingRegion").value("Metropolitana de Santiago"))
+                .andExpect(jsonPath("$.shippingComuna").value("Santiago"));
 
         mockMvc.perform(get("/api/v1/cart").cookie(clientCookies))
                 .andExpect(status().isOk())

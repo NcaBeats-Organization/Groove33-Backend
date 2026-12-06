@@ -13,7 +13,7 @@ import java.util.List;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface OrderMapper {
 
-    @Mapping(target = "shippingRegion", source = "order.shippingRegion.name")
+    @Mapping(target = "shippingRegion", source = "order.shippingComuna.region.name")
     @Mapping(target = "shippingComuna", source = "order.shippingComuna.name")
     @Mapping(target = "items", source = "order.items")
     @Mapping(target = "paymentRedirectUrl", source = "paymentRedirectUrl")

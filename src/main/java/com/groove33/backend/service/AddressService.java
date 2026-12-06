@@ -53,7 +53,6 @@ public class AddressService {
                 .recipient(request.recipient())
                 .phone(request.phone())
                 .street(request.street().trim())
-                .region(region)
                 .comuna(comuna)
                 .isDefault(makeDefault)
                 .build();
@@ -75,7 +74,6 @@ public class AddressService {
         address.setRecipient(request.recipient());
         address.setPhone(request.phone());
         address.setStreet(request.street().trim());
-        address.setRegion(region);
         address.setComuna(comuna);
         address.setDefault(request.isDefault());
         return locationMapper.toResponse(addressRepository.save(address));

@@ -69,10 +69,6 @@ public class Order extends AuditableEntity {
     private String shippingCity;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "shipping_region_id")
-    private Region shippingRegion;
-
-    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "shipping_comuna_id")
     private Comuna shippingComuna;
 

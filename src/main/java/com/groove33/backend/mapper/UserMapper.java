@@ -38,8 +38,8 @@ public interface UserMapper {
     @Mapping(target = "lastName", source = "profile.lastName")
     @Mapping(target = "phone", source = "profile.phone")
     @Mapping(target = "address", source = "address.street")
-    @Mapping(target = "regionId", source = "address.region.id")
-    @Mapping(target = "regionName", source = "address.region.name")
+    @Mapping(target = "regionId", source = "address.comuna.region.id")
+    @Mapping(target = "regionName", source = "address.comuna.region.name")
     @Mapping(target = "comunaId", source = "address.comuna.id")
     @Mapping(target = "comunaName", source = "address.comuna.name")
     AdminUserResponse toAdminResponse(User user, UserProfile profile, Address address);
