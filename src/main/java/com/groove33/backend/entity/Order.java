@@ -53,14 +53,6 @@ public class Order extends AuditableEntity {
     @Column(name = "shipping_cost", nullable = false, precision = 12, scale = 2)
     private BigDecimal shippingCost;
 
-    @Column(name = "wallet_amount", nullable = false, precision = 12, scale = 2)
-    @Builder.Default
-    private BigDecimal walletAmount = BigDecimal.ZERO;
-
-    @Column(name = "gateway_amount", nullable = false, precision = 12, scale = 2)
-    @Builder.Default
-    private BigDecimal gatewayAmount = BigDecimal.ZERO;
-
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal total;
 

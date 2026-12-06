@@ -11,6 +11,7 @@ import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.CategoryMapper;
 import com.groove33.backend.mapper.ProductMapper;
 import com.groove33.backend.repository.CategoryRepository;
+import com.groove33.backend.repository.OrderRepository;
 import com.groove33.backend.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -29,6 +30,7 @@ public class CatalogService {
 
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
+    private final OrderRepository orderRepository;
     private final ProductMapper productMapper;
     private final CategoryMapper categoryMapper;
 
@@ -61,6 +63,10 @@ public class CatalogService {
 
     @Transactional(readOnly = true)
     public List<ProductSummaryResponse> featured() {
+        List<Product> bestSellers = orderRepository.findBestSellers(PageRequest.of(0, 1));
+        if (!bestSellers.isEmpty()) {
+            return bestSellers.stream().map(productMapper::toSummary).toList();
+        }
         return productRepository.findTop8ByActiveTrueAndFeaturedTrueOrderByCreatedAtDesc()
                 .stream().map(productMapper::toSummary).toList();
     }

@@ -5,7 +5,6 @@ import com.groove33.backend.dto.response.UserResponse;
 import com.groove33.backend.entity.Address;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.entity.UserProfile;
-import com.groove33.backend.entity.Wallet;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
@@ -25,9 +24,8 @@ public interface UserMapper {
     @Mapping(target = "picture", source = "profile.avatarUrl")
     @Mapping(target = "newsletterOptIn", expression = "java(profile == null || profile.isNewsletterOptIn())")
     @Mapping(target = "priceAlertsOptIn", expression = "java(profile != null && profile.isPriceAlertsOptIn())")
-    @Mapping(target = "walletBalance", expression = "java(wallet == null ? java.math.BigDecimal.ZERO : wallet.getBalance())")
     @Mapping(target = "authProvider", source = "authProvider")
-    UserResponse toResponse(User user, UserProfile profile, Wallet wallet, String authProvider);
+    UserResponse toResponse(User user, UserProfile profile, String authProvider);
 
     @Mapping(target = "id", source = "user.id")
     @Mapping(target = "email", source = "user.email")

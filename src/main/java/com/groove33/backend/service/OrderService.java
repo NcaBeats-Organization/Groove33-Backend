@@ -53,7 +53,6 @@ public class OrderService {
     private static final BigDecimal FREE_SHIPPING = new BigDecimal("60000");
     private static final BigDecimal STANDARD_SHIPPING = new BigDecimal("4990");
     private static final String FINTOC = "FINTOC";
-    private static final String SIMULATED = "SIMULATED";
 
     private final OrderRepository orderRepository;
     private final PaymentRepository paymentRepository;
@@ -63,7 +62,6 @@ public class OrderService {
     private final RegionRepository regionRepository;
     private final ComunaRepository comunaRepository;
     private final CartService cartService;
-    private final WalletService walletService;
     private final OrderMapper orderMapper;
     private final FintocClient fintocClient;
     private final AppProperties properties;
@@ -85,6 +83,11 @@ public class OrderService {
             throw ApiException.badRequest("invalid_comuna", "La comuna no pertenece a la región.");
         }
 
+        if (!fintocClient.configured()) {
+            throw ApiException.badRequest("fintoc_not_configured",
+                    "El pago con Fintoc no está disponible.");
+        }
+
         BigDecimal subtotal = BigDecimal.ZERO;
         for (CartItem item : cart) {
             Product product = item.getProduct();
@@ -96,21 +99,14 @@ public class OrderService {
         }
         BigDecimal shipping = subtotal.compareTo(FREE_SHIPPING) >= 0 ? BigDecimal.ZERO : STANDARD_SHIPPING;
         BigDecimal total = subtotal.add(shipping);
-        BigDecimal walletAmount = request.useWallet()
-                ? walletService.balance(userId).min(total)
-                : BigDecimal.ZERO;
-        BigDecimal gatewayAmount = total.subtract(walletAmount);
-        boolean walletOnly = gatewayAmount.compareTo(BigDecimal.ZERO) == 0;
 
         Order order = Order.builder()
                 .orderNumber(nextOrderNumber())
                 .user(user)
-                .status(walletOnly ? OrderStatus.PAID : OrderStatus.PENDING_PAYMENT)
-                .paymentStatus(walletOnly ? PaymentStatus.SUCCEEDED : PaymentStatus.PENDING)
+                .status(OrderStatus.PENDING_PAYMENT)
+                .paymentStatus(PaymentStatus.PENDING)
                 .subtotal(subtotal)
                 .shippingCost(shipping)
-                .walletAmount(walletAmount)
-                .gatewayAmount(gatewayAmount)
                 .total(total)
                 .shippingRecipient(request.shippingRecipient().trim())
                 .shippingPhone(request.shippingPhone())
@@ -138,46 +134,22 @@ public class OrderService {
         }
         order = orderRepository.save(order);
 
-        Payment payment = null;
-        if (walletAmount.compareTo(BigDecimal.ZERO) > 0) {
-            walletService.debit(userId, walletAmount, order, null, "Pago de pedido " + order.getOrderNumber());
-        }
-
-        if (walletOnly) {
-            cartService.clear(userId);
-            return new PaymentStartResponse(order.getId(), order.getOrderNumber(), PaymentStatus.SUCCEEDED,
-                    successUrl(order.getOrderNumber()), true);
-        }
-
-        payment = paymentRepository.save(Payment.builder()
+        Payment payment = paymentRepository.save(Payment.builder()
                 .order(order)
-                .provider(fintocClient.configured() ? FINTOC : SIMULATED)
+                .provider(FINTOC)
                 .status(PaymentStatus.PENDING)
-                .amount(gatewayAmount)
+                .amount(total)
                 .currency("CLP")
                 .build());
 
-        if (!fintocClient.configured()) {
-            payment.setStatus(PaymentStatus.SUCCEEDED);
-            payment.setPaidAt(Instant.now());
-            payment.setRawResponse("{\"simulated\":true}");
-            paymentRepository.save(payment);
-            order.setStatus(OrderStatus.PAID);
-            order.setPaymentStatus(PaymentStatus.SUCCEEDED);
-            orderRepository.save(order);
-            cartService.clear(userId);
-            return new PaymentStartResponse(order.getId(), order.getOrderNumber(), PaymentStatus.SUCCEEDED,
-                    successUrl(order.getOrderNumber()), false);
-        }
-
         try {
-            FintocCheckout checkout = fintocClient.createCheckout(order, gatewayAmount);
+            FintocCheckout checkout = fintocClient.createCheckout(order, total);
             payment.setProviderSessionId(checkout.sessionId());
             payment.setRedirectUrl(checkout.redirectUrl());
             payment.setRawResponse(checkout.rawResponse());
             paymentRepository.save(payment);
             return new PaymentStartResponse(order.getId(), order.getOrderNumber(), PaymentStatus.PENDING,
-                    checkout.redirectUrl(), false);
+                    checkout.redirectUrl());
         } catch (RuntimeException ex) {
             payment.setStatus(PaymentStatus.FAILED);
             payment.setFailureReason(ex.getMessage());
@@ -186,9 +158,6 @@ public class OrderService {
             order.setPaymentStatus(PaymentStatus.FAILED);
             orderRepository.save(order);
             restoreStock(order);
-            if (walletAmount.compareTo(BigDecimal.ZERO) > 0) {
-                walletService.refund(userId, walletAmount, order, payment, "Reverso de pago fallido");
-            }
             throw ex;
         }
     }
@@ -270,7 +239,7 @@ public class OrderService {
                             .order(order)
                             .provider(FINTOC)
                             .status(PaymentStatus.PENDING)
-                            .amount(order.getGatewayAmount())
+                            .amount(order.getTotal())
                             .currency("CLP")
                             .build()));
             if (intentId != null) payment.setProviderPaymentIntentId(intentId);
@@ -285,10 +254,6 @@ public class OrderService {
                 if (order.getPaymentStatus() != PaymentStatus.FAILED
                         && order.getPaymentStatus() != PaymentStatus.CANCELLED) {
                     restoreStock(order);
-                    if (order.getWalletAmount().compareTo(BigDecimal.ZERO) > 0) {
-                        walletService.refund(order.getUser().getId(), order.getWalletAmount(), order, payment,
-                                "Reverso de pago Fintoc");
-                    }
                 }
                 payment.setStatus(type.contains("cancel") ? PaymentStatus.CANCELLED : PaymentStatus.FAILED);
                 payment.setFailureReason(type);

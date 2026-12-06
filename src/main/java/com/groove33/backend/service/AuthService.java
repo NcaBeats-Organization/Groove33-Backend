@@ -15,7 +15,6 @@ import com.groove33.backend.entity.Region;
 import com.groove33.backend.entity.Role;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.entity.UserProfile;
-import com.groove33.backend.entity.Wallet;
 import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.UserMapper;
 import com.groove33.backend.repository.AddressRepository;
@@ -26,7 +25,6 @@ import com.groove33.backend.repository.RefreshTokenRepository;
 import com.groove33.backend.repository.RegionRepository;
 import com.groove33.backend.repository.UserProfileRepository;
 import com.groove33.backend.repository.UserRepository;
-import com.groove33.backend.repository.WalletRepository;
 import com.groove33.backend.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -35,7 +33,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.UUID;
@@ -51,7 +48,6 @@ public class AuthService {
     private final RegionRepository regionRepository;
     private final ComunaRepository comunaRepository;
     private final AddressRepository addressRepository;
-    private final WalletRepository walletRepository;
     private final NewsletterSubscriberRepository newsletterRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
@@ -93,7 +89,6 @@ public class AuthService {
                 .updatedAt(Instant.now())
                 .build());
 
-        createWallet(user, BigDecimal.ZERO);
         upsertDefaultAddress(user, region, comuna, request.address(), request.firstName(), request.phone());
         upsertNewsletter(user, request.newsletterOptIn());
 
@@ -262,7 +257,6 @@ public class AuthService {
                         .emailVerified(true)
                         .profileCompleted(false)
                         .build());
-                createWallet(user, BigDecimal.ZERO);
             }
             oauthIdentityRepository.save(OAuthIdentity.builder()
                     .user(user)
@@ -324,19 +318,10 @@ public class AuthService {
     }
 
     private UserResponse toResponse(User user, UserProfile profile) {
-        Wallet wallet = walletRepository.findById(user.getId()).orElse(null);
         String provider = oauthIdentityRepository
                 .findByUserIdAndProvider(user.getId(), AuthProvider.GOOGLE)
                 .isPresent() ? "GOOGLE" : "LOCAL";
-        return userMapper.toResponse(user, profile, wallet, provider);
-    }
-
-    private void createWallet(User user, BigDecimal initialBalance) {
-        walletRepository.save(Wallet.builder()
-                .user(user)
-                .balance(initialBalance)
-                .updatedAt(Instant.now())
-                .build());
+        return userMapper.toResponse(user, profile, provider);
     }
 
     private void upsertDefaultAddress(User user, Region region, Comuna comuna, String street,

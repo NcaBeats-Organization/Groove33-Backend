@@ -10,7 +10,6 @@ import com.groove33.backend.entity.Region;
 import com.groove33.backend.entity.Role;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.entity.UserProfile;
-import com.groove33.backend.entity.Wallet;
 import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.UserMapper;
 import com.groove33.backend.repository.AddressRepository;
@@ -20,7 +19,6 @@ import com.groove33.backend.repository.RefreshTokenRepository;
 import com.groove33.backend.repository.RegionRepository;
 import com.groove33.backend.repository.UserProfileRepository;
 import com.groove33.backend.repository.UserRepository;
-import com.groove33.backend.repository.WalletRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -28,7 +26,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Locale;
 
@@ -41,7 +38,6 @@ public class AdminUserService {
     private final AddressRepository addressRepository;
     private final RegionRepository regionRepository;
     private final ComunaRepository comunaRepository;
-    private final WalletRepository walletRepository;
     private final NewsletterSubscriberRepository newsletterRepository;
     private final RefreshTokenRepository refreshTokenRepository;
     private final PasswordEncoder passwordEncoder;
@@ -91,13 +87,6 @@ public class AdminUserService {
                 .createdAt(Instant.now())
                 .updatedAt(Instant.now())
                 .build());
-        if (request.role() == Role.CLIENTE) {
-            walletRepository.save(Wallet.builder()
-                    .user(user)
-                    .balance(BigDecimal.ZERO)
-                    .updatedAt(Instant.now())
-                    .build());
-        }
         Address address = addressRepository.save(Address.builder()
                 .user(user)
                 .label("Principal")
@@ -158,10 +147,6 @@ public class AdminUserService {
         address.setRecipient(request.firstName() + " " + request.lastName());
         address.setPhone(request.phone());
         addressRepository.save(address);
-        if (request.role() == Role.CLIENTE && walletRepository.findById(id).isEmpty()) {
-            walletRepository.save(Wallet.builder().user(user).userId(id)
-                    .balance(BigDecimal.ZERO).updatedAt(Instant.now()).build());
-        }
         upsertNewsletter(user, request.newsletterOptIn());
         return userMapper.toAdminResponse(user, profile, address);
     }

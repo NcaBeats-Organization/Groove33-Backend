@@ -6,7 +6,6 @@ public record PaymentStartResponse(
         Long orderId,
         String orderNumber,
         PaymentStatus paymentStatus,
-        String redirectUrl,
-        boolean walletCovered
+        String redirectUrl
 ) {
 }

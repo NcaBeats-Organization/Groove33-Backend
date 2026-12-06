@@ -1,5 +1,7 @@
 package com.groove33.backend;
 
+import com.groove33.backend.payment.FintocCheckout;
+import com.groove33.backend.payment.FintocClient;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,9 +9,12 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -23,8 +28,15 @@ class ApiFlowIntegrationTest {
     @Autowired
     private MockMvc mockMvc;
 
+    @MockitoBean
+    private FintocClient fintocClient;
+
     @Test
     void loginCartCheckoutAndRoleDashboards() throws Exception {
+        when(fintocClient.configured()).thenReturn(true);
+        when(fintocClient.createCheckout(any(), any()))
+                .thenReturn(new FintocCheckout("test-session", "https://fintoc.test/checkout", "{}"));
+
         Cookie[] clientCookies = login("cliente@gmail.com", "Cliente1");
 
         mockMvc.perform(get("/api/v1/auth/me").cookie(clientCookies))
@@ -67,13 +79,12 @@ class ApiFlowIntegrationTest {
                                   "shippingCity": "Santiago",
                                   "shippingRegionId": 1,
                                   "shippingComunaId": 1,
-                                  "notes": "Test",
-                                  "useWallet": false
+                                  "notes": "Test"
                                 }
                                 """))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.paymentStatus").value("SUCCEEDED"))
-                .andExpect(jsonPath("$.redirectUrl").isNotEmpty())
+                .andExpect(jsonPath("$.paymentStatus").value("PENDING"))
+                .andExpect(jsonPath("$.redirectUrl").value("https://fintoc.test/checkout"))
                 .andReturn();
 
         String orderNumber = tools.jackson.databind.json.JsonMapper.builder().build()
@@ -82,11 +93,11 @@ class ApiFlowIntegrationTest {
 
         mockMvc.perform(get("/api/v1/orders/" + orderNumber).cookie(clientCookies))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.paymentStatus").value("SUCCEEDED"));
+                .andExpect(jsonPath("$.paymentStatus").value("PENDING"));
 
         mockMvc.perform(get("/api/v1/cart").cookie(clientCookies))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalItems").value(0));
+                .andExpect(jsonPath("$.totalItems").value(1));
 
         Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
         mockMvc.perform(get("/api/v1/admin/dashboard").cookie(adminCookies))

@@ -1,20 +1,15 @@
 package com.groove33.backend.controller;
 
-import com.groove33.backend.common.CurrentUser;
 import com.groove33.backend.common.PageResponse;
 import com.groove33.backend.dto.request.AdminUserRequest;
-import com.groove33.backend.dto.request.WalletAdjustRequest;
 import com.groove33.backend.dto.response.AdminUserResponse;
-import com.groove33.backend.dto.response.WalletTransactionResponse;
 import com.groove33.backend.service.AdminUserService;
-import com.groove33.backend.service.WalletService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,7 +29,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminUserController {
 
     private final AdminUserService adminUserService;
-    private final WalletService walletService;
 
     @GetMapping
     public ResponseEntity<PageResponse<AdminUserResponse>> list(
@@ -59,13 +53,5 @@ public class AdminUserController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         adminUserService.delete(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @PostMapping("/{id}/wallet")
-    public ResponseEntity<WalletTransactionResponse> adjustWallet(@PathVariable Long id,
-                                                                  @Valid @RequestBody WalletAdjustRequest request,
-                                                                  Authentication authentication) {
-        var admin = walletService.findUser(CurrentUser.id(authentication));
-        return ResponseEntity.ok(walletService.adjust(id, request.amount(), request.description(), admin));
     }
 }

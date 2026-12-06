@@ -21,7 +21,6 @@ public record CheckoutRequest(
         @NotNull(message = "Comuna requerida")
         Long shippingComunaId,
         @Size(max = 500, message = "Máximo 500 caracteres")
-        String notes,
-        boolean useWallet
+        String notes
 ) {
 }

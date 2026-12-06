@@ -25,9 +25,6 @@ import com.groove33.backend.entity.ReservationStatus;
 import com.groove33.backend.entity.Role;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.entity.UserProfile;
-import com.groove33.backend.entity.Wallet;
-import com.groove33.backend.entity.WalletTransaction;
-import com.groove33.backend.entity.WalletTransactionType;
 import com.groove33.backend.entity.WishlistItem;
 import com.groove33.backend.repository.AddressRepository;
 import com.groove33.backend.repository.BlogPostRepository;
@@ -42,8 +39,6 @@ import com.groove33.backend.repository.RegionRepository;
 import com.groove33.backend.repository.ReservationRepository;
 import com.groove33.backend.repository.UserProfileRepository;
 import com.groove33.backend.repository.UserRepository;
-import com.groove33.backend.repository.WalletRepository;
-import com.groove33.backend.repository.WalletTransactionRepository;
 import com.groove33.backend.repository.WishlistItemRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -76,8 +71,6 @@ public class DataInitializer implements ApplicationRunner {
     private final AddressRepository addressRepository;
     private final RegionRepository regionRepository;
     private final ComunaRepository comunaRepository;
-    private final WalletRepository walletRepository;
-    private final WalletTransactionRepository walletTransactionRepository;
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
     private final BlogPostRepository blogRepository;
@@ -111,7 +104,6 @@ public class DataInitializer implements ApplicationRunner {
                 "185432106", "Diego", "Fuentes", region, comuna);
         User client = createUser("cliente@gmail.com", "Cliente1", Role.CLIENTE,
                 "123456785", "Nico", "Pérez", region, comuna);
-        createWallet(client, new BigDecimal("25000"));
         newsletter(client);
         newsletter(admin);
 
@@ -186,23 +178,6 @@ public class DataInitializer implements ApplicationRunner {
                 .isDefault(true)
                 .build());
         return user;
-    }
-
-    private void createWallet(User user, BigDecimal balance) {
-        Wallet wallet = walletRepository.save(Wallet.builder()
-                .user(user)
-                .balance(balance)
-                .updatedAt(Instant.now())
-                .build());
-        if (balance.compareTo(BigDecimal.ZERO) > 0) {
-            walletTransactionRepository.save(WalletTransaction.builder()
-                    .wallet(wallet)
-                    .type(WalletTransactionType.TOPUP)
-                    .amount(balance)
-                    .balanceAfter(balance)
-                    .description("Saldo de bienvenida Groove33")
-                    .build());
-        }
     }
 
     private void newsletter(User user) {
@@ -311,8 +286,6 @@ public class DataInitializer implements ApplicationRunner {
                 .paymentStatus(paymentStatus)
                 .subtotal(subtotal)
                 .shippingCost(BigDecimal.ZERO)
-                .walletAmount(BigDecimal.ZERO)
-                .gatewayAmount(subtotal)
                 .total(subtotal)
                 .shippingRecipient("Nico Pérez")
                 .shippingPhone("+56912345678")
@@ -335,7 +308,7 @@ public class DataInitializer implements ApplicationRunner {
         if (paymentStatus == PaymentStatus.SUCCEEDED) {
             paymentRepository.save(Payment.builder()
                     .order(saved)
-                    .provider("SIMULATED")
+                    .provider("FINTOC")
                     .status(PaymentStatus.SUCCEEDED)
                     .amount(subtotal)
                     .currency("CLP")

@@ -10,7 +10,6 @@ import com.groove33.backend.repository.OrderRepository;
 import com.groove33.backend.repository.ProductRepository;
 import com.groove33.backend.repository.RegionRepository;
 import com.groove33.backend.repository.UserRepository;
-import com.groove33.backend.repository.WalletRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,9 +17,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.annotation.Order;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.math.BigDecimal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -36,8 +35,6 @@ class SeedDataInitializerTest {
     private UserRepository userRepository;
     @Autowired
     private OrderRepository orderRepository;
-    @Autowired
-    private WalletRepository walletRepository;
 
     @Test
     void seedsFrontendData() {
@@ -45,9 +42,9 @@ class SeedDataInitializerTest {
         assertThat(blogRepository.count()).isEqualTo(7);
         assertThat(userRepository.count()).isEqualTo(4);
         assertThat(orderRepository.count()).isEqualTo(3);
-        assertThat(walletRepository.findById(userRepository.findByEmailIgnoreCase("cliente@gmail.com")
-                .orElseThrow().getId()).orElseThrow().getBalance())
-                .isEqualByComparingTo(new BigDecimal("25000.00"));
+        assertThat(orderRepository.findBestSellers(PageRequest.of(0, 1)))
+                .extracting(product -> product.getSku())
+                .containsExactly("G33-004");
     }
 
     @TestConfiguration

@@ -2,6 +2,7 @@ package com.groove33.backend.repository;
 
 import com.groove33.backend.entity.Order;
 import com.groove33.backend.entity.OrderStatus;
+import com.groove33.backend.entity.Product;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -34,6 +35,17 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     @Query("select count(o) from Order o where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED and o.createdAt >= :from")
     long countPaidSince(@Param("from") Instant from);
+
+    @Query("""
+        select i.product from Order o join o.items i
+        where o.paymentStatus = com.groove33.backend.entity.PaymentStatus.SUCCEEDED
+          and o.status not in (com.groove33.backend.entity.OrderStatus.CANCELLED,
+                               com.groove33.backend.entity.OrderStatus.REFUNDED)
+          and i.product.active = true
+        group by i.product
+        order by sum(i.quantity) desc, sum(i.subtotal) desc, i.product.title asc
+        """)
+    List<Product> findBestSellers(Pageable pageable);
 
     @Query("""
         select distinct o from Order o join o.items i

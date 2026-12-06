@@ -21,7 +21,7 @@
     "coverTextColor": "#111111",
     "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-001.webp",
     "used": false,
-    "featured": true,
+    "featured": false,
     "sellerKey": "vendor1",
     "tracks": [
       {
@@ -255,7 +255,7 @@
     "coverTextColor": "#EFEAE0",
     "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/G33-004.webp",
     "used": false,
-    "featured": false,
+    "featured": true,
     "sellerKey": "vendor2",
     "tracks": [
       {

@@ -14,8 +14,6 @@ public record OrderResponse(
         PaymentStatus paymentStatus,
         BigDecimal subtotal,
         BigDecimal shippingCost,
-        BigDecimal walletAmount,
-        BigDecimal gatewayAmount,
         BigDecimal total,
         String shippingRecipient,
         String shippingPhone,
