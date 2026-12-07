@@ -50,10 +50,6 @@ public class BlogPost extends AuditableEntity {
     @Column(name = "published_at")
     private Instant publishedAt;
 
-    @Column(name = "read_time", nullable = false)
-    @Builder.Default
-    private int readTime = 5;
-
     @Column(name = "cover_color", nullable = false, length = 7)
     @Builder.Default
     private String coverColor = "#111111";

@@ -12,6 +12,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.transaction.annotation.Transactional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -264,6 +265,64 @@ class ApiFlowIntegrationTest {
                                 }
                                 """))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @Transactional
+    void adminCanCreateBlogWithoutSlugOrReadTime() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+        String payload = """
+                {
+                  "title": "Prueba Slug Automático",
+                  "excerpt": "Extracto de prueba.",
+                  "status": "DRAFT",
+                  "authorName": "Admin",
+                  "coverColor": "#111111",
+                  "coverTextColor": "#EFEAE0",
+                  "paragraphs": ["Párrafo de prueba."]
+                }
+                """;
+
+        mockMvc.perform(post("/api/v1/admin/blogs")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.slug").value("prueba-slug-automatico"))
+                .andExpect(jsonPath("$.readTime").doesNotExist());
+
+        mockMvc.perform(post("/api/v1/admin/blogs")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.slug").value("prueba-slug-automatico-2"));
+    }
+
+    @Test
+    @Transactional
+    void adminCanCreateUserWithoutAddress() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+
+        mockMvc.perform(post("/api/v1/admin/users")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "email": "sin-direccion@duoc.cl",
+                                  "password": "Clave123",
+                                  "role": "CLIENTE",
+                                  "run": "200000005",
+                                  "firstName": "Sin",
+                                  "lastName": "Dirección",
+                                  "active": true,
+                                  "newsletterOptIn": false,
+                                  "priceAlertsOptIn": false
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("sin-direccion@duoc.cl"))
+                .andExpect(jsonPath("$.profileCompleted").value(true));
     }
 
     @Test

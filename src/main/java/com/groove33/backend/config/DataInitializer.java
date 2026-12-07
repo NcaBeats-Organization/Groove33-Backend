@@ -286,7 +286,6 @@ public class DataInitializer implements ApplicationRunner {
                     .excerpt(seed.excerpt())
                     .status(BlogStatus.PUBLISHED)
                     .authorName(seed.authorName())
-                    .readTime(seed.readTime())
                     .coverColor(seed.coverColor())
                     .coverTextColor(seed.coverTextColor())
                     .imageUrl(seed.imageUrl())
@@ -419,7 +418,7 @@ public class DataInitializer implements ApplicationRunner {
 
     public record BlogSeed(
             String slug, String title, String excerpt, String status,
-            String authorName, int readTime, String coverColor, String coverTextColor,
+            String authorName, String coverColor, String coverTextColor,
             String imageUrl, String quote, List<String> paragraphs, int daysAgo
     ) {
     }

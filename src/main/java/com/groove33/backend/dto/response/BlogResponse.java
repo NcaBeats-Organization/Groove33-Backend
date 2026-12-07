@@ -13,7 +13,6 @@ public record BlogResponse(
         BlogStatus status,
         String author,
         Instant publishedAt,
-        int readTime,
         String coverColor,
         String coverTextColor,
         String imageUrl,

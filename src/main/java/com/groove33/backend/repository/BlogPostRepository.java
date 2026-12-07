@@ -14,7 +14,7 @@ import java.util.Optional;
 public interface BlogPostRepository extends JpaRepository<BlogPost, Long> {
     Optional<BlogPost> findBySlugAndStatusAndDeletedAtIsNull(String slug, BlogStatus status);
     Optional<BlogPost> findByIdAndDeletedAtIsNull(Long id);
-    boolean existsBySlugAndDeletedAtIsNull(String slug);
+    boolean existsBySlug(String slug);
 
     @Query("""
         select b from BlogPost b

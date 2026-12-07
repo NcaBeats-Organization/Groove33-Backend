@@ -60,18 +60,14 @@ public class BlogService {
 
     @Transactional
     public BlogResponse create(BlogRequest request, Long userId) {
-        if (blogRepository.existsBySlugAndDeletedAtIsNull(request.slug())) {
-            throw ApiException.conflict("slug_exists", "Ese slug ya existe.");
-        }
         BlogStatus status = request.status() == null ? BlogStatus.DRAFT : request.status();
         User author = userRepository.findById(userId).orElse(null);
         BlogPost post = BlogPost.builder()
-                .slug(request.slug().trim())
+                .slug(uniqueSlug(request.title()))
                 .title(request.title().trim())
                 .excerpt(request.excerpt().trim())
                 .status(status)
                 .authorName(request.authorName().trim())
-                .readTime(request.readTime())
                 .coverColor(request.coverColor() == null ? "#111111" : request.coverColor())
                 .coverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor())
                 .imageUrl(cleanUrl(request.imageUrl()))
@@ -86,11 +82,9 @@ public class BlogService {
     @Transactional
     public BlogResponse update(Long id, BlogRequest request) {
         BlogPost post = find(id);
-        post.setSlug(request.slug().trim());
         post.setTitle(request.title().trim());
         post.setExcerpt(request.excerpt().trim());
         post.setAuthorName(request.authorName().trim());
-        post.setReadTime(request.readTime());
         post.setCoverColor(request.coverColor() == null ? "#111111" : request.coverColor());
         post.setCoverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor());
         post.setImageUrl(cleanUrl(request.imageUrl()));
@@ -141,6 +135,16 @@ public class BlogService {
 
     private String blank(String value) {
         return value == null || value.isBlank() ? null : value.trim();
+    }
+
+    private String uniqueSlug(String title) {
+        String base = com.groove33.backend.common.Slugifier.slugify(title);
+        String candidate = base;
+        int suffix = 2;
+        while (blogRepository.existsBySlug(candidate)) {
+            candidate = base + "-" + suffix++;
+        }
+        return candidate;
     }
 
     private String cleanUrl(String value) {

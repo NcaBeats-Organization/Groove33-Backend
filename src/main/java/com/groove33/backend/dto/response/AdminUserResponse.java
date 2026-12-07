@@ -20,6 +20,8 @@ public record AdminUserResponse(
         Long comunaId,
         String comunaName,
         boolean profileCompleted,
+        boolean newsletterOptIn,
+        boolean priceAlertsOptIn,
         Instant createdAt
 ) {
 }

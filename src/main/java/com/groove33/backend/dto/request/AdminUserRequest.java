@@ -32,9 +32,8 @@ public record AdminUserRequest(
         String lastName,
         @Size(max = 30, message = "Máximo 30 caracteres") String phone,
         @Past(message = "Fecha inválida") LocalDate birthDate,
-        @NotNull(message = "Región requerida") Long regionId,
-        @NotNull(message = "Comuna requerida") Long comunaId,
-        @NotBlank(message = "Dirección requerida")
+        Long regionId,
+        Long comunaId,
         @Size(max = 300, message = "Máximo 300 caracteres")
         String address,
         boolean active,

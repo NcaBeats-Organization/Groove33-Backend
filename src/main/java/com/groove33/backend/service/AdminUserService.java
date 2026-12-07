@@ -65,8 +65,10 @@ public class AdminUserService {
         if (profileRepository.findByRun(run).isPresent()) {
             throw ApiException.conflict("run_exists", "Ese RUN ya está registrado.");
         }
-        Region region = region(request.regionId());
-        Comuna comuna = comuna(request.comunaId(), region.getId());
+        Region region = request.regionId() == null ? null : region(request.regionId());
+        Comuna comuna = region == null || request.comunaId() == null
+                ? null
+                : comuna(request.comunaId(), region.getId());
         User user = userRepository.save(User.builder()
                 .email(email)
                 .passwordHash(passwordEncoder.encode(request.password()))
@@ -87,15 +89,18 @@ public class AdminUserService {
                 .createdAt(Instant.now())
                 .updatedAt(Instant.now())
                 .build());
-        Address address = addressRepository.save(Address.builder()
-                .user(user)
-                .label("Principal")
-                .recipient(request.firstName() + " " + request.lastName())
-                .phone(request.phone())
-                .street(request.address().trim())
-                .comuna(comuna)
-                .isDefault(true)
-                .build());
+        Address address = null;
+        if (comuna != null && request.address() != null && !request.address().isBlank()) {
+            address = addressRepository.save(Address.builder()
+                    .user(user)
+                    .label("Principal")
+                    .recipient(request.firstName() + " " + request.lastName())
+                    .phone(request.phone())
+                    .street(request.address().trim())
+                    .comuna(comuna)
+                    .isDefault(true)
+                    .build());
+        }
         upsertNewsletter(user, request.newsletterOptIn());
         return userMapper.toAdminResponse(user, profile, address);
     }
@@ -112,8 +117,6 @@ public class AdminUserService {
         profileRepository.findByRun(run).ifPresent(existing -> {
             if (!existing.getUserId().equals(id)) throw ApiException.conflict("run_exists", "Ese RUN ya está registrado.");
         });
-        Region region = region(request.regionId());
-        Comuna comuna = comuna(request.comunaId(), region.getId());
         boolean roleChanged = user.getRole() != request.role();
         boolean activeChanged = user.isActive() != request.active();
         user.setEmail(email);
@@ -134,19 +137,27 @@ public class AdminUserService {
         profile.setRun(run);
         profile.setFirstName(request.firstName().trim());
         profile.setLastName(request.lastName().trim());
-        profile.setPhone(request.phone());
-        profile.setBirthDate(request.birthDate());
+        if (request.phone() != null) profile.setPhone(request.phone());
+        if (request.birthDate() != null) profile.setBirthDate(request.birthDate());
         profile.setNewsletterOptIn(request.newsletterOptIn());
         profile.setPriceAlertsOptIn(request.priceAlertsOptIn());
         profile.setUpdatedAt(Instant.now());
         profileRepository.save(profile);
-        Address address = addressRepository.findByUserIdAndIsDefaultTrue(id).orElseGet(() -> Address.builder()
-                .user(user).label("Principal").isDefault(true).build());
-        address.setComuna(comuna);
-        address.setStreet(request.address().trim());
-        address.setRecipient(request.firstName() + " " + request.lastName());
-        address.setPhone(request.phone());
-        addressRepository.save(address);
+
+        Address address = addressRepository.findByUserIdAndIsDefaultTrue(id).orElse(null);
+        if (request.regionId() != null && request.comunaId() != null
+                && request.address() != null && !request.address().isBlank()) {
+            Region region = region(request.regionId());
+            Comuna comuna = comuna(request.comunaId(), region.getId());
+            if (address == null) {
+                address = Address.builder().user(user).label("Principal").isDefault(true).build();
+            }
+            address.setComuna(comuna);
+            address.setStreet(request.address().trim());
+            address.setRecipient(request.firstName() + " " + request.lastName());
+            address.setPhone(request.phone());
+            addressRepository.save(address);
+        }
         upsertNewsletter(user, request.newsletterOptIn());
         return userMapper.toAdminResponse(user, profile, address);
     }
