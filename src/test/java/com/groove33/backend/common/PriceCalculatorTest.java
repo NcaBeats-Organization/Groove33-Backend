@@ -5,8 +5,6 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PriceCalculatorTest {
 
@@ -41,12 +39,5 @@ class PriceCalculatorTest {
                 PriceCalculator.discountPercent(
                         new BigDecimal("32990.00"),
                         null));
-    }
-
-    @Test
-    void validatesNineNinetyEndings() {
-        assertTrue(PriceCalculator.endsIn990(new BigDecimal("27990.00")));
-        assertTrue(PriceCalculator.endsIn990(new BigDecimal("32990.00")));
-        assertFalse(PriceCalculator.endsIn990(new BigDecimal("28000.00")));
     }
 }

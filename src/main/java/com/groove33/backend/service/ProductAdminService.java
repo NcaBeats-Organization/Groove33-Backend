@@ -1,7 +1,6 @@
 package com.groove33.backend.service;
 
 import com.groove33.backend.common.PageResponse;
-import com.groove33.backend.common.PriceCalculator;
 import com.groove33.backend.dto.request.ProductRequest;
 import com.groove33.backend.dto.request.StockUpdateRequest;
 import com.groove33.backend.dto.response.ProductResponse;
@@ -163,9 +162,6 @@ public class ProductAdminService {
         if (price == null || price.signum() <= 0) {
             throw ApiException.badRequest("invalid_price", "El precio debe ser mayor a cero.");
         }
-        if (!PriceCalculator.endsIn990(price)) {
-            throw ApiException.badRequest("invalid_price", "El precio debe terminar en 990.");
-        }
         return price.setScale(2, RoundingMode.HALF_UP);
     }
 
@@ -173,9 +169,6 @@ public class ProductAdminService {
         if (salePrice == null || salePrice.signum() <= 0) return null;
         if (salePrice.compareTo(price) >= 0) {
             throw ApiException.badRequest("invalid_sale_price", "El precio de oferta debe ser menor al precio normal.");
-        }
-        if (!PriceCalculator.endsIn990(salePrice)) {
-            throw ApiException.badRequest("invalid_sale_price", "El precio de oferta debe terminar en 990.");
         }
         return salePrice.setScale(2, RoundingMode.HALF_UP);
     }
