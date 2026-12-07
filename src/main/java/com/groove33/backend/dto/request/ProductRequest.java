@@ -51,6 +51,7 @@ public record ProductRequest(
         String coverColor,
         @Pattern(regexp = "^#[0-9A-Fa-f]{6}$", message = "Color inválido")
         String coverTextColor,
+        @NotBlank(message = "Imagen requerida")
         @Size(max = 500, message = "Máximo 500 caracteres")
         String imageUrl,
         boolean used,

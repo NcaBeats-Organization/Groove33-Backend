@@ -226,6 +226,7 @@ class ApiFlowIntegrationTest {
                                   "categoryId": 1,
                                   "condition": "M",
                                   "format": "LP 12\\"",
+                                  "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/test-auto.webp",
                                   "used": false,
                                   "featured": false,
                                   "sellerId": 2,
@@ -236,6 +237,49 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.sku").value("G33-089"))
                 .andExpect(jsonPath("$.slug").value("producto-auto-test"))
                 .andExpect(jsonPath("$.sellerName").value("Surco Records"));
+    }
+
+    @Test
+    void productAndBlogRequireImage() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+
+        mockMvc.perform(post("/api/v1/admin/products")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "title": "Producto sin imagen",
+                                  "artist": "Test",
+                                  "price": 10000,
+                                  "stock": 1,
+                                  "criticalStock": 0,
+                                  "categoryId": 1,
+                                  "condition": "M",
+                                  "format": "LP 12\\"",
+                                  "used": false,
+                                  "featured": false,
+                                  "sellerId": 2,
+                                  "tracks": []
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.imageUrl").value("Imagen requerida"));
+
+        mockMvc.perform(post("/api/v1/admin/blogs")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "title": "Blog sin imagen",
+                                  "status": "DRAFT",
+                                  "authorName": "Admin",
+                                  "coverColor": "#111111",
+                                  "coverTextColor": "#EFEAE0",
+                                  "paragraphs": ["Párrafo de prueba."]
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.imageUrl").value("Imagen requerida"));
     }
 
     @Test
@@ -257,6 +301,7 @@ class ApiFlowIntegrationTest {
                                   "categoryId": 1,
                                   "condition": "M",
                                   "format": "LP 12\\"",
+                                  "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/test-no-seller.webp",
                                   "used": false,
                                   "featured": false,
                                   "tracks": []
@@ -288,6 +333,7 @@ class ApiFlowIntegrationTest {
                                   "country": "Estados Unidos",
                                   "coverColor": "#2B3FBF",
                                   "coverTextColor": "#EFEAE0",
+                                  "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/kind-of-blue.webp",
                                   "used": false,
                                   "featured": true,
                                   "sellerId": 2,
@@ -308,6 +354,7 @@ class ApiFlowIntegrationTest {
                   "authorName": "Admin",
                   "coverColor": "#111111",
                   "coverTextColor": "#EFEAE0",
+                  "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/blogs/covers/test.webp",
                   "paragraphs": ["Párrafo de prueba."]
                 }
                 """;
