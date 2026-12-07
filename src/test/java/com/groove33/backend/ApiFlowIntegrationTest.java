@@ -65,6 +65,7 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.estimatedDeliveryAt").isNotEmpty())
                 .andExpect(jsonPath("$.statusHistory.length()").value(4))
                 .andExpect(jsonPath("$.items[0].productId").isNumber())
+                .andExpect(jsonPath("$.items[0].sellerName").value("Surco Records"))
                 .andExpect(jsonPath("$.items[0].imageUrl").isNotEmpty());
 
         mockMvc.perform(get("/api/v1/shipping/quote?subtotal=50000"))
@@ -102,7 +103,7 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.salePrice").value(27990.00))
                 .andExpect(jsonPath("$.finalPrice").value(27990.00))
                 .andExpect(jsonPath("$.discountPercent").value(15))
-                .andExpect(jsonPath("$.sellerName").value("Empresa X"))
+                .andExpect(jsonPath("$.sellerName").value("Surco Records"))
                 .andExpect(jsonPath("$.active").value(true));
 
         mockMvc.perform(get("/api/v1/products/discovery-daft-punk"))
@@ -117,7 +118,7 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.totalItems").value(1))
                 .andExpect(jsonPath("$.items[0].finalPrice").value(27990.00))
                 .andExpect(jsonPath("$.items[0].subtotal").value(27990.00))
-                .andExpect(jsonPath("$.items[0].sellerName").value("Empresa X"))
+                .andExpect(jsonPath("$.items[0].sellerName").value("Surco Records"))
                 .andExpect(jsonPath("$.items[0].imageUrl").isNotEmpty());
 
         MvcResult checkout = mockMvc.perform(post("/api/v1/orders")
@@ -148,7 +149,7 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.paymentStatus").value("PENDING"))
                 .andExpect(jsonPath("$.shippingRegion").value("Metropolitana de Santiago"))
                 .andExpect(jsonPath("$.shippingComuna").value("Santiago"))
-                .andExpect(jsonPath("$.items[0].sellerName").value("Empresa X"))
+                .andExpect(jsonPath("$.items[0].sellerName").value("Surco Records"))
                 .andExpect(jsonPath("$.statusHistory.length()").value(1));
 
         mockMvc.perform(get("/api/v1/cart").cookie(clientCookies))
@@ -170,7 +171,7 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.content.length()").value(20))
                 .andExpect(jsonPath("$.totalElements").value(31))
                 .andExpect(jsonPath("$.content[0].sellerId").value(2))
-                .andExpect(jsonPath("$.content[0].sellerName").value("Empresa X"))
+                .andExpect(jsonPath("$.content[0].sellerName").value("Surco Records"))
                 .andReturn();
 
         Cookie[] vendor2Cookies = login("vendedor2@duoc.cl", "Vende456");
@@ -185,7 +186,7 @@ class ApiFlowIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content.length()").value(20))
                 .andExpect(jsonPath("$.totalElements").value(31))
-                .andExpect(jsonPath("$.content[0].sellerName").value("Empresa Z"));
+                .andExpect(jsonPath("$.content[0].sellerName").value("Frecuencia Austral"));
 
         long ownProductId = json(vendorProducts).path("content").path(0).path("id").asLong();
         long foreignProductId = json(vendor2Products).path("content").path(0).path("id").asLong();

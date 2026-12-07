@@ -95,11 +95,11 @@ public class DataInitializer implements ApplicationRunner {
         User admin = createUser("admin@duoc.cl", "Admin123", Role.ADMIN,
                 "190110222", "Administrador", "Groove33", comuna, null);
         User vendor1 = createUser("vendedor1@duoc.cl", "Vende123", Role.VENDEDOR,
-                "186543211", "Valentina", "Pérez", comuna, "Empresa X");
+                "186543211", "Surco", "Records", comuna, "Surco Records");
         User vendor2 = createUser("vendedor2@duoc.cl", "Vende456", Role.VENDEDOR,
-                "185432106", "Diego", "Fuentes", comuna, "Empresa Y");
+                "185432106", "Cordillera", "Discos", comuna, "Cordillera Discos");
         User vendor3 = createUser("vendedor3@duoc.cl", "Vende789", Role.VENDEDOR,
-                "187654321", "Empresa", "Z", comuna, "Empresa Z");
+                "187654321", "Frecuencia", "Austral", comuna, "Frecuencia Austral");
         User client = createUser("cliente@gmail.com", "Cliente1", Role.CLIENTE,
                 "123456785", "Nico", "Pérez", comuna, null);
         newsletter(client);
@@ -161,7 +161,7 @@ public class DataInitializer implements ApplicationRunner {
                 .emailVerified(true)
                 .profileCompleted(true)
                 .build());
-        profileRepository.save(UserProfile.builder()
+        UserProfile profile = profileRepository.save(UserProfile.builder()
                 .user(user)
                 .run(run)
                 .firstName(firstName)
@@ -173,6 +173,7 @@ public class DataInitializer implements ApplicationRunner {
                 .createdAt(Instant.now())
                 .updatedAt(Instant.now())
                 .build());
+        user.setProfile(profile);
         addressRepository.save(Address.builder()
                 .user(user)
                 .label("Principal")
@@ -338,6 +339,8 @@ public class DataInitializer implements ApplicationRunner {
                 .title(product.getTitle())
                 .artist(product.getArtist())
                 .condition(product.getCondition())
+                .sellerId(product.getSeller() == null ? null : product.getSeller().getId())
+                .sellerName(com.groove33.backend.common.SellerName.of(product.getSeller()))
                 .unitPrice(unit)
                 .quantity(1)
                 .subtotal(subtotal)
