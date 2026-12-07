@@ -44,6 +44,9 @@ public class UserProfile {
     @Column(name = "last_name", length = 100)
     private String lastName;
 
+    @Column(name = "company_name", length = 120)
+    private String companyName;
+
     @Column(length = 30)
     private String phone;
 

@@ -93,17 +93,23 @@ public class DataInitializer implements ApplicationRunner {
                 .findFirst().orElseThrow();
 
         User admin = createUser("admin@duoc.cl", "Admin123", Role.ADMIN,
-                "190110222", "Administrador", "Groove33", comuna);
+                "190110222", "Administrador", "Groove33", comuna, null);
         User vendor1 = createUser("vendedor1@duoc.cl", "Vende123", Role.VENDEDOR,
-                "186543211", "Valentina", "Pérez", comuna);
+                "186543211", "Valentina", "Pérez", comuna, "Empresa X");
         User vendor2 = createUser("vendedor2@duoc.cl", "Vende456", Role.VENDEDOR,
-                "185432106", "Diego", "Fuentes", comuna);
+                "185432106", "Diego", "Fuentes", comuna, "Empresa Y");
+        User vendor3 = createUser("vendedor3@duoc.cl", "Vende789", Role.VENDEDOR,
+                "187654321", "Empresa", "Z", comuna, "Empresa Z");
         User client = createUser("cliente@gmail.com", "Cliente1", Role.CLIENTE,
-                "123456785", "Nico", "Pérez", comuna);
+                "123456785", "Nico", "Pérez", comuna, null);
         newsletter(client);
         newsletter(admin);
 
-        Map<String, User> sellers = Map.of("vendor1", vendor1, "vendor2", vendor2);
+        Map<String, User> sellers = Map.of(
+                "vendor1", vendor1,
+                "vendor2", vendor2,
+                "vendor3", vendor3
+        );
         Map<String, Product> products = seedProducts(sellers);
         seedBlogs(admin);
         seedOrders(client, products);
@@ -147,7 +153,7 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     private User createUser(String email, String password, Role role, String run, String firstName,
-                            String lastName, Comuna comuna) {
+                            String lastName, Comuna comuna, String companyName) {
         User user = userRepository.save(User.builder()
                 .email(email)
                 .passwordHash(passwordEncoder.encode(password))
@@ -160,6 +166,7 @@ public class DataInitializer implements ApplicationRunner {
                 .run(run)
                 .firstName(firstName)
                 .lastName(lastName)
+                .companyName(companyName)
                 .phone("+56912345678")
                 .newsletterOptIn(true)
                 .priceAlertsOptIn(false)
@@ -205,6 +212,7 @@ public class DataInitializer implements ApplicationRunner {
         Map<String, User> sellers = new HashMap<>();
         userRepository.findByEmailIgnoreCase("vendedor1@duoc.cl").ifPresent(u -> sellers.put("vendor1", u));
         userRepository.findByEmailIgnoreCase("vendedor2@duoc.cl").ifPresent(u -> sellers.put("vendor2", u));
+        userRepository.findByEmailIgnoreCase("vendedor3@duoc.cl").ifPresent(u -> sellers.put("vendor3", u));
         if (sellers.isEmpty()) return;
 
         java.util.Set<String> existingSkus = new java.util.HashSet<>();

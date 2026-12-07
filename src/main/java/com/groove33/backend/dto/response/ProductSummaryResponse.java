@@ -29,6 +29,7 @@ public record ProductSummaryResponse(
         boolean featured,
         int stock,
         int criticalStock,
-        Long sellerId
+        Long sellerId,
+        String sellerName
 ) {
 }

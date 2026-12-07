@@ -42,7 +42,11 @@ class SeedDataInitializerTest {
     void seedsFrontendData() {
         assertThat(productRepository.count()).isEqualTo(88);
         assertThat(blogRepository.count()).isEqualTo(7);
-        assertThat(userRepository.count()).isEqualTo(4);
+        assertThat(userRepository.count()).isEqualTo(5);
+        assertThat(userRepository.findByEmailIgnoreCase("vendedor3@duoc.cl")).isPresent();
+        assertThat(productRepository.countBySellerEmailIgnoreCase("vendedor1@duoc.cl")).isEqualTo(31);
+        assertThat(productRepository.countBySellerEmailIgnoreCase("vendedor2@duoc.cl")).isEqualTo(26);
+        assertThat(productRepository.countBySellerEmailIgnoreCase("vendedor3@duoc.cl")).isEqualTo(31);
         assertThat(orderRepository.count()).isEqualTo(3);
         assertThat(orderRepository.findBestSellers(PageRequest.of(0, 1)))
                 .extracting(product -> product.getSku())

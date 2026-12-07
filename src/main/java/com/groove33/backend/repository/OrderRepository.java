@@ -24,7 +24,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     @Query("""
         select distinct o from Order o join o.items i
-        where i.product.seller.id = :sellerId
+        where i.sellerId = :sellerId
         order by o.createdAt desc
         """)
     Page<Order> findVendorOrders(@Param("sellerId") Long sellerId, Pageable pageable);
@@ -76,7 +76,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     @Query("""
         select distinct o from Order o join o.items i
-        where i.product.seller.id = :sellerId
+        where i.sellerId = :sellerId
           and o.status in (com.groove33.backend.entity.OrderStatus.PAID,
                            com.groove33.backend.entity.OrderStatus.PREPARING,
                            com.groove33.backend.entity.OrderStatus.SHIPPED,

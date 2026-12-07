@@ -13,6 +13,7 @@ public interface CartMapper {
     @Mapping(target = "title", source = "product.title")
     @Mapping(target = "artist", source = "product.artist")
     @Mapping(target = "condition", source = "product.condition")
+    @Mapping(target = "sellerName", expression = "java(com.groove33.backend.common.SellerName.of(item.getProduct().getSeller()))")
     @Mapping(target = "coverColor", source = "product.coverColor")
     @Mapping(target = "coverTextColor", source = "product.coverTextColor")
     @Mapping(target = "imageUrl", source = "product.imageUrl")

@@ -9,6 +9,7 @@ public record OrderItemResponse(
         String title,
         String artist,
         String condition,
+        String sellerName,
         String imageUrl,
         BigDecimal unitPrice,
         int quantity,

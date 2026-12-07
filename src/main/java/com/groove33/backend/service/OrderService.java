@@ -120,12 +120,15 @@ public class OrderService {
             Product product = item.getProduct();
             product.setStock(product.getStock() - item.getQuantity());
             productRepository.save(product);
+            var seller = product.getSeller();
             order.addItem(OrderItem.builder()
                     .product(product)
                     .sku(product.getSku())
                     .title(product.getTitle())
                     .artist(product.getArtist())
                     .condition(product.getCondition())
+                    .sellerId(seller == null ? null : seller.getId())
+                    .sellerName(com.groove33.backend.common.SellerName.of(seller))
                     .unitPrice(finalPrice(product))
                     .quantity(item.getQuantity())
                     .subtotal(finalPrice(product).multiply(BigDecimal.valueOf(item.getQuantity())))

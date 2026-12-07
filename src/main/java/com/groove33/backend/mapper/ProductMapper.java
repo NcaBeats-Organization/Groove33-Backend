@@ -18,6 +18,7 @@ public interface ProductMapper {
     @Mapping(target = "categoryName", source = "category.name")
     @Mapping(target = "categorySlug", source = "category.slug")
     @Mapping(target = "sellerId", source = "seller.id")
+    @Mapping(target = "sellerName", expression = "java(com.groove33.backend.common.SellerName.of(product.getSeller()))")
     @Mapping(target = "finalPrice", expression = "java(com.groove33.backend.common.PriceCalculator.finalPrice(product.getPrice(), product.getSalePrice()))")
     @Mapping(target = "discountPercent", expression = "java(com.groove33.backend.common.PriceCalculator.discountPercent(product.getPrice(), product.getSalePrice()))")
     ProductSummaryResponse toSummary(Product product);
@@ -26,6 +27,7 @@ public interface ProductMapper {
     @Mapping(target = "categoryName", source = "category.name")
     @Mapping(target = "categorySlug", source = "category.slug")
     @Mapping(target = "sellerId", source = "seller.id")
+    @Mapping(target = "sellerName", expression = "java(com.groove33.backend.common.SellerName.of(product.getSeller()))")
     @Mapping(target = "finalPrice", expression = "java(com.groove33.backend.common.PriceCalculator.finalPrice(product.getPrice(), product.getSalePrice()))")
     @Mapping(target = "discountPercent", expression = "java(com.groove33.backend.common.PriceCalculator.discountPercent(product.getPrice(), product.getSalePrice()))")
     @Mapping(target = "tracks", source = "tracks")

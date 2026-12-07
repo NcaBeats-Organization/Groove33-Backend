@@ -20,6 +20,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     Optional<Product> findByIdAndDeletedAtIsNull(Long id);
     List<Product> findTop8ByDeletedAtIsNullAndFeaturedTrueOrderByCreatedAtDesc();
     List<Product> findBySellerIdAndDeletedAtIsNullOrderByCreatedAtDesc(Long sellerId);
+    long countBySellerEmailIgnoreCase(String email);
     long countByDeletedAtIsNullAndStockLessThanEqual(int stock);
 
     @Query("""

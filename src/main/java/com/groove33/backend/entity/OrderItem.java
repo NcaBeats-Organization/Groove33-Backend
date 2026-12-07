@@ -46,6 +46,12 @@ public class OrderItem extends AuditableEntity {
     @Column(nullable = false, length = 5)
     private String condition;
 
+    @Column(name = "seller_id")
+    private Long sellerId;
+
+    @Column(name = "seller_name", length = 120)
+    private String sellerName;
+
     @Column(name = "unit_price", nullable = false, precision = 12, scale = 2)
     private BigDecimal unitPrice;
 

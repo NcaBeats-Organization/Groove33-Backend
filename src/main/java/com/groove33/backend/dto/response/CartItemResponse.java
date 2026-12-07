@@ -9,6 +9,7 @@ public record CartItemResponse(
         String title,
         String artist,
         String condition,
+        String sellerName,
         String coverColor,
         String coverTextColor,
         String imageUrl,

@@ -108,16 +108,18 @@ PAID → PREPARING → SHIPPED → IN_TRANSIT → DELIVERED
 
 Con `APP_SEED_ENABLED=true` (solo demo/dev):
 
-| Rol | Email | Contraseña |
-|---|---|---|
-| ADMIN | admin@duoc.cl | Admin123 |
-| VENDEDOR | vendedor1@duoc.cl | Vende123 |
-| VENDEDOR | vendedor2@duoc.cl | Vende456 |
-| CLIENTE | cliente@gmail.com | Cliente1 |
+| Rol | Email | Contraseña | Empresa |
+|---|---|---|---|
+| ADMIN | admin@duoc.cl | Admin123 | — |
+| VENDEDOR | vendedor1@duoc.cl | Vende123 | Empresa X |
+| VENDEDOR | vendedor2@duoc.cl | Vende456 | Empresa Y |
+| VENDEDOR | vendedor3@duoc.cl | Vende789 | Empresa Z |
+| CLIENTE | cliente@gmail.com | Cliente1 | — |
 
-El seed carga 88 discos, 12 categorías, 7 blogs, pedidos con historial de
-seguimiento y regiones/comunas. Las portadas nuevas se sirven desde el CDN de
-Deezer; las antiguas permanecen en R2.
+El seed carga 88 discos distribuidos entre tres empresas vendedoras
+(Empresa X, Empresa Y y Empresa Z), 12 categorías, 7 blogs, pedidos con
+historial de seguimiento y regiones/comunas. Las portadas nuevas se sirven
+desde el CDN de Deezer; las antiguas permanecen en R2.
 
 ## Roles y permisos
 

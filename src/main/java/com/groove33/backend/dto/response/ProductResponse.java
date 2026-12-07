@@ -33,6 +33,7 @@ public record ProductResponse(
         int stock,
         int criticalStock,
         Long sellerId,
+        String sellerName,
         List<TrackResponse> tracks
 ) {
 }
