@@ -116,14 +116,14 @@ Con `APP_SEED_ENABLED=true` (solo demo/dev):
 | CLIENTE | cliente@gmail.com | Cliente1 |
 
 El seed carga 88 discos, 12 categorías, 7 blogs, pedidos con historial de
-seguimiento, wishlist y regiones/comunas. Las portadas nuevas se sirven desde
-el CDN de Deezer; las antiguas permanecen en R2.
+seguimiento y regiones/comunas. Las portadas nuevas se sirven desde el CDN de
+Deezer; las antiguas permanecen en R2.
 
 ## Roles y permisos
 
 - Público: catálogo, categorías, blogs publicados, regiones/comunas, contacto,
   newsletter, login/registro, refresh y webhook Fintoc.
-- `CLIENTE`: perfil, carrito, pedidos propios, wishlist y direcciones.
+- `CLIENTE`: perfil, carrito, pedidos propios y direcciones.
 - `VENDEDOR`: CRUD de sus propios productos/stock, pedidos con sus discos.
 - `ADMIN`: usuarios, roles, catálogo completo, pedidos, blogs y dashboard.
 
@@ -140,7 +140,6 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 - `GET/POST/PUT/DELETE /api/v1/cart`
 - `POST /api/v1/orders`, `GET /api/v1/orders`, `/orders/{orderNumber}`
 - `GET/POST/PUT/DELETE /api/v1/addresses`
-- `GET/POST/DELETE /api/v1/wishlist`
 - `POST /api/v1/contact`, `/newsletter`
 - `GET /api/v1/admin/dashboard`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/blogs`
 - `GET /api/v1/vendor/dashboard`, `/vendor/products`, `/vendor/orders`

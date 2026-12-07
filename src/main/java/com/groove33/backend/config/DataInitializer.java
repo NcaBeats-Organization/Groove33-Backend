@@ -23,7 +23,6 @@ import com.groove33.backend.entity.Region;
 import com.groove33.backend.entity.Role;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.entity.UserProfile;
-import com.groove33.backend.entity.WishlistItem;
 import com.groove33.backend.repository.AddressRepository;
 import com.groove33.backend.repository.BlogPostRepository;
 import com.groove33.backend.repository.CategoryRepository;
@@ -36,7 +35,6 @@ import com.groove33.backend.repository.ProductRepository;
 import com.groove33.backend.repository.RegionRepository;
 import com.groove33.backend.repository.UserProfileRepository;
 import com.groove33.backend.repository.UserRepository;
-import com.groove33.backend.repository.WishlistItemRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
@@ -73,7 +71,6 @@ public class DataInitializer implements ApplicationRunner {
     private final BlogPostRepository blogRepository;
     private final OrderRepository orderRepository;
     private final PaymentRepository paymentRepository;
-    private final WishlistItemRepository wishlistRepository;
     private final NewsletterSubscriberRepository newsletterRepository;
     private final ContactMessageRepository contactRepository;
     private final PasswordEncoder passwordEncoder;
@@ -110,7 +107,6 @@ public class DataInitializer implements ApplicationRunner {
         Map<String, Product> products = seedProducts(sellers);
         seedBlogs(admin);
         seedOrders(client, products);
-        seedWishlist(client, products);
         contactRepository.save(ContactMessage.builder()
                 .name("Camila Rojas")
                 .email("camila@gmail.com")
@@ -390,15 +386,6 @@ public class DataInitializer implements ApplicationRunner {
             case CANCELLED -> "Pedido cancelado";
             case REFUNDED -> "Pedido reembolsado";
         };
-    }
-
-    private void seedWishlist(User client, Map<String, Product> products) {
-        for (String sku : List.of("G33-003", "G33-007", "G33-008")) {
-            Product product = products.get(sku);
-            if (product != null) {
-                wishlistRepository.save(WishlistItem.builder().user(client).product(product).build());
-            }
-        }
     }
 
     private <T> T read(String path, TypeReference<T> type) throws Exception {
