@@ -12,9 +12,6 @@ public record BlogRequest(
         @NotBlank(message = "Título requerido")
         @Size(max = 200, message = "Máximo 200 caracteres")
         String title,
-        @NotBlank(message = "Extracto requerido")
-        @Size(max = 500, message = "Máximo 500 caracteres")
-        String excerpt,
         BlogStatus status,
         @NotBlank(message = "Autor requerido")
         @Size(max = 120, message = "Máximo 120 caracteres")

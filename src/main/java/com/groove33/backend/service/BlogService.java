@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -65,7 +66,7 @@ public class BlogService {
         BlogPost post = BlogPost.builder()
                 .slug(uniqueSlug(request.title()))
                 .title(request.title().trim())
-                .excerpt(request.excerpt().trim())
+                .excerpt(excerptFrom(request.paragraphs()))
                 .status(status)
                 .authorName(request.authorName().trim())
                 .coverColor(request.coverColor() == null ? "#111111" : request.coverColor())
@@ -83,7 +84,7 @@ public class BlogService {
     public BlogResponse update(Long id, BlogRequest request) {
         BlogPost post = find(id);
         post.setTitle(request.title().trim());
-        post.setExcerpt(request.excerpt().trim());
+        post.setExcerpt(excerptFrom(request.paragraphs()));
         post.setAuthorName(request.authorName().trim());
         post.setCoverColor(request.coverColor() == null ? "#111111" : request.coverColor());
         post.setCoverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor());
@@ -145,6 +146,20 @@ public class BlogService {
             candidate = base + "-" + suffix++;
         }
         return candidate;
+    }
+
+    private String excerptFrom(List<String> paragraphs) {
+        String text = paragraphs.stream()
+                .filter(paragraph -> paragraph != null && !paragraph.isBlank())
+                .findFirst()
+                .orElse("")
+                .trim()
+                .replaceAll("\\s+", " ");
+
+        if (text.length() <= 200) return text;
+
+        int cut = text.lastIndexOf(' ', 200);
+        return (cut > 0 ? text.substring(0, cut) : text.substring(0, 200)).trim() + "…";
     }
 
     private String cleanUrl(String value) {

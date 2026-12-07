@@ -304,7 +304,6 @@ class ApiFlowIntegrationTest {
         String payload = """
                 {
                   "title": "Prueba Slug Automático",
-                  "excerpt": "Extracto de prueba.",
                   "status": "DRAFT",
                   "authorName": "Admin",
                   "coverColor": "#111111",
@@ -319,6 +318,7 @@ class ApiFlowIntegrationTest {
                         .content(payload))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.slug").value("prueba-slug-automatico"))
+                .andExpect(jsonPath("$.excerpt").value("Párrafo de prueba."))
                 .andExpect(jsonPath("$.readTime").doesNotExist());
 
         mockMvc.perform(post("/api/v1/admin/blogs")
