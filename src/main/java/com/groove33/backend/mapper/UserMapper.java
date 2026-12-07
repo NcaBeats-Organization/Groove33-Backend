@@ -36,6 +36,7 @@ public interface UserMapper {
     @Mapping(target = "run", source = "profile.run")
     @Mapping(target = "firstName", source = "profile.firstName")
     @Mapping(target = "lastName", source = "profile.lastName")
+    @Mapping(target = "companyName", source = "profile.companyName")
     @Mapping(target = "phone", source = "profile.phone")
     @Mapping(target = "address", source = "address.street")
     @Mapping(target = "regionId", source = "address.comuna.region.id")

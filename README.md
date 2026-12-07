@@ -129,6 +129,9 @@ desde el CDN de Deezer; las antiguas permanecen en R2.
 - `VENDEDOR`: CRUD de sus propios productos/stock, pedidos con sus discos.
 - `ADMIN`: usuarios, roles, catálogo completo, pedidos, blogs y dashboard.
 
+Todo producto debe tener un vendedor. El admin debe seleccionarlo al crear el
+producto; después no puede editar productos con vendedor, solo suspenderlos.
+
 La API es default-deny; además hay `@PreAuthorize` para ownership.
 
 ## Endpoints principales

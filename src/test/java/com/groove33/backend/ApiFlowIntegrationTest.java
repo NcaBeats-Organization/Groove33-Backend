@@ -17,6 +17,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -203,6 +204,65 @@ class ApiFlowIntegrationTest {
                         .cookie(vendorCookies)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"stock\":2,\"criticalStock\":0}"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void adminMustAssignSellerAndCannotEditSellerProducts() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+
+        mockMvc.perform(post("/api/v1/admin/products")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "sku": "G33-NOSELLER",
+                                  "slug": "producto-sin-vendedor",
+                                  "title": "Producto sin vendedor",
+                                  "artist": "Test",
+                                  "price": 9990,
+                                  "stock": 1,
+                                  "criticalStock": 0,
+                                  "categoryId": 1,
+                                  "condition": "M",
+                                  "format": "LP 12\\"",
+                                  "used": false,
+                                  "featured": false,
+                                  "tracks": []
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.title").value("seller_required"));
+
+        mockMvc.perform(put("/api/v1/admin/products/1")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "sku": "G33-001",
+                                  "slug": "kind-of-blue-miles-davis",
+                                  "title": "Kind of Blue",
+                                  "artist": "Miles Davis",
+                                  "price": 32990,
+                                  "salePrice": 27990,
+                                  "stock": 6,
+                                  "criticalStock": 2,
+                                  "categoryId": 1,
+                                  "condition": "M",
+                                  "format": "LP 12\\"",
+                                  "weight": "180 g",
+                                  "rpm": "33⅓ RPM",
+                                  "releaseYear": 1959,
+                                  "label": "Columbia",
+                                  "country": "Estados Unidos",
+                                  "coverColor": "#2B3FBF",
+                                  "coverTextColor": "#EFEAE0",
+                                  "used": false,
+                                  "featured": true,
+                                  "sellerId": 2,
+                                  "tracks": []
+                                }
+                                """))
                 .andExpect(status().isForbidden());
     }
 

@@ -65,7 +65,7 @@ public class ProductAdminService {
             throw ApiException.conflict("slug_exists", "Ese slug de producto ya existe.");
         }
         Category category = category(request.categoryId());
-        User seller = admin ? resolveSeller(request.sellerId()) : user(currentUserId);
+        User seller = admin ? requireSeller(request.sellerId()) : user(currentUserId);
         BigDecimal price = validatedPrice(request.price());
         BigDecimal salePrice = validatedSalePrice(price, request.salePrice());
         Product product = Product.builder()
@@ -100,6 +100,9 @@ public class ProductAdminService {
     @Transactional
     public ProductResponse update(Long id, ProductRequest request, Long currentUserId, boolean admin) {
         Product product = owned(id, currentUserId, admin);
+        if (admin && product.getSeller() != null) {
+            throw ApiException.forbidden("Los productos con vendedor solo pueden ser editados por el vendedor.");
+        }
         productRepository.findBySku(request.sku().trim()).ifPresent(existing -> {
             if (!existing.getId().equals(id)) throw ApiException.conflict("sku_exists", "Ese código de producto ya existe.");
         });
@@ -130,7 +133,7 @@ public class ProductAdminService {
         product.setUsed(request.used());
         product.setFeatured(request.featured());
         if (admin && request.sellerId() != null) {
-            product.setSeller(resolveSeller(request.sellerId()));
+            product.setSeller(requireSeller(request.sellerId()));
         }
         if (request.tracks() != null) {
             productTrackRepository.deleteByProductId(product.getId());
@@ -193,8 +196,10 @@ public class ProductAdminService {
                 .orElseThrow(() -> ApiException.badRequest("invalid_category", "Categoría inválida."));
     }
 
-    private User resolveSeller(Long id) {
-        if (id == null) return null;
+    private User requireSeller(Long id) {
+        if (id == null) {
+            throw ApiException.badRequest("seller_required", "Selecciona un vendedor.");
+        }
         User user = user(id);
         if (user.getRole() != Role.VENDEDOR && user.getRole() != Role.ADMIN) {
             throw ApiException.badRequest("invalid_seller", "El vendedor no tiene permisos para vender.");

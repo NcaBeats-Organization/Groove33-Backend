@@ -12,6 +12,7 @@ public record AdminUserResponse(
         String run,
         String firstName,
         String lastName,
+        String companyName,
         String phone,
         String address,
         Long regionId,

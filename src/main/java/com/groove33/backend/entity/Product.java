@@ -103,8 +103,8 @@ public class Product extends AuditableEntity {
     @Builder.Default
     private boolean featured = false;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "seller_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "seller_id", nullable = false)
     private User seller;
 
     @Version
