@@ -15,6 +15,7 @@ import java.util.List;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface OrderMapper {
 
+    @Mapping(target = "userId", source = "order.user.id")
     @Mapping(target = "shippingRegion", source = "order.shippingComuna.region.name")
     @Mapping(target = "shippingComuna", source = "order.shippingComuna.name")
     @Mapping(target = "paymentStatus", expression = "java(com.groove33.backend.entity.PaymentStatus.fromOrderStatus(order.getStatus()))")

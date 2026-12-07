@@ -51,7 +51,7 @@ public class ProductAdminService {
     @Transactional(readOnly = true)
     public PageResponse<ProductSummaryResponse> adminList(int page, int size) {
         Page<Product> result = productRepository.findByDeletedAtIsNull(
-                PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 50),
+                PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 100),
                         Sort.by(Sort.Direction.DESC, "createdAt")));
         return PageResponse.from(result, productMapper::toSummary);
     }
