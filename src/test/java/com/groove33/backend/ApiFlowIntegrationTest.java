@@ -301,7 +301,7 @@ class ApiFlowIntegrationTest {
 
     @Test
     @Transactional
-    void adminCanCreateUserWithoutAddress() throws Exception {
+    void adminCanCreateUserWithAddress() throws Exception {
         Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
 
         mockMvc.perform(post("/api/v1/admin/users")
@@ -309,20 +309,25 @@ class ApiFlowIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
-                                  "email": "sin-direccion@duoc.cl",
+                                  "email": "con-direccion@duoc.cl",
                                   "password": "Clave123",
                                   "role": "CLIENTE",
                                   "run": "200000005",
-                                  "firstName": "Sin",
+                                  "firstName": "Con",
                                   "lastName": "Dirección",
+                                  "phone": "+56911111111",
+                                  "regionId": 1,
+                                  "comunaId": 1,
+                                  "address": "Av. Prueba 123",
                                   "active": true,
                                   "newsletterOptIn": false,
                                   "priceAlertsOptIn": false
                                 }
                                 """))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.email").value("sin-direccion@duoc.cl"))
-                .andExpect(jsonPath("$.profileCompleted").value(true));
+                .andExpect(jsonPath("$.email").value("con-direccion@duoc.cl"))
+                .andExpect(jsonPath("$.profileCompleted").value(true))
+                .andExpect(jsonPath("$.address").value("Av. Prueba 123"));
     }
 
     @Test
