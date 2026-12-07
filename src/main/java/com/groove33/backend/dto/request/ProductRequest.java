@@ -13,12 +13,6 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public record ProductRequest(
-        @NotBlank(message = "Código requerido")
-        @Size(min = 3, message = "Mínimo 3 caracteres")
-        String sku,
-        @NotBlank(message = "Slug requerido")
-        @Size(max = 160, message = "Máximo 160 caracteres")
-        String slug,
         @NotBlank(message = "Nombre requerido")
         @Size(max = 100, message = "Máximo 100 caracteres")
         String title,

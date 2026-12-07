@@ -17,6 +17,9 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     Optional<Product> findBySlugAndDeletedAtIsNull(String slug);
     Optional<Product> findBySku(String sku);
     boolean existsBySlug(String slug);
+
+    @Query("select p.sku from Product p where p.sku like concat(:prefix, '%')")
+    List<String> findSkusStartingWith(@Param("prefix") String prefix);
     Optional<Product> findByIdAndDeletedAtIsNull(Long id);
     List<Product> findTop8ByDeletedAtIsNullAndFeaturedTrueOrderByCreatedAtDesc();
     List<Product> findBySellerIdAndDeletedAtIsNullOrderByCreatedAtDesc(Long sellerId);

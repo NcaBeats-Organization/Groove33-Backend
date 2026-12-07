@@ -58,19 +58,13 @@ public class ProductAdminService {
 
     @Transactional
     public ProductResponse create(ProductRequest request, Long currentUserId, boolean admin) {
-        if (productRepository.findBySku(request.sku().trim()).isPresent()) {
-            throw ApiException.conflict("sku_exists", "Ese código de producto ya existe.");
-        }
-        if (productRepository.existsBySlug(request.slug().trim())) {
-            throw ApiException.conflict("slug_exists", "Ese slug de producto ya existe.");
-        }
         Category category = category(request.categoryId());
         User seller = admin ? requireSeller(request.sellerId()) : user(currentUserId);
         BigDecimal price = validatedPrice(request.price());
         BigDecimal salePrice = validatedSalePrice(price, request.salePrice());
         Product product = Product.builder()
-                .sku(request.sku().trim())
-                .slug(request.slug().trim())
+                .sku(nextSku())
+                .slug(uniqueSlug(request.title(), request.artist()))
                 .title(request.title().trim())
                 .artist(request.artist().trim())
                 .description(request.description())
@@ -103,11 +97,6 @@ public class ProductAdminService {
         if (admin && product.getSeller() != null) {
             throw ApiException.forbidden("Los productos con vendedor solo pueden ser editados por el vendedor.");
         }
-        productRepository.findBySku(request.sku().trim()).ifPresent(existing -> {
-            if (!existing.getId().equals(id)) throw ApiException.conflict("sku_exists", "Ese código de producto ya existe.");
-        });
-        product.setSku(request.sku().trim());
-        product.setSlug(request.slug().trim());
         product.setTitle(request.title().trim());
         product.setArtist(request.artist().trim());
         product.setDescription(request.description());
@@ -194,6 +183,26 @@ public class ProductAdminService {
     private Category category(Long id) {
         return categoryRepository.findById(id)
                 .orElseThrow(() -> ApiException.badRequest("invalid_category", "Categoría inválida."));
+    }
+
+    private String nextSku() {
+        int max = productRepository.findSkusStartingWith("G33-").stream()
+                .map(sku -> sku.substring("G33-".length()))
+                .filter(suffix -> suffix.matches("\\d+"))
+                .mapToInt(Integer::parseInt)
+                .max()
+                .orElse(0);
+        return "G33-" + String.format("%03d", max + 1);
+    }
+
+    private String uniqueSlug(String title, String artist) {
+        String base = com.groove33.backend.common.Slugifier.slugify(title + " " + artist);
+        String candidate = base;
+        int suffix = 2;
+        while (productRepository.existsBySlug(candidate)) {
+            candidate = base + "-" + suffix++;
+        }
+        return candidate;
     }
 
     private User requireSeller(Long id) {

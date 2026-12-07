@@ -209,6 +209,36 @@ class ApiFlowIntegrationTest {
     }
 
     @Test
+    @Transactional
+    void adminProductGetsAutoSkuAndSlug() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+
+        mockMvc.perform(post("/api/v1/admin/products")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "title": "Producto Auto",
+                                  "artist": "Test",
+                                  "price": 9990,
+                                  "stock": 1,
+                                  "criticalStock": 0,
+                                  "categoryId": 1,
+                                  "condition": "M",
+                                  "format": "LP 12\\"",
+                                  "used": false,
+                                  "featured": false,
+                                  "sellerId": 2,
+                                  "tracks": []
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sku").value("G33-089"))
+                .andExpect(jsonPath("$.slug").value("producto-auto-test"))
+                .andExpect(jsonPath("$.sellerName").value("Surco Records"));
+    }
+
+    @Test
     void adminMustAssignSellerAndCannotEditSellerProducts() throws Exception {
         Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
 
