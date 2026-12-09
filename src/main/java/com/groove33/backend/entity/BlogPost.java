@@ -3,8 +3,6 @@ package com.groove33.backend.entity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -38,11 +36,6 @@ public class BlogPost extends AuditableEntity {
 
     @Column(nullable = false, length = 500)
     private String excerpt;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    @Builder.Default
-    private BlogStatus status = BlogStatus.DRAFT;
 
     @Column(name = "published_at")
     private Instant publishedAt;

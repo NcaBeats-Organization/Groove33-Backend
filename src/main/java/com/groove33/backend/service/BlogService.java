@@ -6,7 +6,6 @@ import com.groove33.backend.dto.response.BlogResponse;
 import com.groove33.backend.dto.response.BlogSummaryResponse;
 import com.groove33.backend.entity.BlogParagraph;
 import com.groove33.backend.entity.BlogPost;
-import com.groove33.backend.entity.BlogStatus;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.BlogMapper;
@@ -41,15 +40,15 @@ public class BlogService {
 
     @Transactional(readOnly = true)
     public BlogResponse detail(String slug) {
-        BlogPost post = blogRepository.findBySlugAndStatusAndDeletedAtIsNull(slug, BlogStatus.PUBLISHED)
+        BlogPost post = blogRepository.findBySlugAndDeletedAtIsNull(slug)
                 .orElseThrow(() -> ApiException.notFound("Artículo no encontrado."));
         return blogMapper.toResponse(post);
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<BlogSummaryResponse> adminList(BlogStatus status, String q, int page, int size) {
+    public PageResponse<BlogSummaryResponse> adminList(String q, int page, int size) {
         Page<BlogPost> result = blogRepository.searchAdmin(
-                status, blank(q),
+                blank(q),
                 PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 50)));
         return PageResponse.from(result, blogMapper::toSummary);
     }
@@ -61,19 +60,17 @@ public class BlogService {
 
     @Transactional
     public BlogResponse create(BlogRequest request, Long userId) {
-        BlogStatus status = request.status() == null ? BlogStatus.DRAFT : request.status();
         User creator = userRepository.findById(userId).orElse(null);
         BlogPost post = BlogPost.builder()
                 .slug(uniqueSlug(request.title()))
                 .title(request.title().trim())
                 .excerpt(excerptFrom(request.paragraphs()))
-                .status(status)
                 .coverColor(request.coverColor() == null ? "#111111" : request.coverColor())
                 .coverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor())
                 .imageUrl(cleanUrl(request.imageUrl()))
                 .quote(request.quote())
                 .createdBy(creator)
-                .publishedAt(status == BlogStatus.PUBLISHED ? Instant.now() : null)
+                .publishedAt(Instant.now())
                 .build();
         fillParagraphs(post, request);
         return blogMapper.toResponse(blogRepository.save(post));
@@ -88,11 +85,6 @@ public class BlogService {
         post.setCoverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor());
         post.setImageUrl(cleanUrl(request.imageUrl()));
         post.setQuote(request.quote());
-        BlogStatus status = request.status() == null ? post.getStatus() : request.status();
-        post.setStatus(status);
-        if (status == BlogStatus.PUBLISHED && post.getPublishedAt() == null) {
-            post.setPublishedAt(Instant.now());
-        }
         paragraphRepository.deleteByBlogPostId(post.getId());
         post.getParagraphs().clear();
         fillParagraphs(post, request);
@@ -100,19 +92,8 @@ public class BlogService {
     }
 
     @Transactional
-    public BlogResponse status(Long id, BlogStatus status) {
+    public void delete(Long id) {
         BlogPost post = find(id);
-        post.setStatus(status);
-        if (status == BlogStatus.PUBLISHED && post.getPublishedAt() == null) {
-            post.setPublishedAt(Instant.now());
-        }
-        return blogMapper.toResponse(blogRepository.save(post));
-    }
-
-    @Transactional
-    public void archive(Long id) {
-        BlogPost post = find(id);
-        post.setStatus(BlogStatus.ARCHIVED);
         post.setDeletedAt(Instant.now());
         blogRepository.save(post);
     }

@@ -271,7 +271,6 @@ class ApiFlowIntegrationTest {
                         .content("""
                                 {
                                   "title": "Blog sin imagen",
-                                  "status": "DRAFT",
                                   "coverColor": "#111111",
                                   "coverTextColor": "#EFEAE0",
                                   "paragraphs": ["Párrafo de prueba."]
@@ -349,7 +348,6 @@ class ApiFlowIntegrationTest {
         String payload = """
                 {
                   "title": "Prueba Slug Automático",
-                  "status": "DRAFT",
                   "coverColor": "#111111",
                   "coverTextColor": "#EFEAE0",
                   "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/blogs/covers/test.webp",

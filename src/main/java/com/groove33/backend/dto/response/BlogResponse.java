@@ -1,7 +1,5 @@
 package com.groove33.backend.dto.response;
 
-import com.groove33.backend.entity.BlogStatus;
-
 import java.time.Instant;
 import java.util.List;
 
@@ -10,7 +8,6 @@ public record BlogResponse(
         String slug,
         String title,
         String excerpt,
-        BlogStatus status,
         Instant publishedAt,
         String coverColor,
         String coverTextColor,
