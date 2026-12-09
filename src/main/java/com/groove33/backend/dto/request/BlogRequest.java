@@ -13,9 +13,6 @@ public record BlogRequest(
         @Size(max = 200, message = "Máximo 200 caracteres")
         String title,
         BlogStatus status,
-        @NotBlank(message = "Autor requerido")
-        @Size(max = 120, message = "Máximo 120 caracteres")
-        String authorName,
         @Pattern(regexp = "^#[0-9A-Fa-f]{6}$", message = "Color inválido")
         String coverColor,
         @Pattern(regexp = "^#[0-9A-Fa-f]{6}$", message = "Color inválido")

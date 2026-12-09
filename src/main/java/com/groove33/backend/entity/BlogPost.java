@@ -44,9 +44,6 @@ public class BlogPost extends AuditableEntity {
     @Builder.Default
     private BlogStatus status = BlogStatus.DRAFT;
 
-    @Column(name = "author_name", nullable = false, length = 120)
-    private String authorName;
-
     @Column(name = "published_at")
     private Instant publishedAt;
 

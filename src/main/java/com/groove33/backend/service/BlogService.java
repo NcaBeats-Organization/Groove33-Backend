@@ -62,18 +62,17 @@ public class BlogService {
     @Transactional
     public BlogResponse create(BlogRequest request, Long userId) {
         BlogStatus status = request.status() == null ? BlogStatus.DRAFT : request.status();
-        User author = userRepository.findById(userId).orElse(null);
+        User creator = userRepository.findById(userId).orElse(null);
         BlogPost post = BlogPost.builder()
                 .slug(uniqueSlug(request.title()))
                 .title(request.title().trim())
                 .excerpt(excerptFrom(request.paragraphs()))
                 .status(status)
-                .authorName(request.authorName().trim())
                 .coverColor(request.coverColor() == null ? "#111111" : request.coverColor())
                 .coverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor())
                 .imageUrl(cleanUrl(request.imageUrl()))
                 .quote(request.quote())
-                .createdBy(author)
+                .createdBy(creator)
                 .publishedAt(status == BlogStatus.PUBLISHED ? Instant.now() : null)
                 .build();
         fillParagraphs(post, request);
@@ -85,7 +84,6 @@ public class BlogService {
         BlogPost post = find(id);
         post.setTitle(request.title().trim());
         post.setExcerpt(excerptFrom(request.paragraphs()));
-        post.setAuthorName(request.authorName().trim());
         post.setCoverColor(request.coverColor() == null ? "#111111" : request.coverColor());
         post.setCoverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor());
         post.setImageUrl(cleanUrl(request.imageUrl()));

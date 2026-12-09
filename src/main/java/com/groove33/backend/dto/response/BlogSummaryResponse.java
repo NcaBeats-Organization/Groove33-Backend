@@ -10,7 +10,6 @@ public record BlogSummaryResponse(
         String title,
         String excerpt,
         BlogStatus status,
-        String author,
         Instant publishedAt,
         String coverColor,
         String coverTextColor,

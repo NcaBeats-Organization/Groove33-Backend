@@ -13,10 +13,8 @@ import java.util.List;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface BlogMapper {
 
-    @Mapping(target = "author", source = "authorName")
     BlogSummaryResponse toSummary(BlogPost post);
 
-    @Mapping(target = "author", source = "authorName")
     @Mapping(target = "content", expression = "java(paragraphs(post))")
     BlogResponse toResponse(BlogPost post);
 
