@@ -1,13 +1,10 @@
 package com.groove33.backend.entity;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,8 +13,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 
 @Getter
 @Setter
@@ -37,6 +32,9 @@ public class BlogPost extends AuditableEntity {
     @Column(nullable = false, length = 500)
     private String excerpt;
 
+    @Column(nullable = false, columnDefinition = "text")
+    private String content;
+
     @Column(name = "published_at")
     private Instant publishedAt;
 
@@ -51,23 +49,10 @@ public class BlogPost extends AuditableEntity {
     @Column(name = "image_url", length = 500)
     private String imageUrl;
 
-    @Column(length = 500)
-    private String quote;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_id")
     private User createdBy;
 
     @Column(name = "deleted_at")
     private Instant deletedAt;
-
-    @OneToMany(mappedBy = "blogPost", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-    @OrderBy("position ASC")
-    @Builder.Default
-    private List<BlogParagraph> paragraphs = new ArrayList<>();
-
-    public void addParagraph(BlogParagraph paragraph) {
-        paragraph.setBlogPost(this);
-        paragraphs.add(paragraph);
-    }
 }

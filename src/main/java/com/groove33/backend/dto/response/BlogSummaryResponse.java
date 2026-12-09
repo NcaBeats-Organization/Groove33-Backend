@@ -10,7 +10,6 @@ public record BlogSummaryResponse(
         Instant publishedAt,
         String coverColor,
         String coverTextColor,
-        String imageUrl,
-        String quote
+        String imageUrl
 ) {
 }

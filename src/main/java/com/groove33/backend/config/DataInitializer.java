@@ -3,7 +3,6 @@ package com.groove33.backend.config;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 import com.groove33.backend.entity.Address;
-import com.groove33.backend.entity.BlogParagraph;
 import com.groove33.backend.entity.BlogPost;
 import com.groove33.backend.entity.Category;
 import com.groove33.backend.entity.Comuna;
@@ -283,17 +282,13 @@ public class DataInitializer implements ApplicationRunner {
                     .slug(seed.slug())
                     .title(seed.title())
                     .excerpt(seed.excerpt())
+                    .content(seed.content())
                     .coverColor(seed.coverColor())
                     .coverTextColor(seed.coverTextColor())
                     .imageUrl(seed.imageUrl())
-                    .quote(seed.quote())
                     .createdBy(admin)
                     .publishedAt(Instant.now().minus(seed.daysAgo(), ChronoUnit.DAYS))
                     .build();
-            int position = 1;
-            for (String paragraph : seed.paragraphs()) {
-                post.addParagraph(BlogParagraph.builder().position(position++).body(paragraph).build());
-            }
             blogRepository.save(post);
         }
     }
@@ -416,7 +411,7 @@ public class DataInitializer implements ApplicationRunner {
     public record BlogSeed(
             String slug, String title, String excerpt,
             String coverColor, String coverTextColor,
-            String imageUrl, String quote, List<String> paragraphs, int daysAgo
+            String imageUrl, String content, int daysAgo
     ) {
     }
 }

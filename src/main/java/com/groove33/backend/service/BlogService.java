@@ -4,12 +4,10 @@ import com.groove33.backend.common.PageResponse;
 import com.groove33.backend.dto.request.BlogRequest;
 import com.groove33.backend.dto.response.BlogResponse;
 import com.groove33.backend.dto.response.BlogSummaryResponse;
-import com.groove33.backend.entity.BlogParagraph;
 import com.groove33.backend.entity.BlogPost;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.BlogMapper;
-import com.groove33.backend.repository.BlogParagraphRepository;
 import com.groove33.backend.repository.BlogPostRepository;
 import com.groove33.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +24,6 @@ import java.util.List;
 public class BlogService {
 
     private final BlogPostRepository blogRepository;
-    private final BlogParagraphRepository paragraphRepository;
     private final UserRepository userRepository;
     private final BlogMapper blogMapper;
 
@@ -64,15 +61,14 @@ public class BlogService {
         BlogPost post = BlogPost.builder()
                 .slug(uniqueSlug(request.title()))
                 .title(request.title().trim())
-                .excerpt(excerptFrom(request.paragraphs()))
+                .excerpt(request.excerpt().trim())
+                .content(request.content().trim())
                 .coverColor(request.coverColor() == null ? "#111111" : request.coverColor())
                 .coverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor())
                 .imageUrl(cleanUrl(request.imageUrl()))
-                .quote(request.quote())
                 .createdBy(creator)
                 .publishedAt(Instant.now())
                 .build();
-        fillParagraphs(post, request);
         return blogMapper.toResponse(blogRepository.save(post));
     }
 
@@ -80,14 +76,11 @@ public class BlogService {
     public BlogResponse update(Long id, BlogRequest request) {
         BlogPost post = find(id);
         post.setTitle(request.title().trim());
-        post.setExcerpt(excerptFrom(request.paragraphs()));
+        post.setExcerpt(request.excerpt().trim());
+        post.setContent(request.content().trim());
         post.setCoverColor(request.coverColor() == null ? "#111111" : request.coverColor());
         post.setCoverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor());
         post.setImageUrl(cleanUrl(request.imageUrl()));
-        post.setQuote(request.quote());
-        paragraphRepository.deleteByBlogPostId(post.getId());
-        post.getParagraphs().clear();
-        fillParagraphs(post, request);
         return blogMapper.toResponse(blogRepository.save(post));
     }
 
@@ -103,16 +96,6 @@ public class BlogService {
                 .orElseThrow(() -> ApiException.notFound("Artículo no encontrado."));
     }
 
-    private void fillParagraphs(BlogPost post, BlogRequest request) {
-        int position = 1;
-        for (String body : request.paragraphs()) {
-            post.addParagraph(BlogParagraph.builder()
-                    .position(position++)
-                    .body(body.trim())
-                    .build());
-        }
-    }
-
     private String blank(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }
@@ -125,20 +108,6 @@ public class BlogService {
             candidate = base + "-" + suffix++;
         }
         return candidate;
-    }
-
-    private String excerptFrom(List<String> paragraphs) {
-        String text = paragraphs.stream()
-                .filter(paragraph -> paragraph != null && !paragraph.isBlank())
-                .findFirst()
-                .orElse("")
-                .trim()
-                .replaceAll("\\s+", " ");
-
-        if (text.length() <= 200) return text;
-
-        int cut = text.lastIndexOf(' ', 200);
-        return (cut > 0 ? text.substring(0, cut) : text.substring(0, 200)).trim() + "…";
     }
 
     private String cleanUrl(String value) {

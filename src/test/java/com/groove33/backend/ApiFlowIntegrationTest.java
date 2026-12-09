@@ -271,9 +271,10 @@ class ApiFlowIntegrationTest {
                         .content("""
                                 {
                                   "title": "Blog sin imagen",
+                                  "excerpt": "Resumen del blog sin imagen.",
                                   "coverColor": "#111111",
                                   "coverTextColor": "#EFEAE0",
-                                  "paragraphs": ["Párrafo de prueba."]
+                                  "content": "Párrafo de prueba."
                                 }
                                 """))
                 .andExpect(status().isBadRequest())
@@ -348,10 +349,11 @@ class ApiFlowIntegrationTest {
         String payload = """
                 {
                   "title": "Prueba Slug Automático",
+                  "excerpt": "Resumen manual de prueba.",
                   "coverColor": "#111111",
                   "coverTextColor": "#EFEAE0",
                   "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/blogs/covers/test.webp",
-                  "paragraphs": ["Párrafo de prueba."]
+                  "content": "Párrafo de prueba."
                 }
                 """;
 
@@ -361,7 +363,8 @@ class ApiFlowIntegrationTest {
                         .content(payload))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.slug").value("prueba-slug-automatico"))
-                .andExpect(jsonPath("$.excerpt").value("Párrafo de prueba."))
+                .andExpect(jsonPath("$.excerpt").value("Resumen manual de prueba."))
+                .andExpect(jsonPath("$.content").value("Párrafo de prueba."))
                 .andExpect(jsonPath("$.readTime").doesNotExist());
 
         mockMvc.perform(post("/api/v1/admin/blogs")
@@ -370,6 +373,26 @@ class ApiFlowIntegrationTest {
                         .content(payload))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.slug").value("prueba-slug-automatico-2"));
+    }
+
+    @Test
+    void blogRequiresExcerpt() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+
+        mockMvc.perform(post("/api/v1/admin/blogs")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "title": "Blog sin descripción",
+                                  "coverColor": "#111111",
+                                  "coverTextColor": "#EFEAE0",
+                                  "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/blogs/covers/test.webp",
+                                  "content": "Párrafo de prueba."
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.excerpt").value("Descripción requerida"));
     }
 
     @Test
