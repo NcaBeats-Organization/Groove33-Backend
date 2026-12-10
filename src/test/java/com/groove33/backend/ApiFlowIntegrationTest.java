@@ -209,6 +209,23 @@ class ApiFlowIntegrationTest {
     }
 
     @Test
+    void staffCannotUseCart() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+        mockMvc.perform(post("/api/v1/cart/by-slug")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"slug\":\"kind-of-blue-miles-davis\",\"quantity\":1}"))
+                .andExpect(status().isForbidden());
+
+        Cookie[] vendorCookies = login("vendedor1@duoc.cl", "Vende123");
+        mockMvc.perform(post("/api/v1/cart/by-slug")
+                        .cookie(vendorCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"slug\":\"kind-of-blue-miles-davis\",\"quantity\":1}"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     @Transactional
     void adminProductGetsAutoSkuAndSlug() throws Exception {
         Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
