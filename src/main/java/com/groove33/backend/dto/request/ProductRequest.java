@@ -53,7 +53,6 @@ public record ProductRequest(
         @Size(max = 500, message = "Máximo 500 caracteres")
         String imageUrl,
         boolean used,
-        boolean featured,
         Long sellerId,
         List<@Valid TrackRequest> tracks
 ) {

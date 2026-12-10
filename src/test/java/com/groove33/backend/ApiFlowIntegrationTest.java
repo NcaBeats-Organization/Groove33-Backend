@@ -245,7 +245,6 @@ class ApiFlowIntegrationTest {
                                   "format": "LP 12\\"",
                                   "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/test-auto.webp",
                                   "used": false,
-                                  "featured": false,
                                   "sellerId": 2,
                                   "tracks": []
                                 }
@@ -273,7 +272,6 @@ class ApiFlowIntegrationTest {
                                   "condition": "M",
                                   "format": "LP 12\\"",
                                   "used": false,
-                                  "featured": false,
                                   "sellerId": 2,
                                   "tracks": []
                                 }
@@ -317,7 +315,6 @@ class ApiFlowIntegrationTest {
                                   "format": "LP 12\\"",
                                   "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/test-no-seller.webp",
                                   "used": false,
-                                  "featured": false,
                                   "tracks": []
                                 }
                                 """))
@@ -348,7 +345,6 @@ class ApiFlowIntegrationTest {
                                   "coverTextColor": "#EFEAE0",
                                   "imageUrl": "https://pub-33e19568f38c4713ae220f5468ea222e.r2.dev/covers/kind-of-blue.webp",
                                   "used": false,
-                                  "featured": true,
                                   "sellerId": 2,
                                   "tracks": []
                                 }

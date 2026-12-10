@@ -67,7 +67,7 @@ public class CatalogService {
         if (!bestSellers.isEmpty()) {
             return bestSellers.stream().map(productMapper::toSummary).toList();
         }
-        return productRepository.findTop8ByDeletedAtIsNullAndFeaturedTrueOrderByCreatedAtDesc()
+        return productRepository.findTop8ByDeletedAtIsNullOrderByCreatedAtDesc()
                 .stream().map(productMapper::toSummary).toList();
     }
 

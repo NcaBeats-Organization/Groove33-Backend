@@ -28,7 +28,6 @@ public record ProductResponse(
         String coverTextColor,
         String imageUrl,
         boolean used,
-        boolean featured,
         boolean active,
         int stock,
         Long sellerId,

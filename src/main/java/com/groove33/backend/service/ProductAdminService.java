@@ -82,7 +82,6 @@ public class ProductAdminService {
                 .coverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor())
                 .imageUrl(request.imageUrl())
                 .used(request.used())
-                .featured(request.featured())
                 .seller(seller)
                 .build();
         addTracks(product, request);
@@ -117,7 +116,6 @@ public class ProductAdminService {
         product.setCoverTextColor(request.coverTextColor() == null ? "#EFEAE0" : request.coverTextColor());
         product.setImageUrl(request.imageUrl());
         product.setUsed(request.used());
-        product.setFeatured(request.featured());
         if (admin && request.sellerId() != null) {
             product.setSeller(requireSeller(request.sellerId()));
         }

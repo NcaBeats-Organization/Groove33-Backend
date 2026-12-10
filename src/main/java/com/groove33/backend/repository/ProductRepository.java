@@ -21,7 +21,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("select p.sku from Product p where p.sku like concat(:prefix, '%')")
     List<String> findSkusStartingWith(@Param("prefix") String prefix);
     Optional<Product> findByIdAndDeletedAtIsNull(Long id);
-    List<Product> findTop8ByDeletedAtIsNullAndFeaturedTrueOrderByCreatedAtDesc();
+    List<Product> findTop8ByDeletedAtIsNullOrderByCreatedAtDesc();
     List<Product> findBySellerIdAndDeletedAtIsNullOrderByCreatedAtDesc(Long sellerId);
     long countBySellerEmailIgnoreCase(String email);
     long countByDeletedAtIsNullAndStockLessThanEqual(int stock);

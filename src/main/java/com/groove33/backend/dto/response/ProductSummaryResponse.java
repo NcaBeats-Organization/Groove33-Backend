@@ -26,7 +26,6 @@ public record ProductSummaryResponse(
         String coverTextColor,
         String imageUrl,
         boolean used,
-        boolean featured,
         int stock,
         Long sellerId,
         String sellerName

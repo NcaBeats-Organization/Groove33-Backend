@@ -258,7 +258,6 @@ public class DataInitializer implements ApplicationRunner {
                 .coverTextColor(seed.coverTextColor())
                 .imageUrl(seed.imageUrl())
                 .used(seed.used())
-                .featured(seed.featured())
                 .seller(seller)
                 .build();
         for (TrackSeed track : seed.tracks()) {
@@ -400,7 +399,7 @@ public class DataInitializer implements ApplicationRunner {
             BigDecimal price, BigDecimal salePrice, int stock,
             String categorySlug, String condition, String format, String weight, String rpm,
             Integer releaseYear, String label, String country, String coverColor, String coverTextColor,
-            String imageUrl, boolean used, boolean featured, String sellerKey, List<TrackSeed> tracks
+            String imageUrl, boolean used, String sellerKey, List<TrackSeed> tracks
     ) {
     }
 
