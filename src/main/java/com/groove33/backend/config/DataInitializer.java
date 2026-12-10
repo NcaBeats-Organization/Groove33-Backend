@@ -246,7 +246,6 @@ public class DataInitializer implements ApplicationRunner {
                 .price(seed.price())
                 .salePrice(seed.salePrice())
                 .stock(seed.stock())
-                .criticalStock(seed.criticalStock())
                 .category(category)
                 .condition(seed.condition())
                 .format(seed.format())
@@ -398,7 +397,7 @@ public class DataInitializer implements ApplicationRunner {
 
     public record ProductSeed(
             String sku, String slug, String title, String artist, String description,
-            BigDecimal price, BigDecimal salePrice, int stock, int criticalStock,
+            BigDecimal price, BigDecimal salePrice, int stock,
             String categorySlug, String condition, String format, String weight, String rpm,
             Integer releaseYear, String label, String country, String coverColor, String coverTextColor,
             String imageUrl, boolean used, boolean featured, String sellerKey, List<TrackSeed> tracks

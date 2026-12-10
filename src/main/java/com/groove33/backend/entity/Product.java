@@ -55,10 +55,6 @@ public class Product extends AuditableEntity {
     @Builder.Default
     private int stock = 0;
 
-    @Column(name = "critical_stock", nullable = false)
-    @Builder.Default
-    private int criticalStock = 0;
-
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;

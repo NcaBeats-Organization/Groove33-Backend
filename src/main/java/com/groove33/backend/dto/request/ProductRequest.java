@@ -30,8 +30,6 @@ public record ProductRequest(
         BigDecimal salePrice,
         @Min(value = 0, message = "Stock inválido")
         int stock,
-        @Min(value = 0, message = "Stock crítico inválido")
-        int criticalStock,
         @NotNull(message = "Categoría requerida")
         Long categoryId,
         @Pattern(regexp = "M|NM|VG\\+|VG", message = "Condición inválida")

@@ -161,7 +161,8 @@ class ApiFlowIntegrationTest {
         Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
         mockMvc.perform(get("/api/v1/admin/dashboard").cookie(adminCookies))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.orders").isNumber());
+                .andExpect(jsonPath("$.orders").isNumber())
+                .andExpect(jsonPath("$.criticalStockThreshold").value(5));
 
         mockMvc.perform(get("/api/v1/admin/users").cookie(adminCookies))
                 .andExpect(status().isOk())
@@ -197,14 +198,14 @@ class ApiFlowIntegrationTest {
                         .patch("/api/v1/vendor/products/" + ownProductId + "/stock")
                         .cookie(vendorCookies)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"stock\":2,\"criticalStock\":0}"))
+                        .content("{\"stock\":2}"))
                 .andExpect(status().isOk());
 
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
                         .patch("/api/v1/vendor/products/" + foreignProductId + "/stock")
                         .cookie(vendorCookies)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"stock\":2,\"criticalStock\":0}"))
+                        .content("{\"stock\":2}"))
                 .andExpect(status().isForbidden());
     }
 
@@ -239,7 +240,6 @@ class ApiFlowIntegrationTest {
                                   "artist": "Test",
                                   "price": 9990,
                                   "stock": 1,
-                                  "criticalStock": 0,
                                   "categoryId": 1,
                                   "condition": "M",
                                   "format": "LP 12\\"",
@@ -269,7 +269,6 @@ class ApiFlowIntegrationTest {
                                   "artist": "Test",
                                   "price": 10000,
                                   "stock": 1,
-                                  "criticalStock": 0,
                                   "categoryId": 1,
                                   "condition": "M",
                                   "format": "LP 12\\"",
@@ -313,7 +312,6 @@ class ApiFlowIntegrationTest {
                                   "artist": "Test",
                                   "price": 9990,
                                   "stock": 1,
-                                  "criticalStock": 0,
                                   "categoryId": 1,
                                   "condition": "M",
                                   "format": "LP 12\\"",
@@ -338,7 +336,6 @@ class ApiFlowIntegrationTest {
                                   "price": 32990,
                                   "salePrice": 27990,
                                   "stock": 6,
-                                  "criticalStock": 2,
                                   "categoryId": 1,
                                   "condition": "M",
                                   "format": "LP 12\\"",

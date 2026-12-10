@@ -9,6 +9,7 @@ public record DashboardResponse(
         BigDecimal averageOrder,
         long customers,
         long lowStock,
+        int criticalStockThreshold,
         List<RevenuePoint> revenueSeries,
         List<TopProduct> topProducts,
         List<OrderResponse> recentOrders

@@ -70,7 +70,6 @@ public class ProductAdminService {
                 .price(price)
                 .salePrice(salePrice)
                 .stock(request.stock())
-                .criticalStock(request.criticalStock())
                 .category(category)
                 .condition(request.condition() == null ? "M" : request.condition())
                 .format(request.format() == null ? "LP 12\"" : request.format())
@@ -105,7 +104,6 @@ public class ProductAdminService {
         product.setSalePrice(salePrice);
         if (!admin || product.getSeller() == null) {
             product.setStock(request.stock());
-            product.setCriticalStock(request.criticalStock());
         }
         product.setCategory(category(request.categoryId()));
         product.setCondition(request.condition() == null ? "M" : request.condition());
@@ -138,7 +136,6 @@ public class ProductAdminService {
             throw ApiException.forbidden("El stock lo administra el vendedor asignado.");
         }
         product.setStock(request.stock());
-        product.setCriticalStock(request.criticalStock());
         return productMapper.toSummary(productRepository.save(product));
     }
 

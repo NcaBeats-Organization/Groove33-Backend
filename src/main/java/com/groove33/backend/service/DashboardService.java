@@ -1,5 +1,6 @@
 package com.groove33.backend.service;
 
+import com.groove33.backend.common.InventoryRules;
 import com.groove33.backend.dto.response.DashboardResponse;
 import com.groove33.backend.dto.response.OrderResponse;
 import com.groove33.backend.entity.Order;
@@ -41,7 +42,9 @@ public class DashboardService {
         List<Order> paid = all.stream().filter(o -> isPaid(o.getStatus())).toList();
         long customers = userRepository.countByRole(Role.CLIENTE);
         List<Product> products = productRepository.findAll().stream().filter(Product::isActive).toList();
-        long lowStock = products.stream().filter(p -> p.getStock() <= p.getCriticalStock()).count();
+        long lowStock = products.stream()
+                .filter(p -> p.getStock() <= InventoryRules.CRITICAL_STOCK_THRESHOLD)
+                .count();
         return build(paid, all, customers, lowStock, days, null, false);
     }
 
@@ -52,7 +55,9 @@ public class DashboardService {
         List<Order> recent = orderRepository.findVendorOrders(sellerId, PageRequest.of(0, 5)).getContent();
         long customers = vendorPaid.stream().map(o -> o.getUser().getId()).distinct().count();
         List<Product> products = productRepository.findBySellerIdAndDeletedAtIsNullOrderByCreatedAtDesc(sellerId);
-        long lowStock = products.stream().filter(p -> p.getStock() <= p.getCriticalStock()).count();
+        long lowStock = products.stream()
+                .filter(p -> p.getStock() <= InventoryRules.CRITICAL_STOCK_THRESHOLD)
+                .count();
         return build(vendorPaid, recent, customers, lowStock, days, sellerId, true);
     }
 
@@ -99,7 +104,16 @@ public class DashboardService {
                 .map(order -> orderMapper.toResponse(order, null))
                 .toList();
 
-        return new DashboardResponse(revenue, orderCount, average, customers, lowStock, series, topProducts, recent);
+        return new DashboardResponse(
+                revenue,
+                orderCount,
+                average,
+                customers,
+                lowStock,
+                InventoryRules.CRITICAL_STOCK_THRESHOLD,
+                series,
+                topProducts,
+                recent);
     }
 
     private boolean isPaid(OrderStatus status) {
