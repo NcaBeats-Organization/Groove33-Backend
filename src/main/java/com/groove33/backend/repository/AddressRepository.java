@@ -16,4 +16,8 @@ public interface AddressRepository extends JpaRepository<Address, Long> {
     @Modifying
     @Query("update Address a set a.isDefault = false where a.user.id = :userId")
     void clearDefault(@Param("userId") Long userId);
+
+    @Modifying
+    @Query("delete from Address a where a.user.id = :userId")
+    void deleteByUserId(@Param("userId") Long userId);
 }

@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -511,6 +512,33 @@ class ApiFlowIntegrationTest {
         mockMvc.perform(get("/api/v1/auth/me").cookie(cookies))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.profileCompleted").value(false));
+    }
+
+    @Test
+    @Transactional
+    void deletedClientCanRegisterAgainWithSameEmailAndRun() throws Exception {
+        Cookie[] clientCookies = login("cliente@gmail.com", "Cliente1");
+
+        mockMvc.perform(delete("/api/v1/auth/account").cookie(clientCookies))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "email": "cliente@gmail.com",
+                                  "password": "Nueva123",
+                                  "run": "123456785",
+                                  "firstName": "Nico",
+                                  "lastName": "Pérez",
+                                  "phone": "+56912345678",
+                                  "regionId": 1,
+                                  "comunaId": 1,
+                                  "address": "Av. Providencia 1234"
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user.email").value("cliente@gmail.com"));
     }
 
     @Test

@@ -18,6 +18,7 @@ import com.groove33.backend.entity.UserProfile;
 import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.UserMapper;
 import com.groove33.backend.repository.AddressRepository;
+import com.groove33.backend.repository.CartItemRepository;
 import com.groove33.backend.repository.ComunaRepository;
 import com.groove33.backend.repository.OAuthIdentityRepository;
 import com.groove33.backend.repository.RefreshTokenRepository;
@@ -47,6 +48,7 @@ public class AuthService {
     private final RegionRepository regionRepository;
     private final ComunaRepository comunaRepository;
     private final AddressRepository addressRepository;
+    private final CartItemRepository cartItemRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final UserMapper userMapper;
@@ -249,10 +251,19 @@ public class AuthService {
     public void deleteAccount(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
+        if (user.getDeletedAt() != null) {
+            return;
+        }
         user.setDeletedAt(Instant.now());
         user.setTokenVersion(user.getTokenVersion() + 1);
+        user.setEmail("deleted+" + userId + "@groove33.invalid");
+        user.setProfile(null);
         userRepository.save(user);
         refreshTokenRepository.revokeAllByUserId(userId, Instant.now());
+        cartItemRepository.deleteByUserId(userId);
+        addressRepository.deleteByUserId(userId);
+        oauthIdentityRepository.deleteByUserId(userId);
+        profileRepository.findById(userId).ifPresent(profileRepository::delete);
     }
 
     @Transactional
