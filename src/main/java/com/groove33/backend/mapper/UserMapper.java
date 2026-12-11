@@ -22,8 +22,6 @@ public interface UserMapper {
     @Mapping(target = "name", expression = "java(displayName(user, profile))")
     @Mapping(target = "run", source = "profile.run")
     @Mapping(target = "picture", source = "profile.avatarUrl")
-    @Mapping(target = "newsletterOptIn", expression = "java(profile == null || profile.isNewsletterOptIn())")
-    @Mapping(target = "priceAlertsOptIn", expression = "java(profile != null && profile.isPriceAlertsOptIn())")
     @Mapping(target = "authProvider", source = "authProvider")
     UserResponse toResponse(User user, UserProfile profile, String authProvider);
 
@@ -43,8 +41,6 @@ public interface UserMapper {
     @Mapping(target = "regionName", source = "address.comuna.region.name")
     @Mapping(target = "comunaId", source = "address.comuna.id")
     @Mapping(target = "comunaName", source = "address.comuna.name")
-    @Mapping(target = "newsletterOptIn", expression = "java(profile == null || profile.isNewsletterOptIn())")
-    @Mapping(target = "priceAlertsOptIn", expression = "java(profile != null && profile.isPriceAlertsOptIn())")
     AdminUserResponse toAdminResponse(User user, UserProfile profile, Address address);
 
     default String displayName(User user, UserProfile profile) {

@@ -8,7 +8,6 @@ import com.groove33.backend.dto.response.UserResponse;
 import com.groove33.backend.entity.Address;
 import com.groove33.backend.entity.AuthProvider;
 import com.groove33.backend.entity.Comuna;
-import com.groove33.backend.entity.NewsletterSubscriber;
 import com.groove33.backend.entity.OAuthIdentity;
 import com.groove33.backend.entity.RefreshToken;
 import com.groove33.backend.entity.Region;
@@ -19,7 +18,6 @@ import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.UserMapper;
 import com.groove33.backend.repository.AddressRepository;
 import com.groove33.backend.repository.ComunaRepository;
-import com.groove33.backend.repository.NewsletterSubscriberRepository;
 import com.groove33.backend.repository.OAuthIdentityRepository;
 import com.groove33.backend.repository.RefreshTokenRepository;
 import com.groove33.backend.repository.RegionRepository;
@@ -48,7 +46,6 @@ public class AuthService {
     private final RegionRepository regionRepository;
     private final ComunaRepository comunaRepository;
     private final AddressRepository addressRepository;
-    private final NewsletterSubscriberRepository newsletterRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final UserMapper userMapper;
@@ -82,14 +79,11 @@ public class AuthService {
                 .lastName(request.lastName().trim())
                 .phone(request.phone())
                 .birthDate(request.birthDate())
-                .newsletterOptIn(request.newsletterOptIn())
-                .priceAlertsOptIn(request.priceAlertsOptIn())
                 .createdAt(Instant.now())
                 .updatedAt(Instant.now())
                 .build());
 
         upsertDefaultAddress(user, comuna, request.address(), request.firstName(), request.phone());
-        upsertNewsletter(user, request.newsletterOptIn());
 
         return issue(user, profile, userAgent, ip);
     }
@@ -213,12 +207,9 @@ public class AuthService {
         profile.setLastName(request.lastName().trim());
         profile.setPhone(request.phone());
         profile.setBirthDate(request.birthDate());
-        profile.setNewsletterOptIn(request.newsletterOptIn());
-        profile.setPriceAlertsOptIn(request.priceAlertsOptIn());
         profile.setUpdatedAt(Instant.now());
         profileRepository.save(profile);
         upsertDefaultAddress(user, comuna, request.address(), request.firstName(), request.phone());
-        upsertNewsletter(user, request.newsletterOptIn());
         user.setProfileCompleted(true);
         userRepository.save(user);
         return toResponse(user, profile);
@@ -274,8 +265,6 @@ public class AuthService {
         if (profile == null) {
             profile = profileRepository.save(UserProfile.builder()
                     .user(user)
-                    .newsletterOptIn(true)
-                    .priceAlertsOptIn(false)
                     .createdAt(Instant.now())
                     .updatedAt(Instant.now())
                     .build());
@@ -291,10 +280,6 @@ public class AuthService {
         }
         profile.setUpdatedAt(Instant.now());
         profileRepository.save(profile);
-
-        if (newUser) {
-            upsertNewsletter(user, true);
-        }
 
         return issue(user, profile, userAgent, ip);
     }
@@ -334,17 +319,6 @@ public class AuthService {
         address.setPhone(phone);
         address.setDefault(true);
         addressRepository.save(address);
-    }
-
-    private void upsertNewsletter(User user, boolean subscribed) {
-        NewsletterSubscriber subscriber = newsletterRepository.findByEmailIgnoreCase(user.getEmail())
-                .orElseGet(() -> NewsletterSubscriber.builder()
-                        .email(user.getEmail())
-                        .user(user)
-                        .build());
-        subscriber.setUser(user);
-        subscriber.setUnsubscribedAt(subscribed ? null : Instant.now());
-        newsletterRepository.save(subscriber);
     }
 
     private Region findRegion(Long id) {

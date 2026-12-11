@@ -20,7 +20,6 @@ public class AppProperties {
     private Cookie cookie = new Cookie();
     private Seed seed = new Seed();
     private Fintoc fintoc = new Fintoc();
-    private Resend resend = new Resend();
     private R2 r2 = new R2();
     private DemoFulfillment demoFulfillment = new DemoFulfillment();
 
@@ -59,13 +58,6 @@ public class AppProperties {
         private String baseUrl = "https://api.fintoc.com";
         private String successUrl = "http://localhost:3000/pago/exitoso";
         private String cancelUrl = "http://localhost:3000/pago/fallido";
-    }
-
-    @Getter
-    @Setter
-    public static class Resend {
-        private String apiKey;
-        private String from = "Groove33 <onboarding@resend.dev>";
     }
 
     @Getter

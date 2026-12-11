@@ -40,8 +40,6 @@ public record AdminUserRequest(
         @NotBlank(message = "Dirección requerida")
         @Size(max = 300, message = "Máximo 300 caracteres")
         String address,
-        boolean active,
-        boolean newsletterOptIn,
-        boolean priceAlertsOptIn
+        boolean active
 ) {
 }

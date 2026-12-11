@@ -56,14 +56,6 @@ public class UserProfile {
     @Column(name = "avatar_url", length = 500)
     private String avatarUrl;
 
-    @Column(name = "newsletter_opt_in", nullable = false)
-    @Builder.Default
-    private boolean newsletterOptIn = true;
-
-    @Column(name = "price_alerts_opt_in", nullable = false)
-    @Builder.Default
-    private boolean priceAlertsOptIn = false;
-
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 

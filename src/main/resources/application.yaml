@@ -62,9 +62,6 @@ app:
     base-url: ${FINTOC_API_URL:https://api.fintoc.com}
     success-url: ${FINTOC_SUCCESS_URL:http://localhost:3000/pago/exitoso}
     cancel-url: ${FINTOC_CANCEL_URL:http://localhost:3000/pago/fallido}
-  resend:
-    api-key: ${RESEND_API_KEY:}
-    from: ${RESEND_FROM:Groove33 <onboarding@resend.dev>}
   r2:
     account-id: ${R2_ACCOUNT_ID:}
     access-key-id: ${R2_ACCESS_KEY_ID:}

@@ -8,7 +8,6 @@ import com.groove33.backend.entity.Category;
 import com.groove33.backend.entity.Comuna;
 import com.groove33.backend.entity.ContactMessage;
 import com.groove33.backend.entity.ContactStatus;
-import com.groove33.backend.entity.NewsletterSubscriber;
 import com.groove33.backend.entity.Order;
 import com.groove33.backend.entity.OrderItem;
 import com.groove33.backend.entity.OrderStatus;
@@ -26,7 +25,6 @@ import com.groove33.backend.repository.BlogPostRepository;
 import com.groove33.backend.repository.CategoryRepository;
 import com.groove33.backend.repository.ComunaRepository;
 import com.groove33.backend.repository.ContactMessageRepository;
-import com.groove33.backend.repository.NewsletterSubscriberRepository;
 import com.groove33.backend.repository.OrderRepository;
 import com.groove33.backend.repository.PaymentRepository;
 import com.groove33.backend.repository.ProductRepository;
@@ -69,7 +67,6 @@ public class DataInitializer implements ApplicationRunner {
     private final BlogPostRepository blogRepository;
     private final OrderRepository orderRepository;
     private final PaymentRepository paymentRepository;
-    private final NewsletterSubscriberRepository newsletterRepository;
     private final ContactMessageRepository contactRepository;
     private final PasswordEncoder passwordEncoder;
 
@@ -100,8 +97,6 @@ public class DataInitializer implements ApplicationRunner {
                 "187654321", "Frecuencia", "Austral", comuna, "Frecuencia Austral");
         User client = createUser("cliente@gmail.com", "Cliente1", Role.CLIENTE,
                 "123456785", "Nico", "Pérez", comuna, null);
-        newsletter(client);
-        newsletter(admin);
 
         Map<String, User> sellers = Map.of(
                 "vendor1", vendor1,
@@ -166,8 +161,6 @@ public class DataInitializer implements ApplicationRunner {
                 .lastName(lastName)
                 .companyName(companyName)
                 .phone("+56912345678")
-                .newsletterOptIn(true)
-                .priceAlertsOptIn(false)
                 .createdAt(Instant.now())
                 .updatedAt(Instant.now())
                 .build());
@@ -182,13 +175,6 @@ public class DataInitializer implements ApplicationRunner {
                 .isDefault(true)
                 .build());
         return user;
-    }
-
-    private void newsletter(User user) {
-        newsletterRepository.save(NewsletterSubscriber.builder()
-                .email(user.getEmail())
-                .user(user)
-                .build());
     }
 
     private Map<String, Product> seedProducts(Map<String, User> sellers) throws Exception {

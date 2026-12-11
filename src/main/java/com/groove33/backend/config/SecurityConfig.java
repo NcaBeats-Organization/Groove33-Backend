@@ -79,7 +79,7 @@ public class SecurityConfig {
                                 "/api/v1/products/**", "/api/v1/categories/**",
                                 "/api/v1/blogs/**", "/api/v1/regions/**", "/api/v1/comunas/**",
                                 "/api/v1/shipping/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/contact", "/api/v1/newsletter").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/contact").permitAll()
                         .requestMatchers("/api/v1/cart/**").hasRole("CLIENTE")
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/vendor/**").hasAnyRole("ADMIN", "VENDEDOR")

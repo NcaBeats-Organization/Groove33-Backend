@@ -28,8 +28,6 @@ public record CompleteProfileRequest(
         Long comunaId,
         @NotBlank(message = "Dirección requerida")
         @Size(max = 300, message = "Máximo 300 caracteres")
-        String address,
-        boolean newsletterOptIn,
-        boolean priceAlertsOptIn
+        String address
 ) {
 }

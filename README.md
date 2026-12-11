@@ -68,21 +68,6 @@ Scopes disponibles: `PRODUCT_COVER`, `CATEGORY_IMAGE`, `BLOG_COVER`.
 Tipos permitidos: JPG, PNG, WebP y AVIF. Máximo 10 MB.
 El bucket debe permitir `PUT` desde el origen del frontend.
 
-### Resend
-
-El newsletter se guarda en PostgreSQL y se sincroniza con Resend.
-
-```env
-RESEND_API_KEY=re_...
-RESEND_FROM=Groove33 <newsletter@tudominio.cl>
-```
-
-- Verifica el dominio en Resend antes de usarlo con suscriptores reales.
-- Con `onboarding@resend.dev` solo se puede enviar al correo de la cuenta Resend.
-- Al suscribirse se crea/actualiza el contacto y se envía un correo de bienvenida.
-- Si Resend falla o no está configurado, la suscripción igual queda guardada.
-- `POST /api/v1/newsletter` devuelve `{ "emailSent": true|false }`.
-
 ### Fintoc
 
 - `FINTOC_API_KEY=sk_test_...` para sandbox.
@@ -124,7 +109,7 @@ desde el CDN de Deezer; las antiguas permanecen en R2.
 ## Roles y permisos
 
 - Público: catálogo, categorías, blogs publicados, regiones/comunas, contacto,
-  newsletter, login/registro, refresh y webhook Fintoc.
+  login/registro, refresh y webhook Fintoc.
 - `CLIENTE`: perfil, carrito, pedidos propios y direcciones.
 - `VENDEDOR`: CRUD de sus propios productos/stock, pedidos con sus discos.
 - `ADMIN`: usuarios, roles, catálogo completo, pedidos, blogs y dashboard.
@@ -145,7 +130,7 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 - `GET/POST/PUT/DELETE /api/v1/cart`
 - `POST /api/v1/orders`, `GET /api/v1/orders`, `/orders/{orderNumber}`
 - `GET/POST/PUT/DELETE /api/v1/addresses`
-- `POST /api/v1/contact`, `/newsletter`
+- `POST /api/v1/contact`
 - `GET /api/v1/admin/dashboard`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/blogs`
 - `GET /api/v1/vendor/dashboard`, `/vendor/products`, `/vendor/orders`
 - `POST /api/v1/webhooks/fintoc`

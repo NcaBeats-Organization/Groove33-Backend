@@ -15,8 +15,6 @@ public record UserResponse(
         String picture,
         String authProvider,
         boolean profileCompleted,
-        boolean newsletterOptIn,
-        boolean priceAlertsOptIn,
         Instant createdAt
 ) {
 }

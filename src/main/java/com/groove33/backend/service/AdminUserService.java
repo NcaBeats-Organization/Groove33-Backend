@@ -5,7 +5,6 @@ import com.groove33.backend.dto.request.AdminUserRequest;
 import com.groove33.backend.dto.response.AdminUserResponse;
 import com.groove33.backend.entity.Address;
 import com.groove33.backend.entity.Comuna;
-import com.groove33.backend.entity.NewsletterSubscriber;
 import com.groove33.backend.entity.Region;
 import com.groove33.backend.entity.Role;
 import com.groove33.backend.entity.User;
@@ -14,7 +13,6 @@ import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.UserMapper;
 import com.groove33.backend.repository.AddressRepository;
 import com.groove33.backend.repository.ComunaRepository;
-import com.groove33.backend.repository.NewsletterSubscriberRepository;
 import com.groove33.backend.repository.RefreshTokenRepository;
 import com.groove33.backend.repository.RegionRepository;
 import com.groove33.backend.repository.UserProfileRepository;
@@ -38,7 +36,6 @@ public class AdminUserService {
     private final AddressRepository addressRepository;
     private final RegionRepository regionRepository;
     private final ComunaRepository comunaRepository;
-    private final NewsletterSubscriberRepository newsletterRepository;
     private final RefreshTokenRepository refreshTokenRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
@@ -84,8 +81,6 @@ public class AdminUserService {
                 .lastName(request.lastName().trim())
                 .phone(request.phone())
                 .birthDate(request.birthDate())
-                .newsletterOptIn(request.newsletterOptIn())
-                .priceAlertsOptIn(request.priceAlertsOptIn())
                 .createdAt(Instant.now())
                 .updatedAt(Instant.now())
                 .build());
@@ -101,7 +96,6 @@ public class AdminUserService {
                     .isDefault(true)
                     .build());
         }
-        upsertNewsletter(user, request.newsletterOptIn());
         return userMapper.toAdminResponse(user, profile, address);
     }
 
@@ -139,8 +133,6 @@ public class AdminUserService {
         profile.setLastName(request.lastName().trim());
         if (request.phone() != null) profile.setPhone(request.phone());
         if (request.birthDate() != null) profile.setBirthDate(request.birthDate());
-        profile.setNewsletterOptIn(request.newsletterOptIn());
-        profile.setPriceAlertsOptIn(request.priceAlertsOptIn());
         profile.setUpdatedAt(Instant.now());
         profileRepository.save(profile);
 
@@ -158,7 +150,6 @@ public class AdminUserService {
             address.setPhone(request.phone());
             addressRepository.save(address);
         }
-        upsertNewsletter(user, request.newsletterOptIn());
         return userMapper.toAdminResponse(user, profile, address);
     }
 
@@ -190,14 +181,6 @@ public class AdminUserService {
             throw ApiException.badRequest("invalid_comuna", "La comuna no pertenece a la región.");
         }
         return comuna;
-    }
-
-    private void upsertNewsletter(User user, boolean subscribed) {
-        NewsletterSubscriber subscriber = newsletterRepository.findByEmailIgnoreCase(user.getEmail())
-                .orElseGet(() -> NewsletterSubscriber.builder().email(user.getEmail()).user(user).build());
-        subscriber.setUser(user);
-        subscriber.setUnsubscribedAt(subscribed ? null : Instant.now());
-        newsletterRepository.save(subscriber);
     }
 
     private String normalizeRun(String run) {
