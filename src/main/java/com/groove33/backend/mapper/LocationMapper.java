@@ -21,5 +21,6 @@ public interface LocationMapper {
     @Mapping(target = "regionName", source = "comuna.region.name")
     @Mapping(target = "comunaId", source = "comuna.id")
     @Mapping(target = "comunaName", source = "comuna.name")
+    @Mapping(target = "isDefault", expression = "java(address.isDefault())")
     AddressResponse toResponse(Address address);
 }

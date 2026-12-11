@@ -491,6 +491,16 @@ class ApiFlowIntegrationTest {
     }
 
     @Test
+    void addressResponseKeepsDefaultFlagAndRecipient() throws Exception {
+        Cookie[] clientCookies = login("cliente@gmail.com", "Cliente1");
+
+        mockMvc.perform(get("/api/v1/addresses").cookie(clientCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].isDefault").value(true))
+                .andExpect(jsonPath("$[0].recipient").value("Nico Pérez"));
+    }
+
+    @Test
     void rejectsDisallowedDomainForNormalLogin() throws Exception {
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)

@@ -84,7 +84,8 @@ public class AuthService {
                 .updatedAt(Instant.now())
                 .build());
 
-        upsertDefaultAddress(user, comuna, request.address(), request.firstName(), request.phone());
+        upsertDefaultAddress(user, comuna, request.address(),
+                (request.firstName().trim() + " " + request.lastName().trim()).trim(), request.phone());
 
         return issue(user, profile, userAgent, ip);
     }
@@ -237,7 +238,8 @@ public class AuthService {
         profile.setBirthDate(request.birthDate());
         profile.setUpdatedAt(Instant.now());
         profileRepository.save(profile);
-        upsertDefaultAddress(user, comuna, request.address(), request.firstName(), request.phone());
+        upsertDefaultAddress(user, comuna, request.address(),
+                (request.firstName().trim() + " " + request.lastName().trim()).trim(), request.phone());
         user.setProfileCompleted(true);
         userRepository.save(user);
         return toResponse(user, profile);

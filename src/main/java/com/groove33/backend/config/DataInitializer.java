@@ -21,6 +21,7 @@ import com.groove33.backend.entity.Role;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.entity.UserProfile;
 import com.groove33.backend.repository.AddressRepository;
+import com.groove33.backend.service.ShippingService;
 import com.groove33.backend.repository.BlogPostRepository;
 import com.groove33.backend.repository.CategoryRepository;
 import com.groove33.backend.repository.ComunaRepository;
@@ -69,6 +70,7 @@ public class DataInitializer implements ApplicationRunner {
     private final OrderRepository orderRepository;
     private final PaymentRepository paymentRepository;
     private final ContactMessageRepository contactRepository;
+    private final ShippingService shippingService;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -300,6 +302,7 @@ public class DataInitializer implements ApplicationRunner {
         if (product == null) return;
         BigDecimal unit = product.getPrice();
         BigDecimal subtotal = unit.multiply(BigDecimal.valueOf(1));
+        BigDecimal shipping = shippingService.costFor(subtotal);
         boolean paid = status == OrderStatus.PAID || status == OrderStatus.PREPARING
                 || status == OrderStatus.SHIPPED || status == OrderStatus.IN_TRANSIT
                 || status == OrderStatus.DELIVERED;
@@ -312,8 +315,8 @@ public class DataInitializer implements ApplicationRunner {
                 .trackingCode(paid ? "G33-TRK-" + number.replaceFirst("^G33-", "") : null)
                 .estimatedDeliveryAt(paid ? now.plus(3, ChronoUnit.DAYS) : null)
                 .subtotal(subtotal)
-                .shippingCost(BigDecimal.ZERO)
-                .total(subtotal)
+                .shippingCost(shipping)
+                .total(subtotal.add(shipping))
                 .shippingRecipient("Nico Pérez")
                 .shippingPhone("+56912345678")
                 .shippingAddress("Av. Providencia 1234, Depto 3")
@@ -348,7 +351,7 @@ public class DataInitializer implements ApplicationRunner {
                     .order(saved)
                     .provider("FINTOC")
                     .status(PaymentStatus.SUCCEEDED)
-                    .amount(subtotal)
+                    .amount(subtotal.add(shipping))
                     .currency("CLP")
                     .paidAt(now)
                     .rawResponse("{\"seed\":true}")
