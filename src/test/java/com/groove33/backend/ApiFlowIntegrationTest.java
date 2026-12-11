@@ -411,7 +411,6 @@ class ApiFlowIntegrationTest {
                                 {
                                   "email": "con-direccion@duoc.cl",
                                   "password": "Clave123",
-                                  "role": "CLIENTE",
                                   "run": "200000005",
                                   "firstName": "Con",
                                   "lastName": "Dirección",
@@ -426,6 +425,32 @@ class ApiFlowIntegrationTest {
                 .andExpect(jsonPath("$.email").value("con-direccion@duoc.cl"))
                 .andExpect(jsonPath("$.profileCompleted").value(true))
                 .andExpect(jsonPath("$.address").value("Av. Prueba 123"));
+    }
+
+    @Test
+    @Transactional
+    void adminCanCreateVendorWithCompanyName() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+
+        mockMvc.perform(post("/api/v1/admin/vendors")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "email": "nueva-tienda@duoc.cl",
+                                  "password": "Clave123",
+                                  "run": "200000005",
+                                  "companyName": "Nueva Tienda",
+                                  "firstName": "Nueva",
+                                  "lastName": "Tienda",
+                                  "phone": "+56922222222",
+                                  "active": true
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("nueva-tienda@duoc.cl"))
+                .andExpect(jsonPath("$.role").value("VENDEDOR"))
+                .andExpect(jsonPath("$.companyName").value("Nueva Tienda"));
     }
 
     @Test

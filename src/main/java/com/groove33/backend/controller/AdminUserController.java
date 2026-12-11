@@ -1,7 +1,7 @@
 package com.groove33.backend.controller;
 
 import com.groove33.backend.common.PageResponse;
-import com.groove33.backend.dto.request.AdminUserRequest;
+import com.groove33.backend.dto.request.AdminClientRequest;
 import com.groove33.backend.dto.response.AdminUserResponse;
 import com.groove33.backend.service.AdminUserService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -39,14 +39,14 @@ public class AdminUserController {
     }
 
     @PostMapping
-    public ResponseEntity<AdminUserResponse> create(@Valid @RequestBody AdminUserRequest request) {
-        return ResponseEntity.ok(adminUserService.create(request));
+    public ResponseEntity<AdminUserResponse> create(@Valid @RequestBody AdminClientRequest request) {
+        return ResponseEntity.ok(adminUserService.createClient(request));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<AdminUserResponse> update(@PathVariable Long id,
-                                                    @Valid @RequestBody AdminUserRequest request) {
-        return ResponseEntity.ok(adminUserService.update(id, request));
+                                                    @Valid @RequestBody AdminClientRequest request) {
+        return ResponseEntity.ok(adminUserService.updateClient(id, request));
     }
 
     @DeleteMapping("/{id}")

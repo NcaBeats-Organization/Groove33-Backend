@@ -112,7 +112,8 @@ desde el CDN de Deezer; las antiguas permanecen en R2.
   login/registro, refresh y webhook Fintoc.
 - `CLIENTE`: perfil, carrito, pedidos propios y direcciones.
 - `VENDEDOR`: CRUD de sus propios productos/stock, pedidos con sus discos.
-- `ADMIN`: usuarios, roles, catálogo completo, pedidos, blogs y dashboard.
+- `ADMIN`: usuarios, vendedores, catálogo completo, pedidos, blogs y dashboard.
+  Las cuentas ADMIN se asignan desde la base de datos o el backend; no se crean desde el panel.
 
 Todo producto debe tener un vendedor. El admin debe seleccionarlo al crear el
 producto; después no puede editar productos con vendedor, solo suspenderlos.
@@ -131,7 +132,7 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 - `POST /api/v1/orders`, `GET /api/v1/orders`, `/orders/{orderNumber}`
 - `GET/POST/PUT/DELETE /api/v1/addresses`
 - `POST /api/v1/contact`
-- `GET /api/v1/admin/dashboard`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/blogs`
+- `GET /api/v1/admin/dashboard`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/vendors`, `/admin/blogs`
 - `GET /api/v1/vendor/dashboard`, `/vendor/products`, `/vendor/orders`
 - `POST /api/v1/webhooks/fintoc`
 
