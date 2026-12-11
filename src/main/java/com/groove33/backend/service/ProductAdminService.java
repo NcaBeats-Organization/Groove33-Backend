@@ -12,22 +12,30 @@ import com.groove33.backend.entity.Role;
 import com.groove33.backend.entity.User;
 import com.groove33.backend.exception.ApiException;
 import com.groove33.backend.mapper.ProductMapper;
+import com.groove33.backend.repository.CartItemRepository;
 import com.groove33.backend.repository.CategoryRepository;
+import com.groove33.backend.repository.OrderRepository;
 import com.groove33.backend.repository.ProductRepository;
 import com.groove33.backend.repository.ProductTrackRepository;
 import com.groove33.backend.repository.UserRepository;
+import com.groove33.backend.upload.UploadScope;
+import com.groove33.backend.upload.UploadService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ProductAdminService {
@@ -37,6 +45,9 @@ public class ProductAdminService {
     private final UserRepository userRepository;
     private final ProductTrackRepository productTrackRepository;
     private final ProductMapper productMapper;
+    private final OrderRepository orderRepository;
+    private final CartItemRepository cartItemRepository;
+    private final UploadService uploadService;
 
     @Transactional(readOnly = true)
     public PageResponse<ProductSummaryResponse> vendorList(Long sellerId, String q, int page, int size) {
@@ -85,7 +96,9 @@ public class ProductAdminService {
                 .seller(seller)
                 .build();
         addTracks(product, request);
-        return productMapper.toResponse(productRepository.save(product));
+        Product saved = productRepository.save(product);
+        uploadService.markLinked(saved.getImageUrl());
+        return productMapper.toResponse(saved);
     }
 
     @Transactional
@@ -94,6 +107,7 @@ public class ProductAdminService {
         if (admin && product.getSeller() != null) {
             throw ApiException.forbidden("Los productos con vendedor solo pueden ser editados por el vendedor.");
         }
+        String previousImageUrl = product.getImageUrl();
         product.setTitle(request.title().trim());
         product.setArtist(request.artist().trim());
         product.setDescription(request.description());
@@ -124,7 +138,12 @@ public class ProductAdminService {
             product.getTracks().clear();
             addTracks(product, request);
         }
-        return productMapper.toResponse(productRepository.save(product));
+        Product saved = productRepository.save(product);
+        uploadService.markLinked(saved.getImageUrl());
+        if (previousImageUrl != null && !previousImageUrl.equals(saved.getImageUrl())) {
+            afterCommit(() -> uploadService.deleteIfUnreferenced(UploadScope.PRODUCT_COVER, previousImageUrl));
+        }
+        return productMapper.toResponse(saved);
     }
 
     @Transactional
@@ -140,8 +159,19 @@ public class ProductAdminService {
     @Transactional
     public void delete(Long id, Long currentUserId, boolean admin) {
         Product product = owned(id, currentUserId, admin);
+        String imageUrl = product.getImageUrl();
+        boolean hasOrders = orderRepository.countItemsByProductId(id) > 0;
+        cartItemRepository.deleteByProductId(id);
+        if (hasOrders) {
+            uploadService.markLinked(imageUrl);
+        } else {
+            product.setImageUrl(null);
+        }
         product.setDeletedAt(Instant.now());
         productRepository.save(product);
+        if (!hasOrders && imageUrl != null) {
+            afterCommit(() -> uploadService.deleteIfUnreferenced(UploadScope.PRODUCT_COVER, imageUrl));
+        }
     }
 
     private Product owned(Long id, Long currentUserId, boolean admin) {
@@ -207,6 +237,23 @@ public class ProductAdminService {
     private User user(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
+    }
+
+    private void afterCommit(Runnable action) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    try {
+                        action.run();
+                    } catch (RuntimeException exception) {
+                        log.warn("No se pudo completar el borrado de la imagen anterior", exception);
+                    }
+                }
+            });
+        } else {
+            action.run();
+        }
     }
 
     private void addTracks(Product product, ProductRequest request) {

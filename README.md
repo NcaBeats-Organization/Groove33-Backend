@@ -59,6 +59,9 @@ R2_SECRET_ACCESS_KEY=
 R2_BUCKET=groove33-vinyl-images
 R2_PUBLIC_BASE_URL=https://pub-...r2.dev
 R2_UPLOAD_EXPIRATION_MINUTES=10
+UPLOAD_CLEANUP_ENABLED=true
+UPLOAD_CLEANUP_AFTER=24h
+UPLOAD_CLEANUP_INTERVAL_MS=3600000
 ```
 
 - `POST /api/v1/uploads/presign`
@@ -66,7 +69,19 @@ R2_UPLOAD_EXPIRATION_MINUTES=10
 
 Scopes disponibles: `PRODUCT_COVER`, `CATEGORY_IMAGE`, `BLOG_COVER`.
 Tipos permitidos: JPG, PNG, WebP y AVIF. Máximo 10 MB.
-El bucket debe permitir `PUT` desde el origen del frontend.
+El bucket debe permitir `PUT` y el header `Content-Type` desde el origen del frontend.
+
+El backend registra cada subida en `upload_assets`:
+
+- al reemplazar una imagen de producto o blog, borra la anterior de R2;
+- al eliminar un producto sin pedidos, borra su imagen;
+- al eliminar un producto con pedidos, conserva la imagen para el historial;
+- al eliminar un blog, borra su portada;
+- un job borra los uploads que nunca se vincularon después de `UPLOAD_CLEANUP_AFTER`.
+
+Si corrés con `./mvnw spring-boot:run`, `.env` no se carga solo. Usá Docker Compose
+o exportá las variables (`set -a; source .env; set +a`). Los valores con espacios
+deben ir entre comillas en `.env` para que `source` funcione.
 
 ### Fintoc
 

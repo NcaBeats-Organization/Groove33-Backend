@@ -13,6 +13,7 @@ public interface BlogPostRepository extends JpaRepository<BlogPost, Long> {
     Optional<BlogPost> findBySlugAndDeletedAtIsNull(String slug);
     Optional<BlogPost> findByIdAndDeletedAtIsNull(Long id);
     boolean existsBySlug(String slug);
+    boolean existsByImageUrl(String imageUrl);
 
     @Query("""
         select b from BlogPost b

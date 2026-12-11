@@ -69,6 +69,10 @@ app:
     bucket: ${R2_BUCKET:groove33-vinyl-images}
     public-base-url: ${R2_PUBLIC_BASE_URL:}
     upload-expiration-minutes: ${R2_UPLOAD_EXPIRATION_MINUTES:10}
+  uploads:
+    cleanup-enabled: ${UPLOAD_CLEANUP_ENABLED:true}
+    cleanup-after: ${UPLOAD_CLEANUP_AFTER:24h}
+    cleanup-interval-ms: ${UPLOAD_CLEANUP_INTERVAL_MS:3600000}
   demo-fulfillment:
     enabled: ${APP_DEMO_FULFILLMENT_ENABLED:true}
     poll-interval-ms: ${APP_DEMO_FULFILLMENT_POLL_MS:15000}

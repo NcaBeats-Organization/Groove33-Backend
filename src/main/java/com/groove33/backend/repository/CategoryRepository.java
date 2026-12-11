@@ -10,4 +10,5 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     List<Category> findAllByActiveTrueOrderByPositionAsc();
     Optional<Category> findBySlugAndActiveTrue(String slug);
     Optional<Category> findByNameIgnoreCase(String name);
+    boolean existsByImageUrl(String imageUrl);
 }

@@ -87,4 +87,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findVendorPaidSince(@Param("sellerId") Long sellerId, @Param("from") Instant from);
 
     long countByStatus(OrderStatus status);
+
+    @Query("select count(i) from Order o join o.items i where i.product.id = :productId")
+    long countItemsByProductId(@Param("productId") Long productId);
 }

@@ -21,6 +21,7 @@ public class AppProperties {
     private Seed seed = new Seed();
     private Fintoc fintoc = new Fintoc();
     private R2 r2 = new R2();
+    private Uploads uploads = new Uploads();
     private DemoFulfillment demoFulfillment = new DemoFulfillment();
 
     @Getter
@@ -69,6 +70,14 @@ public class AppProperties {
         private String bucket = "groove33-vinyl-images";
         private String publicBaseUrl;
         private long uploadExpirationMinutes = 10;
+    }
+
+    @Getter
+    @Setter
+    public static class Uploads {
+        private boolean cleanupEnabled = true;
+        private Duration cleanupAfter = Duration.ofHours(24);
+        private long cleanupIntervalMs = 3_600_000;
     }
 
     @Getter

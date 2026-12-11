@@ -7,6 +7,7 @@ import com.groove33.backend.upload.R2UploadService;
 import com.groove33.backend.upload.UploadScope;
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class R2UploadServiceTest {
@@ -50,6 +51,28 @@ class R2UploadServiceTest {
                 UploadScope.PRODUCT_COVER, "image/webp", 11L * 1024 * 1024, Role.ADMIN))
                 .isInstanceOf(ApiException.class)
                 .hasMessageContaining("tamaño permitido");
+    }
+
+    @Test
+    void extractsOnlyManagedUploadUrls() {
+        R2UploadService service = new R2UploadService(configuredProperties());
+
+        assertThat(service.extractManagedKey(
+                UploadScope.PRODUCT_COVER,
+                "https://cdn.example.com/products/covers/11111111-1111-1111-1111-111111111111.webp"))
+                .isEqualTo("products/covers/11111111-1111-1111-1111-111111111111.webp");
+        assertThat(service.extractManagedKey(
+                UploadScope.PRODUCT_COVER,
+                "https://cdn.example.com/covers/G33-001.webp"))
+                .isNull();
+        assertThat(service.extractManagedKey(
+                UploadScope.BLOG_COVER,
+                "https://cdn.example.com/blogs/covers/mi-articulo.webp"))
+                .isNull();
+        assertThat(service.extractManagedKey(
+                UploadScope.PRODUCT_COVER,
+                "https://deezer.com/cover.jpg"))
+                .isNull();
     }
 
     private AppProperties configuredProperties() {

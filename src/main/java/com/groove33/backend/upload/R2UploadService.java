@@ -109,7 +109,7 @@ public class R2UploadService {
             String contentType = normalizeContentType(head.contentType());
             long size = head.contentLength() == null ? 0 : head.contentLength();
             if (!ALLOWED_TYPES.contains(contentType) || size <= 0 || size > scope.maxBytes()) {
-                delete(key);
+                deleteObject(key);
                 throw ApiException.badRequest("invalid_upload",
                         "El archivo subido no cumple con el tipo o tamaño permitido.");
             }
@@ -121,7 +121,37 @@ public class R2UploadService {
         }
     }
 
-    private void delete(String key) {
+    /**
+     * Borra un objeto previamente subido. No valida el rol: lo usan el ciclo de vida
+     * de productos/blogs y el job de limpieza, que ya verificaron el scope.
+     */
+    public void deleteKey(UploadScope scope, String key) {
+        requireConfigured();
+        requireValidKey(scope, key);
+        s3().deleteObject(DeleteObjectRequest.builder()
+                .bucket(properties.getR2().getBucket())
+                .key(key)
+                .build());
+    }
+
+    /**
+     * Extrae la key solo si la URL pertenece al prefijo gestionado del scope.
+     * Devuelve null para URLs externas o para seeds con nombre no UUID.
+     */
+    public String extractManagedKey(UploadScope scope, String publicUrl) {
+        AppProperties.R2 r2 = properties.getR2();
+        if (publicUrl == null || r2.getPublicBaseUrl() == null || r2.getPublicBaseUrl().isBlank()) {
+            return null;
+        }
+        String base = r2.getPublicBaseUrl().replaceAll("/+$", "");
+        String prefix = base + "/" + scope.prefix() + "/";
+        String clean = publicUrl.split("[?#]", 2)[0];
+        if (!clean.startsWith(prefix)) return null;
+        String key = clean.substring(base.length() + 1);
+        return isValidKey(scope, key) ? key : null;
+    }
+
+    private void deleteObject(String key) {
         try {
             s3().deleteObject(DeleteObjectRequest.builder()
                     .bucket(properties.getR2().getBucket())
@@ -145,11 +175,15 @@ public class R2UploadService {
     }
 
     private void requireValidKey(UploadScope scope, String key) {
-        String pattern = "^" + Pattern.quote(scope.prefix())
-                + "/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\.(jpg|jpeg|png|webp|avif)$";
-        if (key == null || !Pattern.matches(pattern, key)) {
+        if (!isValidKey(scope, key)) {
             throw ApiException.badRequest("invalid_upload_key", "La clave del archivo no es válida.");
         }
+    }
+
+    private boolean isValidKey(UploadScope scope, String key) {
+        String pattern = "^" + Pattern.quote(scope.prefix())
+                + "/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\.(jpg|jpeg|png|webp|avif)$";
+        return key != null && Pattern.matches(pattern, key);
     }
 
     private String normalizeContentType(String contentType) {

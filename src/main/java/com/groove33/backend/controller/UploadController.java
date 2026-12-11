@@ -5,7 +5,7 @@ import com.groove33.backend.dto.request.CompleteUploadRequest;
 import com.groove33.backend.dto.request.PresignUploadRequest;
 import com.groove33.backend.dto.response.CompletedUploadResponse;
 import com.groove33.backend.dto.response.PresignUploadResponse;
-import com.groove33.backend.upload.R2UploadService;
+import com.groove33.backend.upload.UploadService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Uploads")
 public class UploadController {
 
-    private final R2UploadService uploadService;
+    private final UploadService uploadService;
 
     @PostMapping("/presign")
     public ResponseEntity<PresignUploadResponse> presign(@Valid @RequestBody PresignUploadRequest request,
@@ -35,7 +35,8 @@ public class UploadController {
                 request.scope(),
                 request.contentType(),
                 request.size(),
-                CurrentUser.role(authentication)
+                CurrentUser.role(authentication),
+                CurrentUser.id(authentication)
         ));
     }
 
@@ -45,7 +46,8 @@ public class UploadController {
         return ResponseEntity.ok(uploadService.complete(
                 request.scope(),
                 request.key(),
-                CurrentUser.role(authentication)
+                CurrentUser.role(authentication),
+                CurrentUser.id(authentication)
         ));
     }
 }
