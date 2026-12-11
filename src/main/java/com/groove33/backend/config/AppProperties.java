@@ -43,6 +43,8 @@ public class AppProperties {
     public static class Cookie {
         private boolean secure = false;
         private String domain;
+        private String accessSameSite = "Lax";
+        private String refreshSameSite = "Strict";
     }
 
     @Getter

@@ -54,6 +54,8 @@ app:
   cookie:
     secure: ${COOKIE_SECURE:false}
     domain: ${COOKIE_DOMAIN:}
+    access-same-site: ${COOKIE_ACCESS_SAME_SITE:Lax}
+    refresh-same-site: ${COOKIE_REFRESH_SAME_SITE:Strict}
   seed:
     enabled: ${APP_SEED_ENABLED:false}
   fintoc:

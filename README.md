@@ -22,6 +22,10 @@ entity → repository → service → mapper → controller
 
 Incluye DTO request/response, validadores custom (`@ValidRun`, `@AllowedEmailDomain`), manejo global de errores y auditoría JPA.
 
+## Despliegue
+
+La guía para Vercel + Render + Neon está en [DEPLOY.md](DEPLOY.md).
+
 ## Configuración local
 
 1. Copia `.env.example` a `.env`.

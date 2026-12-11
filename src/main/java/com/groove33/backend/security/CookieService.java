@@ -29,23 +29,43 @@ public class CookieService {
     }
 
     private ResponseCookie.ResponseCookieBuilder accessCookie(String value) {
-        return baseCookie(ACCESS_COOKIE, value, properties.getJwt().getAccessTtlMs(), "/");
+        return baseCookie(
+                ACCESS_COOKIE,
+                value,
+                properties.getJwt().getAccessTtlMs(),
+                "/",
+                sameSite(properties.getCookie().getAccessSameSite(), "Lax")
+        );
     }
 
     private ResponseCookie.ResponseCookieBuilder refreshCookie(String value) {
-        return baseCookie(REFRESH_COOKIE, value, properties.getJwt().getRefreshTtlMs(), "/api/v1/auth");
+        return baseCookie(
+                REFRESH_COOKIE,
+                value,
+                properties.getJwt().getRefreshTtlMs(),
+                "/api/v1/auth",
+                sameSite(properties.getCookie().getRefreshSameSite(), "Strict")
+        );
     }
 
-    private ResponseCookie.ResponseCookieBuilder baseCookie(String name, String value, long ttlMs, String path) {
+    private ResponseCookie.ResponseCookieBuilder baseCookie(String name, String value, long ttlMs,
+                                                            String path, String sameSite) {
         ResponseCookie.ResponseCookieBuilder builder = ResponseCookie.from(name, value)
                 .httpOnly(true)
                 .secure(properties.getCookie().isSecure())
-                .sameSite(name.equals(REFRESH_COOKIE) ? "Strict" : "Lax")
+                .sameSite(sameSite)
                 .path(path)
                 .maxAge(Duration.ofMillis(ttlMs));
         if (properties.getCookie().getDomain() != null && !properties.getCookie().getDomain().isBlank()) {
             builder.domain(properties.getCookie().getDomain());
         }
         return builder;
+    }
+
+    private String sameSite(String value, String fallback) {
+        if (value == null || value.isBlank()) return fallback;
+        if (value.equalsIgnoreCase("None")) return "None";
+        if (value.equalsIgnoreCase("Strict")) return "Strict";
+        return "Lax";
     }
 }
