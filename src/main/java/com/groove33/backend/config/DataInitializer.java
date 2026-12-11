@@ -88,8 +88,7 @@ public class DataInitializer implements ApplicationRunner {
                 .filter(c -> c.getName().equals("Santiago"))
                 .findFirst().orElseThrow();
 
-        User admin = createUser("admin@duoc.cl", "Admin123", Role.ADMIN,
-                "190110222", "Administrador", "Groove33", comuna, null);
+        User admin = createAdmin("admin@duoc.cl", "Admin123");
         User vendor1 = createUser("vendedor1@duoc.cl", "Vende123", Role.VENDEDOR,
                 "186543211", "Surco", "Records", comuna, "Surco Records");
         User vendor2 = createUser("vendedor2@duoc.cl", "Vende456", Role.VENDEDOR,
@@ -146,6 +145,16 @@ public class DataInitializer implements ApplicationRunner {
             }
             position++;
         }
+    }
+
+    private User createAdmin(String email, String password) {
+        return userRepository.save(User.builder()
+                .email(email)
+                .passwordHash(passwordEncoder.encode(password))
+                .role(Role.ADMIN)
+                .emailVerified(true)
+                .profileCompleted(true)
+                .build());
     }
 
     private User createUser(String email, String password, Role role, String run, String firstName,

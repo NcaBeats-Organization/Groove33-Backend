@@ -4,6 +4,7 @@ import com.groove33.backend.common.CurrentUser;
 import com.groove33.backend.dto.request.CompleteProfileRequest;
 import com.groove33.backend.dto.request.LoginRequest;
 import com.groove33.backend.dto.request.RegisterRequest;
+import com.groove33.backend.dto.request.UpdateCredentialsRequest;
 import com.groove33.backend.dto.response.AuthResponse;
 import com.groove33.backend.dto.response.UserResponse;
 import com.groove33.backend.security.CookieService;
@@ -17,6 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -53,6 +55,14 @@ public class AuthController {
         AuthResult result = authService.login(request, httpRequest.getHeader("User-Agent"), clientIp(httpRequest));
         cookieService.addAuthCookies(response, result.accessToken(), result.refreshToken());
         return ResponseEntity.ok(new AuthResponse(result.user()));
+    }
+
+    @PutMapping("/credentials")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Actualizar email y contraseña del administrador")
+    public ResponseEntity<UserResponse> updateCredentials(@Valid @RequestBody UpdateCredentialsRequest request,
+                                                          Authentication authentication) {
+        return ResponseEntity.ok(authService.updateCredentials(CurrentUser.id(authentication), request));
     }
 
     @PostMapping("/refresh")

@@ -454,6 +454,43 @@ class ApiFlowIntegrationTest {
     }
 
     @Test
+    @Transactional
+    void adminCanUpdateOwnCredentials() throws Exception {
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+
+        mockMvc.perform(put("/api/v1/auth/credentials")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "email": "admin.actualizado@duoc.cl",
+                                  "currentPassword": "Admin123",
+                                  "newPassword": "Nueva123"
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("admin.actualizado@duoc.cl"));
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"admin.actualizado@duoc.cl\",\"password\":\"Nueva123\"}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"admin.actualizado@duoc.cl\",\"password\":\"Admin123\"}"))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(put("/api/v1/auth/credentials")
+                        .cookie(adminCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"email":"admin.actualizado@duoc.cl","currentPassword":"incorrecta"}
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void rejectsDisallowedDomainForNormalLogin() throws Exception {
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)

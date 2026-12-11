@@ -4,6 +4,7 @@ import com.groove33.backend.config.AppProperties;
 import com.groove33.backend.dto.request.CompleteProfileRequest;
 import com.groove33.backend.dto.request.LoginRequest;
 import com.groove33.backend.dto.request.RegisterRequest;
+import com.groove33.backend.dto.request.UpdateCredentialsRequest;
 import com.groove33.backend.dto.response.UserResponse;
 import com.groove33.backend.entity.Address;
 import com.groove33.backend.entity.AuthProvider;
@@ -105,6 +106,30 @@ public class AuthService {
     }
 
     @Transactional
+    public UserResponse updateCredentials(Long userId, UpdateCredentialsRequest request) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
+        if (user.getPasswordHash() == null) {
+            throw ApiException.badRequest("password_login", "Esta cuenta no usa contraseña.");
+        }
+        if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
+            throw ApiException.badRequest("invalid_current_password", "La contraseña actual no es correcta.");
+        }
+        String email = normalizeEmail(request.email());
+        userRepository.findByEmailIgnoreCase(email).ifPresent(existing -> {
+            if (!existing.getId().equals(userId)) {
+                throw ApiException.conflict("email_exists", "Ese correo ya está registrado.");
+            }
+        });
+        user.setEmail(email);
+        if (request.newPassword() != null && !request.newPassword().isBlank()) {
+            user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+        }
+        userRepository.save(user);
+        return toResponse(user, profileRepository.findById(userId).orElse(null));
+    }
+
+    @Transactional
     public AuthResult refresh(String refreshToken, String userAgent, String ip) {
         if (refreshToken == null || refreshToken.isBlank()) {
             throw ApiException.unauthorized("Sesión expirada.");
@@ -190,6 +215,9 @@ public class AuthService {
     public UserResponse completeProfile(Long userId, CompleteProfileRequest request) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> ApiException.notFound("Usuario no encontrado."));
+        if (user.getRole() == Role.ADMIN) {
+            throw ApiException.badRequest("admin_profile", "La cuenta de administrador solo tiene datos de acceso.");
+        }
         String run = normalizeRun(request.run());
         profileRepository.findByRun(run).ifPresent(existing -> {
             if (!existing.getUserId().equals(userId)) {

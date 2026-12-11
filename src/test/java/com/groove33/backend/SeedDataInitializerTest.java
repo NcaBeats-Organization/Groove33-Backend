@@ -3,12 +3,14 @@ package com.groove33.backend;
 import com.groove33.backend.entity.Category;
 import com.groove33.backend.entity.Comuna;
 import com.groove33.backend.entity.Region;
+import com.groove33.backend.repository.AddressRepository;
 import com.groove33.backend.repository.BlogPostRepository;
 import com.groove33.backend.repository.CategoryRepository;
 import com.groove33.backend.repository.ComunaRepository;
 import com.groove33.backend.repository.OrderRepository;
 import com.groove33.backend.repository.ProductRepository;
 import com.groove33.backend.repository.RegionRepository;
+import com.groove33.backend.repository.UserProfileRepository;
 import com.groove33.backend.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.ApplicationRunner;
@@ -37,6 +39,10 @@ class SeedDataInitializerTest {
     private OrderRepository orderRepository;
     @Autowired
     private CategoryRepository categoryRepository;
+    @Autowired
+    private UserProfileRepository userProfileRepository;
+    @Autowired
+    private AddressRepository addressRepository;
 
     @Test
     void seedsFrontendData() {
@@ -54,6 +60,10 @@ class SeedDataInitializerTest {
         assertThat(productRepository.findBySku("G33-088")).isPresent();
         assertThat(categoryRepository.findBySlugAndActiveTrue("metal")).isPresent();
         assertThat(categoryRepository.findBySlugAndActiveTrue("clasica")).isEmpty();
+
+        var admin = userRepository.findByEmailIgnoreCase("admin@duoc.cl").orElseThrow();
+        assertThat(userProfileRepository.findById(admin.getId())).isEmpty();
+        assertThat(addressRepository.findByUserIdAndIsDefaultTrue(admin.getId())).isEmpty();
     }
 
     @TestConfiguration

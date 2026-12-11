@@ -113,7 +113,8 @@ desde el CDN de Deezer; las antiguas permanecen en R2.
 - `CLIENTE`: perfil, carrito, pedidos propios y direcciones.
 - `VENDEDOR`: CRUD de sus propios productos/stock, pedidos con sus discos.
 - `ADMIN`: usuarios, vendedores, catálogo completo, pedidos, blogs y dashboard.
-  Las cuentas ADMIN se asignan desde la base de datos o el backend; no se crean desde el panel.
+  Las cuentas ADMIN solo tienen datos de acceso (email/contraseña), se asignan desde la
+  base de datos o el backend y no se crean desde el panel.
 
 Todo producto debe tener un vendedor. El admin debe seleccionarlo al crear el
 producto; después no puede editar productos con vendedor, solo suspenderlos.
@@ -124,6 +125,7 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 
 - `POST /api/v1/auth/register`, `/login`, `/refresh`, `/logout`
 - `GET /api/v1/auth/me`, `PUT /api/v1/auth/profile`, `DELETE /api/v1/auth/account`
+- `PUT /api/v1/auth/credentials` (solo ADMIN: email y contraseña propios)
 - `GET /api/v1/products`, `/products/{slug}`, `/products/featured`
 - `GET /api/v1/categories`, `/categories/{slug}`
 - `GET /api/v1/shipping/quote?subtotal=...`
