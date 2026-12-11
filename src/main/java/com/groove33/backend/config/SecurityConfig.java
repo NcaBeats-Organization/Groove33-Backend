@@ -3,6 +3,7 @@ package com.groove33.backend.config;
 import com.groove33.backend.security.CookieBearerTokenResolver;
 import com.groove33.backend.security.JwtService;
 import com.groove33.backend.security.OAuth2SuccessHandler;
+import com.groove33.backend.security.ProfileCompletionFilter;
 import tools.jackson.databind.ObjectMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -39,6 +40,7 @@ public class SecurityConfig {
             CookieBearerTokenResolver tokenResolver,
             OAuth2SuccessHandler oauth2SuccessHandler,
             CorsConfigurationSource corsConfigurationSource,
+            ProfileCompletionFilter profileCompletionFilter,
             AppProperties properties,
             ObjectMapper objectMapper) throws Exception {
         http
@@ -70,6 +72,8 @@ public class SecurityConfig {
                                     "message", "No tienes permisos para esta acción."
                             ));
                         }))
+                .addFilterAfter(profileCompletionFilter,
+                        org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register",
                                 "/api/v1/auth/refresh", "/api/v1/auth/logout").permitAll()

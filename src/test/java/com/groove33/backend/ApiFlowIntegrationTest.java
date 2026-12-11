@@ -1,7 +1,9 @@
 package com.groove33.backend;
 
+import com.groove33.backend.entity.User;
 import com.groove33.backend.payment.FintocCheckout;
 import com.groove33.backend.payment.FintocClient;
+import com.groove33.backend.repository.UserRepository;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +31,9 @@ class ApiFlowIntegrationTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @MockitoBean
     private FintocClient fintocClient;
@@ -488,6 +493,24 @@ class ApiFlowIntegrationTest {
                                 {"email":"admin.actualizado@duoc.cl","currentPassword":"incorrecta"}
                                 """))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @Transactional
+    void incompleteClientCannotUseProtectedEndpoints() throws Exception {
+        User client = userRepository.findByEmailIgnoreCase("cliente@gmail.com").orElseThrow();
+        client.setProfileCompleted(false);
+        userRepository.save(client);
+
+        Cookie[] cookies = login("cliente@gmail.com", "Cliente1");
+
+        mockMvc.perform(get("/api/v1/cart").cookie(cookies))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("complete_profile_required"));
+
+        mockMvc.perform(get("/api/v1/auth/me").cookie(cookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.profileCompleted").value(false));
     }
 
     @Test
