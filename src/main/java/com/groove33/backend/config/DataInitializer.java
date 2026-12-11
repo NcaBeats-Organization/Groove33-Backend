@@ -43,6 +43,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -97,6 +98,8 @@ public class DataInitializer implements ApplicationRunner {
                 "187654321", "Frecuencia", "Austral", comuna, "Frecuencia Austral");
         User client = createUser("cliente@gmail.com", "Cliente1", Role.CLIENTE,
                 "123456785", "Nico", "Pérez", comuna, null);
+        client.getProfile().setBirthDate(LocalDate.of(1998, 5, 14));
+        profileRepository.save(client.getProfile());
 
         Map<String, User> sellers = Map.of(
                 "vendor1", vendor1,
