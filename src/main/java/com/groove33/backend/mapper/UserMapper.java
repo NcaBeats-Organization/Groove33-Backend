@@ -21,6 +21,7 @@ public interface UserMapper {
     @Mapping(target = "lastName", source = "profile.lastName")
     @Mapping(target = "name", expression = "java(displayName(user, profile))")
     @Mapping(target = "run", source = "profile.run")
+    @Mapping(target = "birthDate", source = "profile.birthDate")
     @Mapping(target = "picture", source = "profile.avatarUrl")
     @Mapping(target = "authProvider", source = "authProvider")
     UserResponse toResponse(User user, UserProfile profile, String authProvider);
@@ -36,6 +37,7 @@ public interface UserMapper {
     @Mapping(target = "lastName", source = "profile.lastName")
     @Mapping(target = "companyName", source = "profile.companyName")
     @Mapping(target = "phone", source = "profile.phone")
+    @Mapping(target = "birthDate", source = "profile.birthDate")
     @Mapping(target = "address", source = "address.street")
     @Mapping(target = "regionId", source = "address.comuna.region.id")
     @Mapping(target = "regionName", source = "address.comuna.region.name")
