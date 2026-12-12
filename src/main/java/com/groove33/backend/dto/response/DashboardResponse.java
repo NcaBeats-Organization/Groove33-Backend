@@ -3,7 +3,7 @@ package com.groove33.backend.dto.response;
 import java.math.BigDecimal;
 import java.util.List;
 
-public record DashboardResponse(
+public record DashboardResponse<T>(
         BigDecimal revenue,
         long orders,
         BigDecimal averageOrder,
@@ -12,7 +12,7 @@ public record DashboardResponse(
         int criticalStockThreshold,
         List<RevenuePoint> revenueSeries,
         List<TopProduct> topProducts,
-        List<OrderResponse> recentOrders
+        List<T> recentOrders
 ) {
     public record RevenuePoint(String date, BigDecimal revenue, long orders) {
     }

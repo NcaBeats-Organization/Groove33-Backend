@@ -142,6 +142,8 @@ desde el CDN de Deezer; las antiguas permanecen en R2.
   login/registro, refresh y webhook Fintoc.
 - `CLIENTE`: perfil, carrito, pedidos propios y direcciones.
 - `VENDEDOR`: CRUD de sus propios productos/stock, pedidos con sus discos.
+  En pedidos solo ve sus propios ítems y el estado; no recibe datos personales
+  del cliente, dirección, total del pedido ni envío.
 - `ADMIN`: usuarios, vendedores, catálogo completo, pedidos, blogs y dashboard.
   Las cuentas ADMIN solo tienen datos de acceso (email/contraseña), se asignan desde la
   base de datos o el backend y no se crean desde el panel.
@@ -167,12 +169,12 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 - `GET/POST/PUT/DELETE /api/v1/addresses`
 - `POST /api/v1/contact`
 - `POST /api/v1/uploads/presign`, `/uploads/complete`
-- `GET /api/v1/admin/dashboard`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/blogs`, `/admin/contact`
+- `GET /api/v1/admin/dashboard`, `/admin/orders`, `/admin/orders/{orderNumber}`, `/admin/products`, `/admin/users`, `/admin/blogs`, `/admin/contact`
 - `POST/PUT /api/v1/admin/vendors`
 - `POST/PUT/DELETE /api/v1/admin/products`, `/admin/users`, `/admin/blogs`
 - `PATCH /api/v1/admin/products/{id}/stock`
 - `PATCH /api/v1/admin/contact/{id}/read`
-- `GET /api/v1/vendor/dashboard`, `/vendor/orders`
+- `GET /api/v1/vendor/dashboard`, `/vendor/orders`, `/vendor/orders/{orderNumber}`
 - `GET/POST/PUT/DELETE /api/v1/vendor/products`
 - `PATCH /api/v1/vendor/products/{id}/stock`
 - `POST /api/v1/webhooks/fintoc`

@@ -1,6 +1,7 @@
 package com.groove33.backend.controller;
 
 import com.groove33.backend.dto.response.DashboardResponse;
+import com.groove33.backend.dto.response.OrderResponse;
 import com.groove33.backend.service.DashboardService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -23,7 +24,7 @@ public class AdminDashboardController {
     private final DashboardService dashboardService;
 
     @GetMapping
-    public ResponseEntity<DashboardResponse> dashboard(@RequestParam(defaultValue = "28") int days) {
+    public ResponseEntity<DashboardResponse<OrderResponse>> dashboard(@RequestParam(defaultValue = "28") int days) {
         return ResponseEntity.ok(dashboardService.admin(days));
     }
 }

@@ -8,6 +8,7 @@ import com.groove33.backend.config.AppProperties;
 import com.groove33.backend.dto.request.CheckoutRequest;
 import com.groove33.backend.dto.response.OrderResponse;
 import com.groove33.backend.dto.response.PaymentStartResponse;
+import com.groove33.backend.dto.response.VendorOrderResponse;
 import com.groove33.backend.entity.CartItem;
 import com.groove33.backend.entity.Comuna;
 import com.groove33.backend.entity.Order;
@@ -175,6 +176,25 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    public OrderResponse getForAdmin(String orderNumber) {
+        Order order = orderRepository.findByOrderNumber(orderNumber)
+                .orElseThrow(() -> ApiException.notFound("Pedido no encontrado."));
+        return orderMapper.toResponse(order, null);
+    }
+
+    @Transactional(readOnly = true)
+    public VendorOrderResponse getForVendor(Long sellerId, String orderNumber) {
+        Order order = orderRepository.findByOrderNumber(orderNumber)
+                .orElseThrow(() -> ApiException.notFound("Pedido no encontrado."));
+        boolean hasSellerItems = order.getItems().stream()
+                .anyMatch(item -> sellerId.equals(item.getSellerId()));
+        if (!hasSellerItems) {
+            throw ApiException.notFound("Pedido no encontrado.");
+        }
+        return orderMapper.toVendorResponse(order, sellerId);
+    }
+
+    @Transactional(readOnly = true)
     public PageResponse<OrderResponse> mine(Long userId, int page, int size) {
         Page<Order> result = orderRepository.findByUserIdOrderByCreatedAtDesc(userId,
                 PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 50)));
@@ -189,10 +209,10 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<OrderResponse> vendor(Long sellerId, int page, int size) {
+    public PageResponse<VendorOrderResponse> vendor(Long sellerId, int page, int size) {
         Page<Order> result = orderRepository.findVendorOrders(sellerId,
                 PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 100)));
-        return PageResponse.from(result, order -> orderMapper.toResponse(order, null));
+        return PageResponse.from(result, order -> orderMapper.toVendorResponse(order, sellerId));
     }
 
     @Transactional

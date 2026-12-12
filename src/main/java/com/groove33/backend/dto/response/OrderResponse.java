@@ -10,6 +10,7 @@ import java.util.List;
 public record OrderResponse(
         Long id,
         Long userId,
+        String customerEmail,
         String orderNumber,
         OrderStatus status,
         PaymentStatus paymentStatus,
@@ -25,6 +26,7 @@ public record OrderResponse(
         String shippingCity,
         String shippingRegion,
         String shippingComuna,
+        String notes,
         Instant createdAt,
         List<OrderItemResponse> items,
         List<OrderStatusEventResponse> statusHistory,

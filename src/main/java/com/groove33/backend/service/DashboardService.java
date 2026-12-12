@@ -3,6 +3,7 @@ package com.groove33.backend.service;
 import com.groove33.backend.common.InventoryRules;
 import com.groove33.backend.dto.response.DashboardResponse;
 import com.groove33.backend.dto.response.OrderResponse;
+import com.groove33.backend.dto.response.VendorOrderResponse;
 import com.groove33.backend.entity.Order;
 import com.groove33.backend.entity.OrderItem;
 import com.groove33.backend.entity.OrderStatus;
@@ -26,6 +27,8 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.function.Function;
 
 @Service
 @RequiredArgsConstructor
@@ -37,7 +40,7 @@ public class DashboardService {
     private final OrderMapper orderMapper;
 
     @Transactional(readOnly = true)
-    public DashboardResponse admin(int days) {
+    public DashboardResponse<OrderResponse> admin(int days) {
         List<Order> all = orderRepository.findAll();
         List<Order> paid = all.stream().filter(o -> isPaid(o.getStatus())).toList();
         long customers = userRepository.countByRole(Role.CLIENTE);
@@ -45,11 +48,12 @@ public class DashboardService {
         long lowStock = products.stream()
                 .filter(p -> p.getStock() <= InventoryRules.CRITICAL_STOCK_THRESHOLD)
                 .count();
-        return build(paid, all, customers, lowStock, days, null, false);
+        return build(paid, all, customers, lowStock, days, null, false,
+                order -> orderMapper.toResponse(order, null));
     }
 
     @Transactional(readOnly = true)
-    public DashboardResponse vendor(Long sellerId, int days) {
+    public DashboardResponse<VendorOrderResponse> vendor(Long sellerId, int days) {
         Instant from = LocalDate.now().minusDays(Math.max(1, days)).atStartOfDay().toInstant(ZoneOffset.UTC);
         List<Order> vendorPaid = orderRepository.findVendorPaidSince(sellerId, from);
         List<Order> recent = orderRepository.findVendorOrders(sellerId, PageRequest.of(0, 5)).getContent();
@@ -58,14 +62,19 @@ public class DashboardService {
         long lowStock = products.stream()
                 .filter(p -> p.getStock() <= InventoryRules.CRITICAL_STOCK_THRESHOLD)
                 .count();
-        return build(vendorPaid, recent, customers, lowStock, days, sellerId, true);
+        return build(vendorPaid, recent, customers, lowStock, days, sellerId, true,
+                order -> orderMapper.toVendorResponse(order, sellerId));
     }
 
-    private DashboardResponse build(List<Order> paid, List<Order> recentSource, long customers,
-                                    long lowStock, int days, Long sellerId, boolean vendor) {
-        BigDecimal revenue = paid.stream().map(Order::getTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+    private <T> DashboardResponse<T> build(List<Order> paid, List<Order> recentSource,
+                                           long customers, long lowStock, int days, Long sellerId,
+                                           boolean vendor, Function<Order, T> recentMapper) {
+        BigDecimal revenue = paid.stream()
+                .map(order -> orderRevenue(order, sellerId, vendor))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
         long orderCount = paid.size();
-        BigDecimal average = orderCount == 0 ? BigDecimal.ZERO
+        BigDecimal average = orderCount == 0
+                ? BigDecimal.ZERO
                 : revenue.divide(BigDecimal.valueOf(orderCount), 2, java.math.RoundingMode.HALF_UP);
 
         LocalDate start = LocalDate.now().minusDays(Math.max(1, days) - 1L);
@@ -78,15 +87,16 @@ public class DashboardService {
         List<DashboardResponse.RevenuePoint> series = byDate.entrySet().stream()
                 .map(entry -> new DashboardResponse.RevenuePoint(
                         entry.getKey().toString(),
-                        entry.getValue().stream().map(Order::getTotal).reduce(BigDecimal.ZERO, BigDecimal::add),
+                        entry.getValue().stream()
+                                .map(order -> orderRevenue(order, sellerId, vendor))
+                                .reduce(BigDecimal.ZERO, BigDecimal::add),
                         entry.getValue().size()))
                 .toList();
 
         Map<Long, TopAccumulator> top = new LinkedHashMap<>();
         for (Order order : paid) {
             for (OrderItem item : order.getItems()) {
-                if (vendor && (item.getProduct().getSeller() == null
-                        || !item.getProduct().getSeller().getId().equals(sellerId))) continue;
+                if (vendor && !Objects.equals(sellerId, item.getSellerId())) continue;
                 top.computeIfAbsent(item.getProduct().getId(), id -> new TopAccumulator(
                                 id, item.getTitle(), item.getArtist()))
                         .add(item.getQuantity(), item.getSubtotal());
@@ -98,13 +108,13 @@ public class DashboardService {
                 .map(t -> new DashboardResponse.TopProduct(t.productId, t.title, t.artist, t.quantity, t.revenue))
                 .toList();
 
-        List<OrderResponse> recent = recentSource.stream()
+        List<T> recent = recentSource.stream()
                 .sorted(Comparator.comparing(Order::getCreatedAt).reversed())
                 .limit(5)
-                .map(order -> orderMapper.toResponse(order, null))
+                .map(recentMapper)
                 .toList();
 
-        return new DashboardResponse(
+        return new DashboardResponse<>(
                 revenue,
                 orderCount,
                 average,
@@ -114,6 +124,14 @@ public class DashboardService {
                 series,
                 topProducts,
                 recent);
+    }
+
+    private BigDecimal orderRevenue(Order order, Long sellerId, boolean vendor) {
+        if (!vendor) return order.getTotal();
+        return order.getItems().stream()
+                .filter(item -> Objects.equals(sellerId, item.getSellerId()))
+                .map(OrderItem::getSubtotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     private boolean isPaid(OrderStatus status) {

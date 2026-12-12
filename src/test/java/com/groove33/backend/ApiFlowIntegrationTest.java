@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -207,6 +208,66 @@ class ApiFlowIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"stock\":2}"))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void vendorOrderDetailIsScopedAndAdminDetailIncludesCustomerData() throws Exception {
+        Cookie[] clientCookies = login("cliente@gmail.com", "Cliente1");
+        Cookie[] adminCookies = login("admin@duoc.cl", "Admin123");
+        Cookie[] vendor1Cookies = login("vendedor1@duoc.cl", "Vende123");
+        Cookie[] vendor3Cookies = login("vendedor3@duoc.cl", "Vende789");
+
+        MvcResult vendorList = mockMvc.perform(get("/api/v1/vendor/orders").cookie(vendor1Cookies))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        tools.jackson.databind.JsonNode ownOrder = null;
+        for (tools.jackson.databind.JsonNode order : json(vendorList).path("content")) {
+            if ("G33-1042".equals(order.path("orderNumber").asText())) {
+                ownOrder = order;
+            }
+            assertThat(order.path("shippingAddress").isMissingNode()).isTrue();
+            assertThat(order.path("shippingPhone").isMissingNode()).isTrue();
+            assertThat(order.path("customerEmail").isMissingNode()).isTrue();
+            assertThat(order.path("total").isMissingNode()).isTrue();
+            for (tools.jackson.databind.JsonNode item : order.path("items")) {
+                assertThat(item.path("sellerName").isMissingNode()).isTrue();
+            }
+        }
+        assertThat(ownOrder).isNotNull();
+        assertThat(ownOrder.path("vendorSubtotal").asInt()).isEqualTo(32990);
+        assertThat(ownOrder.path("vendorUnits").asInt()).isEqualTo(1);
+
+        mockMvc.perform(get("/api/v1/vendor/orders/G33-1042").cookie(vendor1Cookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.orderNumber").value("G33-1042"))
+                .andExpect(jsonPath("$.vendorSubtotal").isNumber())
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].title").value("Kind of Blue"))
+                .andExpect(jsonPath("$.shippingAddress").doesNotExist())
+                .andExpect(jsonPath("$.customerEmail").doesNotExist());
+
+        mockMvc.perform(get("/api/v1/vendor/orders/G33-1042").cookie(vendor3Cookies))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(get("/api/v1/vendor/orders/G33-1042").cookie(clientCookies))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/v1/admin/orders/G33-1042").cookie(adminCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.customerEmail").value("cliente@gmail.com"))
+                .andExpect(jsonPath("$.shippingAddress").value("Av. Providencia 1234, Depto 3"))
+                .andExpect(jsonPath("$.items[0].sellerName").value("Surco Records"));
+
+        mockMvc.perform(get("/api/v1/admin/orders/G33-1042").cookie(vendor1Cookies))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/v1/vendor/dashboard").cookie(vendor1Cookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.revenue").value(32990.00))
+                .andExpect(jsonPath("$.recentOrders[0].vendorSubtotal").isNumber())
+                .andExpect(jsonPath("$.recentOrders[0].shippingAddress").doesNotExist())
+                .andExpect(jsonPath("$.recentOrders[0].customerEmail").doesNotExist());
     }
 
     @Test
