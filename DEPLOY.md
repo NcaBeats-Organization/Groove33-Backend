@@ -101,6 +101,9 @@ SPRING_DATASOURCE_PASSWORD=CLAVE
 SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE=0
 SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=5
 SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT=10000
+SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT=300000
+SPRING_DATASOURCE_HIKARI_MAX_LIFETIME=1800000
+SPRING_DATASOURCE_HIKARI_KEEPALIVE_TIME=0
 
 JWT_SECRET=un-secreto-de-32-bytes-o-mas
 COOKIE_SECURE=true
@@ -111,6 +114,7 @@ COOKIE_REFRESH_SAME_SITE=None
 APP_FRONTEND_URL=https://TU-FRONTEND.vercel.app
 APP_CORS_ALLOWED_ORIGINS=https://TU-FRONTEND.vercel.app
 APP_SEED_ENABLED=true
+APP_DEMO_FULFILLMENT_ENABLED=false
 
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
@@ -120,18 +124,26 @@ R2_ACCESS_KEY_ID=...
 R2_SECRET_ACCESS_KEY=...
 R2_BUCKET=groove33-vinyl-images
 R2_PUBLIC_BASE_URL=https://pub-....r2.dev
+R2_UPLOAD_EXPIRATION_MINUTES=10
 UPLOAD_CLEANUP_ENABLED=true
 UPLOAD_CLEANUP_AFTER=24h
-UPLOAD_CLEANUP_INTERVAL_MS=3600000
+UPLOAD_CLEANUP_INTERVAL_MS=21600000
 
 FINTOC_API_KEY=...
 FINTOC_WEBHOOK_SECRET=...
+FINTOC_API_URL=https://api.fintoc.com
 FINTOC_SUCCESS_URL=https://TU-FRONTEND.vercel.app/pago/exitoso
 FINTOC_CANCEL_URL=https://TU-FRONTEND.vercel.app/pago/fallido
 ```
 
 `APP_CORS_ALLOWED_ORIGINS` acepta varios orígenes separados por coma, por ejemplo
 producción y previews de Vercel. Usar orígenes exactos; no `*` con credenciales.
+
+`APP_DEMO_FULFILLMENT_ENABLED=false` evita que el job de pedidos consulte la base
+cada 15 segundos y mantenga despierta a Neon.
+
+`APP_SEED_ENABLED=true` carga las cuentas demo con contraseñas conocidas. Para
+una entrega real, cambialas o no uses el seed en producción.
 
 ### Cookies cross-site
 
@@ -181,12 +193,21 @@ entrega final, dejar solo el dominio de producción.
 
 ### Google OAuth
 
-En Google Cloud, agregar:
+Crear un OAuth Client ID de tipo **Web application** y agregar:
 
 ```text
 Origen JavaScript autorizado: https://TU-FRONTEND.vercel.app
 URI de redirección autorizado: https://TU-BACKEND.onrender.com/login/oauth2/code/google
 ```
+
+- En el consent screen, agregar como **test users** las cuentas de Google que se
+  van a usar, o publicar la app.
+- El redirect URI debe coincidir exacto, con `https` y sin barra final.
+- Cargar en Render `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`.
+- Google suele rechazar `onrender.com` y `vercel.app` como **Authorized domains**
+  por ser sufijos públicos. Si pasa, usar un dominio propio o dejar el login por
+  email como opción principal para la demo.
+- Si Google falla, el backend redirige a `/ingresar?error=oauth`.
 
 ### R2
 
@@ -197,8 +218,16 @@ dominio propio, actualizar también `next.config.ts` y las URLs ya guardadas.
 ### Fintoc
 
 - Webhook: `https://TU-BACKEND.onrender.com/api/v1/webhooks/fintoc`.
+- Eventos que procesa el backend: `payment_intent.succeeded` y
+  `payment_intent.failed`. `checkout_session.expired` no está manejado.
+- El secreto del webhook va en `FINTOC_WEBHOOK_SECRET`; la API key va en
+  `FINTOC_API_KEY`. No son el mismo valor.
+- Firma: `Fintoc-Signature: t=...,v1=...`, HMAC SHA-256 de
+  `timestamp.rawBody`, tolerancia de 5 minutos.
 - Success: `https://TU-FRONTEND.vercel.app/pago/exitoso`.
 - Cancel: `https://TU-FRONTEND.vercel.app/pago/fallido`.
+- Si Render está dormido, el webhook puede tardar en despertarlo. Para la demo,
+  calentar Render antes del checkout.
 
 Si no se configura Fintoc, el checkout falla con `fintoc_not_configured`; el
 resto de la app funciona.
@@ -206,12 +235,18 @@ resto de la app funciona.
 ## 5. Orden de despliegue
 
 1. Crear Neon y probar la URL JDBC.
-2. Crear el servicio de Render con las variables.
+2. Crear el servicio de Render. Si todavía no tenés la URL de Vercel, usá
+   `https://pendiente.vercel.app` en `APP_FRONTEND_URL`, CORS y Fintoc.
 3. Esperar `/actuator/health` y revisar que Flyway/seed terminen.
-4. Crear el proyecto de Vercel y obtener su URL.
-5. Actualizar `APP_FRONTEND_URL`, CORS, Google, R2 y Fintoc con las URLs finales.
-6. Configurar `NEXT_PUBLIC_API_URL` en Vercel y redeployar.
+4. Crear el proyecto de Vercel con `NEXT_PUBLIC_API_URL` apuntando a Render.
+5. Anotar la URL final de Vercel y actualizar en Render `APP_FRONTEND_URL`,
+   `APP_CORS_ALLOWED_ORIGINS` y las URLs de Fintoc. Render redeploya al cambiar
+   envs.
+6. Si cambiaste `NEXT_PUBLIC_API_URL`, redeployá Vercel: esa variable se inyecta
+   en build time.
 7. Probar login email, Google, catálogo, subida de imagen, carrito y checkout.
+
+No pongas barras finales en las URLs de entorno.
 
 ## 6. Checklist para la presentación
 
@@ -219,9 +254,13 @@ resto de la app funciona.
 - Neon despierta en 0,5–2 segundos; hacer un login de prueba antes de presentar.
 - No dejar un ping 24/7 a Neon: consume las 100 CU-horas del plan gratis.
 - Render free tiene 512 MB; si hay OOM, usar Render Starter para la demo.
-- Tener las cuentas demo del seed a mano.
+- Tener las cuentas demo del seed a mano. El seed deja contraseñas conocidas:
+  cambiarlas o desactivarlo para una entrega real.
 - Probar la subida de imágenes antes: R2 CORS debe permitir el dominio de Vercel.
+- Probar Google OAuth con un test user; si Google rechaza el dominio, usar email.
 - Si no se usa Fintoc en la demo, evitar el checkout.
+- Si se prueba Fintoc, verificar que el webhook marque el pedido como pagado.
+- No hacer deploy el día de la presentación.
 
 ## 7. Problemas típicos
 

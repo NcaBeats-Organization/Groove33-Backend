@@ -49,8 +49,11 @@ URI de redirección autorizado: http://localhost:8080/login/oauth2/code/google
 ```
 
 El backend maneja el callback, crea/vincula el usuario y redirige al frontend.
-Google no está sujeto a la restricción de dominios; el login normal con
-email/contraseña sí acepta solo `@duoc.cl`, `@profesor.duoc.cl` y `@gmail.com`.
+Google acepta cuentas de cualquier dominio, pero el cliente OAuth de Google
+Cloud igual necesita el redirect URI y el origen JavaScript configurados. El
+login con email/contraseña solo acepta `@duoc.cl`, `@profesor.duoc.cl` y
+`@gmail.com`. En Render/Vercel, Google puede rechazar dominios públicos como
+`onrender.com` o `vercel.app`; revisar `DEPLOY.md`.
 
 ### Uploads a R2
 
@@ -65,7 +68,7 @@ R2_PUBLIC_BASE_URL=https://pub-...r2.dev
 R2_UPLOAD_EXPIRATION_MINUTES=10
 UPLOAD_CLEANUP_ENABLED=true
 UPLOAD_CLEANUP_AFTER=24h
-UPLOAD_CLEANUP_INTERVAL_MS=3600000
+UPLOAD_CLEANUP_INTERVAL_MS=21600000
 ```
 
 - `POST /api/v1/uploads/presign`
@@ -83,6 +86,9 @@ El backend registra cada subida en `upload_assets`:
 - al eliminar un blog, borra su portada;
 - un job borra los uploads que nunca se vincularon después de `UPLOAD_CLEANUP_AFTER`.
 
+Con Neon free conviene `UPLOAD_CLEANUP_INTERVAL_MS=21600000` (6 h) para no
+despertar la base cada hora.
+
 Si corrés con `./mvnw spring-boot:run`, `.env` no se carga solo. Usá Docker Compose
 o exportá las variables (`set -a; source .env; set +a`). Los valores con espacios
 deben ir entre comillas en `.env` para que `source` funcione.
@@ -91,9 +97,12 @@ deben ir entre comillas en `.env` para que `source` funcione.
 
 - `FINTOC_API_KEY=sk_test_...` para sandbox.
 - Webhook: `POST /api/v1/webhooks/fintoc`, con `FINTOC_WEBHOOK_SECRET`.
+- Eventos que procesa: `payment_intent.succeeded` y `payment_intent.failed`.
+  `checkout_session.expired` no está manejado actualmente.
+- Firma: header `Fintoc-Signature: t=...,v1=...`; HMAC SHA-256 de
+  `timestamp.rawBody` con tolerancia de 5 minutos. Es idempotente por event id.
 - Si no hay API key, el checkout falla con `fintoc_not_configured`; no se
   simula un pago exitoso.
-- El webhook valida `Fintoc-Signature` (HMAC SHA-256 + timestamp) y es idempotente.
 
 ### Seguimiento demo
 
@@ -107,6 +116,8 @@ PAID → PREPARING → SHIPPED → IN_TRANSIT → DELIVERED
 - Cada paso espera `30s` (`APP_DEMO_FULFILLMENT_STEP_DELAY`).
 - Es una simulación académica: no hay transportista ni logística real.
 - Los tests desactivan el job para que no altere los estados.
+- En Render/Neon free dejar `APP_DEMO_FULFILLMENT_ENABLED=false` para no
+  mantener la base despierta con consultas cada 15 segundos.
 
 ## Usuarios seed
 
@@ -136,7 +147,8 @@ desde el CDN de Deezer; las antiguas permanecen en R2.
   base de datos o el backend y no se crean desde el panel.
 
 Todo producto debe tener un vendedor. El admin debe seleccionarlo al crear el
-producto; después no puede editar productos con vendedor, solo suspenderlos.
+producto; después no puede editar productos con vendedor, solo eliminarlos del
+catálogo (soft delete).
 
 La API es default-deny; además hay `@PreAuthorize` para ownership.
 
@@ -146,15 +158,23 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 - `GET /api/v1/auth/me`, `PUT /api/v1/auth/profile`, `DELETE /api/v1/auth/account`
 - `PUT /api/v1/auth/credentials` (solo ADMIN: email y contraseña propios)
 - `GET /api/v1/products`, `/products/{slug}`, `/products/featured`
-- `GET /api/v1/categories`, `/categories/{slug}`
+- `GET /api/v1/categories`
+- `GET /api/v1/regions`, `/regions/{id}/comunas`
 - `GET /api/v1/shipping/quote?subtotal=...`
 - `GET /api/v1/blogs`, `/blogs/{slug}`
 - `GET/POST/PUT/DELETE /api/v1/cart`
 - `POST /api/v1/orders`, `GET /api/v1/orders`, `/orders/{orderNumber}`
 - `GET/POST/PUT/DELETE /api/v1/addresses`
 - `POST /api/v1/contact`
-- `GET /api/v1/admin/dashboard`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/vendors`, `/admin/blogs`
-- `GET /api/v1/vendor/dashboard`, `/vendor/products`, `/vendor/orders`
+- `POST /api/v1/uploads/presign`, `/uploads/complete`
+- `GET /api/v1/admin/dashboard`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/blogs`, `/admin/contact`
+- `POST/PUT /api/v1/admin/vendors`
+- `POST/PUT/DELETE /api/v1/admin/products`, `/admin/users`, `/admin/blogs`
+- `PATCH /api/v1/admin/products/{id}/stock`
+- `PATCH /api/v1/admin/contact/{id}/read`
+- `GET /api/v1/vendor/dashboard`, `/vendor/orders`
+- `GET/POST/PUT/DELETE /api/v1/vendor/products`
+- `PATCH /api/v1/vendor/products/{id}/stock`
 - `POST /api/v1/webhooks/fintoc`
 
 ## Pruebas
