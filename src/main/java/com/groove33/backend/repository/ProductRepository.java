@@ -4,6 +4,7 @@ import com.groove33.backend.entity.Product;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
+    @EntityGraph(attributePaths = {"category", "seller"})
     Optional<Product> findBySlugAndDeletedAtIsNull(String slug);
     Optional<Product> findBySku(String sku);
     boolean existsBySlug(String slug);
@@ -22,11 +24,14 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("select p.sku from Product p where p.sku like concat(:prefix, '%')")
     List<String> findSkusStartingWith(@Param("prefix") String prefix);
     Optional<Product> findByIdAndDeletedAtIsNull(Long id);
+    @EntityGraph(attributePaths = {"category", "seller"})
     List<Product> findTop8ByDeletedAtIsNullOrderByCreatedAtDesc();
+    @EntityGraph(attributePaths = {"category", "seller"})
     List<Product> findBySellerIdAndDeletedAtIsNullOrderByCreatedAtDesc(Long sellerId);
     long countBySellerEmailIgnoreCase(String email);
     long countByDeletedAtIsNullAndStockLessThanEqual(int stock);
 
+    @EntityGraph(attributePaths = {"category", "seller"})
     @Query("""
         select p from Product p
         where p.deletedAt is null
@@ -52,6 +57,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("select count(p) from Product p where p.deletedAt is null and p.category.id = :categoryId")
     long countActiveByCategoryId(@Param("categoryId") Long categoryId);
 
+    @EntityGraph(attributePaths = {"category", "seller"})
     @Query("""
         select p from Product p
         where p.deletedAt is null and p.seller.id = :sellerId
@@ -60,5 +66,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
         """)
     Page<Product> searchBySeller(@Param("sellerId") Long sellerId, @Param("q") String q, Pageable pageable);
 
+    @EntityGraph(attributePaths = {"category", "seller"})
     Page<Product> findByDeletedAtIsNull(Pageable pageable);
 }

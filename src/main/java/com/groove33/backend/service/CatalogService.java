@@ -23,6 +23,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -73,9 +75,14 @@ public class CatalogService {
 
     @Transactional(readOnly = true)
     public List<CategoryResponse> categories() {
+        Map<Long, Long> counts = categoryRepository.countActiveProductsByCategory().stream()
+                .collect(Collectors.toMap(
+                        row -> (Long) row[0],
+                        row -> (Long) row[1]
+                ));
         return categoryRepository.findAllByActiveTrueOrderByPositionAsc().stream()
                 .map(category -> categoryMapper.toResponse(category,
-                        productRepository.countActiveByCategoryId(category.getId())))
+                        counts.getOrDefault(category.getId(), 0L)))
                 .toList();
     }
 
