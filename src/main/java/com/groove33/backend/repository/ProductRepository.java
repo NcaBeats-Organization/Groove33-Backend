@@ -11,6 +11,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,7 +36,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("""
         select p from Product p
         where p.deletedAt is null
-          and (:categoryId is null or p.category.id = :categoryId)
+          and (:categoryIds is null or p.category.id in :categoryIds)
           and (:q is null or lower(p.title) like lower(concat('%', cast(:q as string), '%'))
                or lower(p.artist) like lower(concat('%', cast(:q as string), '%')))
           and (:used is null or p.used = :used)
@@ -43,7 +44,59 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
           and (:maxPrice is null or p.price <= :maxPrice)
         """)
     Page<Product> search(
-            @Param("categoryId") Long categoryId,
+            @Param("categoryIds") Collection<Long> categoryIds,
+            @Param("q") String q,
+            @Param("used") Boolean used,
+            @Param("onSale") boolean onSale,
+            @Param("maxPrice") BigDecimal maxPrice,
+            Pageable pageable);
+
+    @EntityGraph(attributePaths = {"category", "seller"})
+    @Query("""
+        select p from Product p
+        where p.deletedAt is null
+          and (:categoryIds is null or p.category.id in :categoryIds)
+          and (:q is null or lower(p.title) like lower(concat('%', cast(:q as string), '%'))
+               or lower(p.artist) like lower(concat('%', cast(:q as string), '%')))
+          and (:used is null or p.used = :used)
+          and (:onSale = false or (p.salePrice is not null and p.salePrice > 0 and p.salePrice < p.price))
+          and (:maxPrice is null or p.price <= :maxPrice)
+        order by
+          case
+            when p.salePrice is not null and p.salePrice > 0 and p.salePrice < p.price
+            then p.salePrice
+            else p.price
+          end asc,
+          p.id asc
+        """)
+    Page<Product> searchByFinalPriceAsc(
+            @Param("categoryIds") Collection<Long> categoryIds,
+            @Param("q") String q,
+            @Param("used") Boolean used,
+            @Param("onSale") boolean onSale,
+            @Param("maxPrice") BigDecimal maxPrice,
+            Pageable pageable);
+
+    @EntityGraph(attributePaths = {"category", "seller"})
+    @Query("""
+        select p from Product p
+        where p.deletedAt is null
+          and (:categoryIds is null or p.category.id in :categoryIds)
+          and (:q is null or lower(p.title) like lower(concat('%', cast(:q as string), '%'))
+               or lower(p.artist) like lower(concat('%', cast(:q as string), '%')))
+          and (:used is null or p.used = :used)
+          and (:onSale = false or (p.salePrice is not null and p.salePrice > 0 and p.salePrice < p.price))
+          and (:maxPrice is null or p.price <= :maxPrice)
+        order by
+          case
+            when p.salePrice is not null and p.salePrice > 0 and p.salePrice < p.price
+            then p.salePrice
+            else p.price
+          end desc,
+          p.id asc
+        """)
+    Page<Product> searchByFinalPriceDesc(
+            @Param("categoryIds") Collection<Long> categoryIds,
             @Param("q") String q,
             @Param("used") Boolean used,
             @Param("onSale") boolean onSale,

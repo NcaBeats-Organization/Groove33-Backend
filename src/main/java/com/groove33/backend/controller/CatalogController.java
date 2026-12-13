@@ -29,7 +29,7 @@ public class CatalogController {
     @GetMapping("/products")
     @Operation(summary = "Buscar productos con filtros")
     public ResponseEntity<ProductListResponse> products(
-            @RequestParam(required = false) String category,
+            @RequestParam(required = false) List<String> category,
             @RequestParam(required = false, name = "q") String query,
             @RequestParam(required = false) Boolean used,
             @RequestParam(defaultValue = "false") boolean onSale,

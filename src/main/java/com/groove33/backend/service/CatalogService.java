@@ -37,22 +37,26 @@ public class CatalogService {
     private final CategoryMapper categoryMapper;
 
     @Transactional(readOnly = true)
-    public ProductListResponse list(String categorySlug, String q, Boolean used, boolean onSale,
+    public ProductListResponse list(List<String> categorySlugs, String q, Boolean used, boolean onSale,
                                     BigDecimal maxPrice, int page, int size, String sort) {
-        Category category = null;
-        if (categorySlug != null && !categorySlug.isBlank()) {
-            category = categoryRepository.findBySlugAndActiveTrue(categorySlug)
-                    .orElseThrow(() -> ApiException.notFound("Categoría no encontrada."));
+        List<Long> categoryIds = categoryIds(categorySlugs);
+        int safePage = Math.max(0, page);
+        int safeSize = Math.min(Math.max(1, size), 48);
+        String safeSort = sort == null ? "recientes" : sort;
+        Page<Product> result;
+        if ("precio-asc".equals(safeSort)) {
+            result = productRepository.searchByFinalPriceAsc(
+                    categoryIds, blankToNull(q), used, onSale, maxPrice,
+                    PageRequest.of(safePage, safeSize));
+        } else if ("precio-desc".equals(safeSort)) {
+            result = productRepository.searchByFinalPriceDesc(
+                    categoryIds, blankToNull(q), used, onSale, maxPrice,
+                    PageRequest.of(safePage, safeSize));
+        } else {
+            result = productRepository.search(
+                    categoryIds, blankToNull(q), used, onSale, maxPrice,
+                    PageRequest.of(safePage, safeSize, sort(safeSort)));
         }
-        Pageable pageable = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 48), sort(sort));
-        Page<Product> result = productRepository.search(
-                category == null ? null : category.getId(),
-                blankToNull(q),
-                used,
-                onSale,
-                maxPrice,
-                pageable
-        );
         return toList(result);
     }
 
@@ -92,12 +96,27 @@ public class CatalogService {
                 mapped.totalElements(), mapped.totalPages(), mapped.first(), mapped.last());
     }
 
+    private List<Long> categoryIds(List<String> categorySlugs) {
+        if (categorySlugs == null || categorySlugs.isEmpty()) return null;
+        List<String> slugs = categorySlugs.stream()
+                .filter(slug -> slug != null && !slug.isBlank())
+                .map(String::trim)
+                .distinct()
+                .toList();
+        if (slugs.isEmpty()) return null;
+        List<Category> categories = categoryRepository.findAllBySlugInAndActiveTrue(slugs);
+        if (categories.size() != slugs.size()) {
+            throw ApiException.notFound("Categoría no encontrada.");
+        }
+        return categories.stream().map(Category::getId).toList();
+    }
+
     private Sort sort(String value) {
         return switch (value == null ? "recientes" : value) {
-            case "precio-asc" -> Sort.by(Sort.Direction.ASC, "price");
-            case "precio-desc" -> Sort.by(Sort.Direction.DESC, "price");
-            case "artista" -> Sort.by(Sort.Direction.ASC, "artist");
-            default -> Sort.by(Sort.Direction.DESC, "createdAt");
+            case "artista" -> Sort.by(Sort.Direction.ASC, "artist")
+                    .and(Sort.by(Sort.Direction.ASC, "id"));
+            default -> Sort.by(Sort.Direction.DESC, "createdAt")
+                    .and(Sort.by(Sort.Direction.ASC, "id"));
         };
     }
 

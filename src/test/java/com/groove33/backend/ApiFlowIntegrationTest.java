@@ -16,6 +16,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -555,6 +557,66 @@ class ApiFlowIntegrationTest {
                                 {"email":"admin.actualizado@duoc.cl","currentPassword":"incorrecta"}
                                 """))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void catalogFiltersByMultipleCategoriesAndSortsByFinalPrice() throws Exception {
+        MvcResult multiple = mockMvc.perform(get("/api/v1/products")
+                        .param("category", "jazz")
+                        .param("category", "rock")
+                        .param("size", "48"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        tools.jackson.databind.JsonNode content = json(multiple).path("content");
+        assertThat(content.size()).isGreaterThan(0);
+        for (tools.jackson.databind.JsonNode product : content) {
+            assertThat(product.path("categorySlug").asText()).isIn("jazz", "rock");
+        }
+
+        mockMvc.perform(get("/api/v1/products").param("category", "no-existe"))
+                .andExpect(status().isNotFound());
+
+        MvcResult sorted = mockMvc.perform(get("/api/v1/products")
+                        .param("onSale", "true")
+                        .param("sort", "precio-asc")
+                        .param("size", "48"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        tools.jackson.databind.JsonNode sortedContent = json(sorted).path("content");
+        assertThat(sortedContent.size()).isGreaterThan(1);
+        BigDecimal previous = BigDecimal.ZERO;
+        for (tools.jackson.databind.JsonNode product : sortedContent) {
+            BigDecimal current = product.path("finalPrice").decimalValue();
+            assertThat(current).isGreaterThanOrEqualTo(previous);
+            previous = current;
+        }
+
+        MvcResult descending = mockMvc.perform(get("/api/v1/products")
+                        .param("onSale", "true")
+                        .param("sort", "precio-desc")
+                        .param("size", "48"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        tools.jackson.databind.JsonNode descendingContent = json(descending).path("content");
+        assertThat(descendingContent.size()).isGreaterThan(1);
+        BigDecimal previousDescending = descendingContent.path(0).path("finalPrice").decimalValue();
+        for (int index = 1; index < descendingContent.size(); index++) {
+            BigDecimal current = descendingContent.path(index).path("finalPrice").decimalValue();
+            assertThat(current).isLessThanOrEqualTo(previousDescending);
+            previousDescending = current;
+        }
+
+        mockMvc.perform(get("/api/v1/products")
+                        .param("page", "1")
+                        .param("size", "9"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page").value(1))
+                .andExpect(jsonPath("$.size").value(9))
+                .andExpect(jsonPath("$.content.length()").value(9))
+                .andExpect(jsonPath("$.first").value(false));
     }
 
     @Test
