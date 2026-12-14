@@ -1,4 +1,10 @@
 package com.groove33.backend.dto.response;
 
-public record ComunaResponse(Long id, Long regionId, String name) {
+import io.swagger.v3.oas.annotations.media.Schema;
+
+public record ComunaResponse(
+        @Schema(requiredMode = Schema.RequiredMode.REQUIRED) Long id,
+        @Schema(requiredMode = Schema.RequiredMode.REQUIRED) Long regionId,
+        @Schema(requiredMode = Schema.RequiredMode.REQUIRED) String name
+) {
 }
