@@ -57,6 +57,7 @@ public class ProfileCompletionFilter extends OncePerRequestFilter {
                 || path.equals("/api/v1/auth/profile")
                 || path.equals("/api/v1/auth/logout")
                 || path.equals("/api/v1/auth/refresh")
+                || path.equals("/api/v1/auth/session")
                 || path.equals("/api/v1/contact")
                 || path.startsWith("/api/v1/products")
                 || path.startsWith("/api/v1/categories")

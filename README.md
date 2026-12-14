@@ -157,6 +157,7 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 ## Endpoints principales
 
 - `POST /api/v1/auth/register`, `/login`, `/refresh`, `/logout`
+- `GET /api/v1/auth/session` (estado de sesión sin 401 para visitantes anónimos)
 - `GET /api/v1/auth/me`, `PUT /api/v1/auth/profile`, `DELETE /api/v1/auth/account`
 - `PUT /api/v1/auth/credentials` (solo ADMIN: email y contraseña propios)
 - `GET /api/v1/products`, `/products/{slug}`, `/products/featured`

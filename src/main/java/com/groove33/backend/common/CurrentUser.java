@@ -9,11 +9,19 @@ public final class CurrentUser {
     private CurrentUser() {
     }
 
-    public static Long id(Authentication authentication) {
+    public static Long idOrNull(Authentication authentication) {
         if (authentication == null || !(authentication.getPrincipal() instanceof Jwt jwt)) {
-            throw com.groove33.backend.exception.ApiException.unauthorized("Debes iniciar sesión.");
+            return null;
         }
         return Long.valueOf(jwt.getSubject());
+    }
+
+    public static Long id(Authentication authentication) {
+        Long id = idOrNull(authentication);
+        if (id == null) {
+            throw com.groove33.backend.exception.ApiException.unauthorized("Debes iniciar sesión.");
+        }
+        return id;
     }
 
     public static String email(Authentication authentication) {

@@ -6,6 +6,7 @@ import com.groove33.backend.dto.request.LoginRequest;
 import com.groove33.backend.dto.request.RegisterRequest;
 import com.groove33.backend.dto.request.UpdateCredentialsRequest;
 import com.groove33.backend.dto.response.AuthResponse;
+import com.groove33.backend.dto.response.SessionResponse;
 import com.groove33.backend.dto.response.UserResponse;
 import com.groove33.backend.security.CookieService;
 import com.groove33.backend.service.AuthResult;
@@ -80,6 +81,18 @@ public class AuthController {
         authService.logout(readCookie(request, CookieService.REFRESH_COOKIE));
         cookieService.clearAuthCookies(response);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/session")
+    @Operation(summary = "Estado de la sesión actual")
+    public ResponseEntity<SessionResponse> session(Authentication authentication,
+                                                   HttpServletRequest request) {
+        Long userId = CurrentUser.idOrNull(authentication);
+        if (userId == null) {
+            boolean canRefresh = readCookie(request, CookieService.REFRESH_COOKIE) != null;
+            return ResponseEntity.ok(new SessionResponse(false, canRefresh, null));
+        }
+        return ResponseEntity.ok(new SessionResponse(true, false, authService.me(userId)));
     }
 
     @GetMapping("/me")

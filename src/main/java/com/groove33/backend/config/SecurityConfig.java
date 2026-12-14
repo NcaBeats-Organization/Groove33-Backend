@@ -76,7 +76,8 @@ public class SecurityConfig {
                         org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register",
-                                "/api/v1/auth/refresh", "/api/v1/auth/logout").permitAll()
+                                "/api/v1/auth/refresh", "/api/v1/auth/logout",
+                                "/api/v1/auth/session").permitAll()
                         .requestMatchers("/api/v1/auth/me", "/api/v1/auth/profile").authenticated()
                         .requestMatchers("/api/v1/webhooks/fintoc").permitAll()
                         .requestMatchers(HttpMethod.GET,

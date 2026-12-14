@@ -4,6 +4,7 @@ import com.groove33.backend.entity.User;
 import com.groove33.backend.payment.FintocCheckout;
 import com.groove33.backend.payment.FintocClient;
 import com.groove33.backend.repository.UserRepository;
+import com.groove33.backend.security.CookieService;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -620,6 +621,37 @@ class ApiFlowIntegrationTest {
     }
 
     @Test
+    void sessionEndpointReportsAnonymousAuthenticatedAndRefreshableStates() throws Exception {
+        mockMvc.perform(get("/api/v1/auth/session"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authenticated").value(false))
+                .andExpect(jsonPath("$.canRefresh").value(false))
+                .andExpect(jsonPath("$.user").value(org.hamcrest.Matchers.nullValue()));
+
+        Cookie[] cookies = login("cliente@gmail.com", "Cliente1");
+
+        mockMvc.perform(get("/api/v1/auth/session").cookie(cookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authenticated").value(true))
+                .andExpect(jsonPath("$.canRefresh").value(false))
+                .andExpect(jsonPath("$.user.email").value("cliente@gmail.com"));
+
+        Cookie refreshOnly = null;
+        for (Cookie cookie : cookies) {
+            if (CookieService.REFRESH_COOKIE.equals(cookie.getName())) {
+                refreshOnly = cookie;
+            }
+        }
+        assertThat(refreshOnly).isNotNull();
+
+        mockMvc.perform(get("/api/v1/auth/session").cookie(refreshOnly))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authenticated").value(false))
+                .andExpect(jsonPath("$.canRefresh").value(true))
+                .andExpect(jsonPath("$.user").value(org.hamcrest.Matchers.nullValue()));
+    }
+
+    @Test
     @Transactional
     void incompleteClientCannotUseProtectedEndpoints() throws Exception {
         User client = userRepository.findByEmailIgnoreCase("cliente@gmail.com").orElseThrow();
@@ -631,6 +663,11 @@ class ApiFlowIntegrationTest {
         mockMvc.perform(get("/api/v1/cart").cookie(cookies))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.error").value("complete_profile_required"));
+
+        mockMvc.perform(get("/api/v1/auth/session").cookie(cookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authenticated").value(true))
+                .andExpect(jsonPath("$.user.profileCompleted").value(false));
 
         mockMvc.perform(get("/api/v1/auth/me").cookie(cookies))
                 .andExpect(status().isOk())
