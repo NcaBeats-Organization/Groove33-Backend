@@ -96,8 +96,11 @@ deben ir entre comillas en `.env` para que `source` funcione.
 ### Fintoc
 
 - `FINTOC_API_KEY=sk_test_...` para sandbox.
+- `FINTOC_API_URL=https://api.fintoc.com`, `FINTOC_SUCCESS_URL` y
+  `FINTOC_CANCEL_URL` (páginas del frontend a las que vuelve el navegador).
 - Webhook: `POST /api/v1/webhooks/fintoc`, con `FINTOC_WEBHOOK_SECRET`.
-- Eventos que procesa: `payment_intent.succeeded` y `payment_intent.failed`.
+- Procesa eventos cuyo tipo contenga `succeeded` (pago aprobado) o
+  `failed`/`cancel` (pago rechazado o cancelado).
   `checkout_session.expired` no está manejado actualmente.
 - Firma: header `Fintoc-Signature: t=...,v1=...`; HMAC SHA-256 de
   `timestamp.rawBody` con tolerancia de 5 minutos. Es idempotente por event id.
@@ -165,7 +168,7 @@ La API es default-deny; además hay `@PreAuthorize` para ownership.
 - `GET /api/v1/regions`, `/regions/{id}/comunas`
 - `GET /api/v1/shipping/quote?subtotal=...`
 - `GET /api/v1/blogs`, `/blogs/{slug}`
-- `GET/POST/PUT/DELETE /api/v1/cart`
+- `GET/POST/PUT/DELETE /api/v1/cart`, `POST /api/v1/cart/by-slug`
 - `POST /api/v1/orders`, `GET /api/v1/orders`, `/orders/{orderNumber}`
 - `GET/POST/PUT/DELETE /api/v1/addresses`
 - `POST /api/v1/contact`

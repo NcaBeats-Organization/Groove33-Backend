@@ -218,8 +218,8 @@ dominio propio, actualizar también `next.config.ts` y las URLs ya guardadas.
 ### Fintoc
 
 - Webhook: `https://TU-BACKEND.onrender.com/api/v1/webhooks/fintoc`.
-- Eventos que procesa el backend: `payment_intent.succeeded` y
-  `payment_intent.failed`. `checkout_session.expired` no está manejado.
+- Eventos que procesa el backend: los que contengan `succeeded` (aprobado) o
+  `failed`/`cancel` (rechazado o cancelado). `checkout_session.expired` no está manejado.
 - El secreto del webhook va en `FINTOC_WEBHOOK_SECRET`; la API key va en
   `FINTOC_API_KEY`. No son el mismo valor.
 - Firma: `Fintoc-Signature: t=...,v1=...`, HMAC SHA-256 de
