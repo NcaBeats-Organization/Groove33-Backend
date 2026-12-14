@@ -6,6 +6,7 @@ import com.groove33.backend.common.PageResponse;
 import com.groove33.backend.common.PriceCalculator;
 import com.groove33.backend.config.AppProperties;
 import com.groove33.backend.dto.request.CheckoutRequest;
+import com.groove33.backend.dto.response.AdminOrderResponse;
 import com.groove33.backend.dto.response.OrderResponse;
 import com.groove33.backend.dto.response.PaymentStartResponse;
 import com.groove33.backend.dto.response.VendorOrderResponse;
@@ -176,10 +177,10 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
-    public OrderResponse getForAdmin(String orderNumber) {
+    public AdminOrderResponse getForAdmin(String orderNumber) {
         Order order = orderRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() -> ApiException.notFound("Pedido no encontrado."));
-        return orderMapper.toResponse(order, null);
+        return orderMapper.toAdminResponse(order);
     }
 
     @Transactional(readOnly = true)
@@ -202,10 +203,10 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<OrderResponse> all(int page, int size) {
+    public PageResponse<AdminOrderResponse> all(int page, int size) {
         Page<Order> result = orderRepository.findAllByOrderByCreatedAtDesc(
                 PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 100)));
-        return PageResponse.from(result, order -> orderMapper.toResponse(order, null));
+        return PageResponse.from(result, orderMapper::toAdminResponse);
     }
 
     @Transactional(readOnly = true)

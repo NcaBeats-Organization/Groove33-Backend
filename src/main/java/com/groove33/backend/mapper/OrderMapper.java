@@ -1,5 +1,6 @@
 package com.groove33.backend.mapper;
 
+import com.groove33.backend.dto.response.AdminOrderResponse;
 import com.groove33.backend.dto.response.OrderItemResponse;
 import com.groove33.backend.dto.response.OrderResponse;
 import com.groove33.backend.dto.response.OrderStatusEventResponse;
@@ -29,6 +30,15 @@ public interface OrderMapper {
     @Mapping(target = "statusHistory", source = "order.statusEvents")
     @Mapping(target = "paymentRedirectUrl", source = "paymentRedirectUrl")
     OrderResponse toResponse(Order order, String paymentRedirectUrl);
+
+    @Mapping(target = "userId", source = "order.user.id")
+    @Mapping(target = "customerEmail", source = "order.user.email")
+    @Mapping(target = "shippingRegion", source = "order.shippingComuna.region.name")
+    @Mapping(target = "shippingComuna", source = "order.shippingComuna.name")
+    @Mapping(target = "paymentStatus", expression = "java(com.groove33.backend.entity.PaymentStatus.fromOrderStatus(order.getStatus()))")
+    @Mapping(target = "items", source = "order.items")
+    @Mapping(target = "statusHistory", source = "order.statusEvents")
+    AdminOrderResponse toAdminResponse(Order order);
 
     @Mapping(target = "productId", source = "product.id")
     @Mapping(target = "slug", source = "product.slug")

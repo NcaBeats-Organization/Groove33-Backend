@@ -260,7 +260,8 @@ class ApiFlowIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.customerEmail").value("cliente@gmail.com"))
                 .andExpect(jsonPath("$.shippingAddress").value("Av. Providencia 1234, Depto 3"))
-                .andExpect(jsonPath("$.items[0].sellerName").value("Surco Records"));
+                .andExpect(jsonPath("$.items[0].sellerName").value("Surco Records"))
+                .andExpect(jsonPath("$.paymentRedirectUrl").doesNotExist());
 
         mockMvc.perform(get("/api/v1/admin/orders/G33-1042").cookie(vendor1Cookies))
                 .andExpect(status().isForbidden());

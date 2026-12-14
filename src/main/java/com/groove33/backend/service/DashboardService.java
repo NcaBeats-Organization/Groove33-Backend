@@ -1,8 +1,8 @@
 package com.groove33.backend.service;
 
 import com.groove33.backend.common.InventoryRules;
+import com.groove33.backend.dto.response.AdminOrderResponse;
 import com.groove33.backend.dto.response.DashboardResponse;
-import com.groove33.backend.dto.response.OrderResponse;
 import com.groove33.backend.dto.response.VendorOrderResponse;
 import com.groove33.backend.entity.Order;
 import com.groove33.backend.entity.OrderItem;
@@ -40,7 +40,7 @@ public class DashboardService {
     private final OrderMapper orderMapper;
 
     @Transactional(readOnly = true)
-    public DashboardResponse<OrderResponse> admin(int days) {
+    public DashboardResponse<AdminOrderResponse> admin(int days) {
         List<Order> all = orderRepository.findAll();
         List<Order> paid = all.stream().filter(o -> isPaid(o.getStatus())).toList();
         long customers = userRepository.countByRole(Role.CLIENTE);
@@ -49,7 +49,7 @@ public class DashboardService {
                 .filter(p -> p.getStock() <= InventoryRules.CRITICAL_STOCK_THRESHOLD)
                 .count();
         return build(paid, all, customers, lowStock, days, null, false,
-                order -> orderMapper.toResponse(order, null));
+                orderMapper::toAdminResponse);
     }
 
     @Transactional(readOnly = true)
